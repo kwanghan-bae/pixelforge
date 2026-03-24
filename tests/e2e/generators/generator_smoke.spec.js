@@ -1,6 +1,6 @@
-const { test, expect } = require('@playwright/test');
-const validateAsset = require('../utils/asset-validator.cjs');
-const extractCanvasData = require('../utils/canvas-extractor.cjs');
+import { test, expect } from '@playwright/test';
+import { validateAsset } from '../utils/asset-validator.js';
+import { extractCanvasData } from '../utils/canvas-extractor.js';
 
 // Representative cases for each generator
 const smokeTestCases = [
