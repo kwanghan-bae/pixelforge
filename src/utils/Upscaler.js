@@ -1,4 +1,5 @@
 import { Layer } from '../core/Layer.js';
+import { HexCodec } from '../core/HexCodec.js';
 import pkg from '../../tools/mask-processor/index.js';
 const nativeCore = pkg;
 
@@ -33,12 +34,11 @@ export class Upscaler {
 
         if (nativeCore && nativeCore.scale2xNative) {
             try {
-                // Ensure layer.buffer is a Uint8Array
-                const input = layer.buffer;
+                const input = HexCodec.hexToUint8Array(layer.buffer);
                 const resultBuffer = nativeCore.scale2xNative(input, layer.width, layer.height);
                 
                 const result = new Layer(newW, newH);
-                result.buffer.set(resultBuffer);
+                result.buffer = HexCodec.uint8ArrayToHex(resultBuffer);
                 return result;
             } catch (e) {
                 console.warn("Native scale2x failed, falling back to JS", e);

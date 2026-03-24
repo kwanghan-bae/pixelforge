@@ -512,6 +512,7 @@ dependencies = [
  "rayon",
  "serde",
  "serde_json",
+ "wasm-bindgen",
 ]
 
 [[package]]
