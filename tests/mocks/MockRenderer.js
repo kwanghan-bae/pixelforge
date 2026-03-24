@@ -51,10 +51,24 @@ export class MockRenderer {
             getContext: (type) => {
                 if (type === '2d') {
                     return {
+                        canvas: { width: this.width, height: this.height },
                         getImageData: (x, y, w, h) => ({ data: this.data, width: w, height: h }),
                         putImageData: (imgData) => this.putImageData(imgData),
-                        clearRect: vi?.fn() || (() => {}),
-                        fillRect: vi?.fn() || (() => {})
+                        clearRect: () => {},
+                        fillRect: () => {},
+                        save: () => {},
+                        restore: () => {},
+                        beginPath: () => {},
+                        moveTo: () => {},
+                        lineTo: () => {},
+                        closePath: () => {},
+                        fill: () => {},
+                        stroke: () => {},
+                        clip: () => {},
+                        translate: () => {},
+                        scale: () => {},
+                        setTransform: () => {},
+                        resetTransform: () => {}
                     };
                 }
                 return null;
