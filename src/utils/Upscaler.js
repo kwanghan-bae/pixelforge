@@ -34,11 +34,11 @@ export class Upscaler {
 
         if (nativeCore && nativeCore.scale2xNative) {
             try {
-                const input = HexCodec.hexToUint8Array(layer.buffer);
+                const input = Buffer.from(layer.buffer);
                 const resultBuffer = nativeCore.scale2xNative(input, layer.width, layer.height);
                 
                 const result = new Layer(newW, newH);
-                result.buffer = HexCodec.uint8ArrayToHex(resultBuffer);
+                result.buffer.set(resultBuffer);
                 return result;
             } catch (e) {
                 console.warn("Native scale2x failed, falling back to JS", e);
