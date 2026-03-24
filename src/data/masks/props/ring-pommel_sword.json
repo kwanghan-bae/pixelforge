@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "환두대도",
+    "nameEng": "Ring-pommel Sword",
+    "keywords": [
+      "고리 자루",
+      "용봉 문양",
+      "강철"
+    ],
+    "period": "삼국",
+    "description": "삼국시대 고위 무관의 상징, 근접 관통력 우수"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

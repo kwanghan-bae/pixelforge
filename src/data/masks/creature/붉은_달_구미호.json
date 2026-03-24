@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "붉은 달 구미호",
+    "nameEng": "",
+    "keywords": [
+      "붉은 안개",
+      "여우구슬",
+      "광기"
+    ],
+    "period": "설화",
+    "description": "밤 시간대에만 등장하며 공격력이 비약적 상승"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

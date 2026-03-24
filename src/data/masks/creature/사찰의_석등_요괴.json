@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "사찰의 석등 요괴",
+    "nameEng": "",
+    "keywords": [
+      "돌 피부",
+      "입 속의 불꽃",
+      "등불"
+    ],
+    "period": "공통",
+    "description": "야간에만 작동하며 등불을 밝혀 아군 몹을 치유함"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

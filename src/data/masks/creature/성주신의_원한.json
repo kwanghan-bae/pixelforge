@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "성주신의 원한",
+    "nameEng": "",
+    "keywords": [
+      "부서진 대들보",
+      "기와",
+      "먼지"
+    ],
+    "period": "민담",
+    "description": "폐가 전체가 거대한 얼굴이 되어 공격하는 보스"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

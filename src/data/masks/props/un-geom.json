@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "운검",
+    "nameEng": "Un-geom",
+    "keywords": [
+      "은색 칼날",
+      "구름 각인",
+      "호위"
+    ],
+    "period": "조선",
+    "description": "왕실 호위 무사 전용, 높은 방어 관통력 보유"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "은입사 담배합",
+    "nameEng": "",
+    "keywords": [
+      "은실 세공",
+      "철제",
+      "고급"
+    ],
+    "period": "조선",
+    "description": "소지 시 장신구 아이템의 무게를 50% 경감"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

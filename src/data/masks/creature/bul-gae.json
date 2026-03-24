@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "지옥불 개",
+    "nameEng": "Bul-gae",
+    "keywords": [
+      "검은 털",
+      "화염 입",
+      "그림자"
+    ],
+    "period": "설화",
+    "description": "그림자와 불꽃 속성을 동시에 다루는 민첩한 견수"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

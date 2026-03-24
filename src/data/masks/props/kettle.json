@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "청동 초두",
+    "nameEng": "Kettle",
+    "keywords": [
+      "청동",
+      "긴 손잡이",
+      "제례"
+    ],
+    "period": "삼국",
+    "description": "요리 시 버프 음식의 등급을 한 단계 높여주는 도구"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

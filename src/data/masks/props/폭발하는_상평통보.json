@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "폭발하는 상평통보",
+    "nameEng": "",
+    "keywords": [
+      "엽전",
+      "화약 장치",
+      "도화선"
+    ],
+    "period": "조선(가상)",
+    "description": "돈으로 위장한 투척 폭탄, 골드 드랍률이 높은 적에게 치명적"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

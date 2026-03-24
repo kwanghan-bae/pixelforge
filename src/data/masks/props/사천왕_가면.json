@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "사천왕 가면",
+    "nameEng": "",
+    "keywords": [
+      "험상궂은 얼굴",
+      "채색",
+      "위엄"
+    ],
+    "period": "불교",
+    "description": "착용 시 하급 요괴들이 겁을 먹고 도망침(공포)"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

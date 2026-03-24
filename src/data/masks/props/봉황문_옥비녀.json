@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "봉황문 옥비녀",
+    "nameEng": "",
+    "keywords": [
+      "금제 봉황",
+      "옥",
+      "화려함"
+    ],
+    "period": "공통",
+    "description": "장착 시 정신력 최대치 및 마법 저항력 상승"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

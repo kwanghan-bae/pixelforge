@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "타락한 삼별초 전사",
+    "nameEng": "",
+    "keywords": [
+      "부러진 도끼",
+      "거친 가죽",
+      "집념"
+    ],
+    "period": "고려",
+    "description": "섬 지역에서 나타나며 체력이 낮을수록 공격력 상승"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

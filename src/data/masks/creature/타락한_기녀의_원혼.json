@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "타락한 기녀의 원혼",
+    "nameEng": "",
+    "keywords": [
+      "화려한 한복",
+      "독 바른 비녀",
+      "향기"
+    ],
+    "period": "조선",
+    "description": "향기로 플레이어를 매혹시켜 무방비 상태로 만듦"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

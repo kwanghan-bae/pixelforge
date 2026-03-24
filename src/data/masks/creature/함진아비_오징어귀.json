@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "함진아비 오징어귀",
+    "nameEng": "",
+    "keywords": [
+      "오징어 가면",
+      "거대 함",
+      "사슬"
+    ],
+    "period": "민담",
+    "description": "함 속에서 기괴한 요괴 팔들이 튀어나와 공격"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

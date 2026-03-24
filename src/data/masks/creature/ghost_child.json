@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "귀태",
+    "nameEng": "Ghost Child",
+    "keywords": [
+      "아기 울음소리",
+      "검은 연기",
+      "일렁임"
+    ],
+    "period": "설화",
+    "description": "정신력을 깎아 먹으며 혼란을 주는 소형 요괴"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

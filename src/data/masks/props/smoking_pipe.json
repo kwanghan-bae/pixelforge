@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "곰방대",
+    "nameEng": "Smoking Pipe",
+    "keywords": [
+      "놋쇠",
+      "긴 대",
+      "연기"
+    ],
+    "period": "조선",
+    "description": "사용 시 일시적으로 스테미나 소모량 감소"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

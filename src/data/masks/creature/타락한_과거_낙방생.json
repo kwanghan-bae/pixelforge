@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "타락한 과거 낙방생",
+    "nameEng": "",
+    "keywords": [
+      "찢어진 족자",
+      "먹물 폭탄",
+      "갓"
+    ],
+    "period": "조선",
+    "description": "붓으로 허공에 글자를 써서 마법 탄환 발사"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "비단 댕기",
+    "nameEng": "Blue",
+    "keywords": [
+      "푸른 비단",
+      "자수",
+      "냉정"
+    ],
+    "period": "공통",
+    "description": "냉기 속성 저항력을 높여주는 머리 장신구"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

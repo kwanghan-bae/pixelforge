@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "지옥의 한빙지옥귀",
+    "nameEng": "",
+    "keywords": [
+      "얼음 몸체",
+      "서리 안개",
+      "한기"
+    ],
+    "period": "불교",
+    "description": "주변 지면을 얼려 이동을 방해하고 동결 상태 부여"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "타락한 종이 장수",
+    "nameEng": "",
+    "keywords": [
+      "종이 칼날",
+      "한지 갑옷",
+      "화염 취약"
+    ],
+    "period": "조선",
+    "description": "종이처럼 얇아져 공격을 피하고 날카롭게 벰"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

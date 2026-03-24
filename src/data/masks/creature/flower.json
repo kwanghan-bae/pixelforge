@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "식인 괴화",
+    "nameEng": "Flower",
+    "keywords": [
+      "꽃잎",
+      "마비 향기",
+      "촉수"
+    ],
+    "period": "민담",
+    "description": "예쁜 꽃으로 위장해 접근한 적을 포획해 삼킴"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "도깨비 감투",
+    "nameEng": "Hidden",
+    "keywords": [
+      "짚",
+      "낡은 외형",
+      "투명화"
+    ],
+    "period": "설화",
+    "description": "착용 시 앉아 있거나 정지 상태에서 완전 은신"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

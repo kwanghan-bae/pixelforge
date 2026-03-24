@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "신라 금령",
+    "nameEng": "Gold Bell",
+    "keywords": [
+      "구슬 소리",
+      "세공",
+      "정령"
+    ],
+    "period": "신라",
+    "description": "흔들면 주변 아군의 정신력(MP)을 지속 회복"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

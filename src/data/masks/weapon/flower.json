@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "저승 꽃",
+    "nameEng": "Flower",
+    "keywords": [
+      "바리공주",
+      "보랏빛",
+      "빛"
+    ],
+    "period": "설화",
+    "description": "사망 후 10초 내 사용 시 페널티 없이 부활 가능"
+  },
+  "layers": [
+    {
+      "name": "blade",
+      "colorIndex": 20,
+      "pixels": [
+        [
+          16,
+          10
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "hilt",
+      "colorIndex": 48,
+      "pixels": [
+        [
+          16,
+          17
+        ],
+        [
+          16,
+          18
+        ]
+      ]
+    }
+  ]
+}

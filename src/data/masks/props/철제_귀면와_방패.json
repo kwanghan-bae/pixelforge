@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "철제 귀면와 방패",
+    "nameEng": "",
+    "keywords": [
+      "도깨비 얼굴",
+      "무쇠",
+      "가시"
+    ],
+    "period": "공통",
+    "description": "근접 공격 방어 시 적에게 공포와 물리 데미지를 동시 반사"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

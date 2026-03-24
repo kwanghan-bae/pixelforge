@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "타락한 심마니 대장",
+    "nameEng": "",
+    "keywords": [
+      "거대 곡괭이",
+      "독초 망태기"
+    ],
+    "period": "공통",
+    "description": "산속의 지형을 뒤틀어 플레이어를 고립시키는 지능형"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

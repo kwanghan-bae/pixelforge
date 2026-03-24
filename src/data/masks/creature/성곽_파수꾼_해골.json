@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "성곽 파수꾼 해골",
+    "nameEng": "",
+    "keywords": [
+      "낡은 포졸복",
+      "조총",
+      "화약"
+    ],
+    "period": "조선",
+    "description": "성벽 위에서 원거리 사격을 가하는 기본 병종 몹"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

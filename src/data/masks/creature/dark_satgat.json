@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "검은 삿갓",
+    "nameEng": "Dark Satgat",
+    "keywords": [
+      "삿갓 그림자",
+      "입 없는 얼굴",
+      "단검"
+    ],
+    "period": "민담",
+    "description": "비 오는 날 나타나 조용히 다가오는 암살자 몹"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

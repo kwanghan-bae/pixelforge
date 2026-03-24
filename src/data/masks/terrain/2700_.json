@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "2,700번째 기록의 관문",
+    "nameEng": "",
+    "keywords": [
+      "거대 깃펜 기둥",
+      "은빛 페이지의 성벽"
+    ],
+    "period": "공통",
+    "description": "다음 에셋 리스트로 넘어가기 위한 시련의 장소"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

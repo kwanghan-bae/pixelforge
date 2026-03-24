@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "비거의 동력 날개",
+    "nameEng": "",
+    "keywords": [
+      "가죽 막",
+      "목재 프레임",
+      "태엽"
+    ],
+    "period": "설화",
+    "description": "배낭형 장비, 일정 시간 동안 자유 비행 가능"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

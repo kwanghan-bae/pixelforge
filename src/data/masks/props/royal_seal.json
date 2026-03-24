@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "왕실 국새",
+    "nameEng": "Royal Seal",
+    "keywords": [
+      "황금 거북",
+      "옥",
+      "권위"
+    ],
+    "period": "조선",
+    "description": "최고 등급 퀘스트 승인 및 국가 세력권 출입 가능"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

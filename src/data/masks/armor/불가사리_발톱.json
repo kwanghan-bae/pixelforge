@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "불가사리 발톱",
+    "nameEng": "",
+    "keywords": [
+      "무쇠 질감",
+      "뾰족함"
+    ],
+    "period": "설화",
+    "description": "무기 강화 재료, 적의 갑옷을 부식시키는 옵션 부여"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

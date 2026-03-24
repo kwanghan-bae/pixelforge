@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "아카이비스트의 만능 족자",
+    "nameEng": "",
+    "keywords": [
+      "은색 잉크",
+      "마법 종이",
+      "기록"
+    ],
+    "period": "공통",
+    "description": "지금까지 수집한 모든 아이템 레시피를 열람 가능한 도구"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

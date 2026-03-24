@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "고구려 도끼 유령보병",
+    "nameEng": "",
+    "keywords": [
+      "거대 전투도끼",
+      "뿔 투구",
+      "부식된 갑옷"
+    ],
+    "period": "고구려",
+    "description": "매우 느리지만 방어구 파괴 확률이 높은 중갑 몹"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

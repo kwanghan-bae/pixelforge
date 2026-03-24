@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "짚신",
+    "nameEng": "Straw Shoes",
+    "keywords": [
+      "짚더미",
+      "저렴함",
+      "소모품"
+    ],
+    "period": "공통",
+    "description": "초기 이동 속도 증가, 내구도가 낮아 자주 교체"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

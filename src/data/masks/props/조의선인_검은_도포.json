@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "조의선인 검은 도포",
+    "nameEng": "",
+    "keywords": [
+      "검은색",
+      "깃털",
+      "그림자"
+    ],
+    "period": "고구려",
+    "description": "은신 중 이동 속도 증가 및 암습 데미지 보정"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

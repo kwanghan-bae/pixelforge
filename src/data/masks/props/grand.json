@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "역사의 깃펜",
+    "nameEng": "Grand",
+    "keywords": [
+      "봉황 깃털",
+      "다이아 촉"
+    ],
+    "period": "공통",
+    "description": "사용 시 지금까지 조우한 보스 몬스터 1종을 소환"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "홍길동의 활",
+    "nameEng": "Double",
+    "keywords": [
+      "각궁",
+      "바람 문양",
+      "분신"
+    ],
+    "period": "소설",
+    "description": "공격 시 낮은 확률로 화살이 두 발로 복제되어 발사"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

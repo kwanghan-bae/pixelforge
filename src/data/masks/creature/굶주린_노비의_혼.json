@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "굶주린 노비의 혼",
+    "nameEng": "",
+    "keywords": [
+      "쇠사슬 흔적",
+      "낫",
+      "체력 흡수"
+    ],
+    "period": "조선",
+    "description": "공격 시 플레이어의 체력을 일부 흡수하여 회복"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "괴나리봇짐",
+    "nameEng": "Travel Bag",
+    "keywords": [
+      "하얀 천",
+      "어깨 끈",
+      "짚신 장식"
+    ],
+    "period": "공통",
+    "description": "소모품 무게 제한을 줄여주는 탐험가용 가방"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

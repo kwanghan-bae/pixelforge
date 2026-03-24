@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "만파식적 대나무 가지",
+    "nameEng": "",
+    "keywords": [
+      "신비한 무늬",
+      "파도 소리"
+    ],
+    "period": "설화/신라",
+    "description": "지팡이 제작 재료, 수속성 마법 데미지 극대화"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

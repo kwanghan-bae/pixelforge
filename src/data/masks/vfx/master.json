@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "아카이비스트의 주석 달기",
+    "nameEng": "Master",
+    "keywords": [
+      "은빛 깃펜",
+      "기록의 빛",
+      "분석 완료"
+    ],
+    "period": "시스템/강화",
+    "description": "대상의 모든 스탯과 패턴을 분석해 데미지를 극대화함"
+  },
+  "layers": [
+    {
+      "name": "core",
+      "colorIndex": 21,
+      "pixels": [
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ]
+    },
+    {
+      "name": "spark",
+      "colorIndex": 111,
+      "pixels": [
+        [
+          14,
+          14
+        ],
+        [
+          18,
+          18
+        ]
+      ]
+    }
+  ]
+}

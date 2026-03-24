@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "귀면와 포탑",
+    "nameEng": "",
+    "keywords": [
+      "도깨비 기와",
+      "입 속 화염",
+      "고정형"
+    ],
+    "period": "공통",
+    "description": "성벽이나 지붕 위에서 침입자에게 불을 뿜음"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

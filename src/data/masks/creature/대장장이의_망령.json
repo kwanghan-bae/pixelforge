@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "대장장이의 망령",
+    "nameEng": "",
+    "keywords": [
+      "타오르는 망치",
+      "가죽 앞치마",
+      "쇳물"
+    ],
+    "period": "공통",
+    "description": "무기 강화 실패의 원한(?)이 서린 몹, 장비 파괴 특화"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "염라대왕의 명부",
+    "nameEng": "",
+    "keywords": [
+      "검은 한지",
+      "붉은 글씨",
+      "죽음"
+    ],
+    "period": "설화",
+    "description": "인간형 적의 이름을 적어(지정) 즉사시키는 소모품"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

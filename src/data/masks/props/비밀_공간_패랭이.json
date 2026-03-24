@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "비밀 공간 패랭이",
+    "nameEng": "",
+    "keywords": [
+      "대나무 갓",
+      "이중 구조",
+      "보관"
+    ],
+    "period": "조선",
+    "description": "희귀 소모품을 무게 제한 없이 5개까지 보관 가능한 모자"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

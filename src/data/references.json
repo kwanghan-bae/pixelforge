@@ -1,0 +1,23 @@
+{
+    "palettes": {
+        "dancheong": {
+            "source": "Internet Research (Obangsaek)",
+            "colors": [
+                "#CD2E3A", // Red (South)
+                "#0F64CD", // Blue (East)
+                "#F2D05D", // Yellow (Center)
+                "#FFFFFF", // White (West)
+                "#1A1A1A", // Black (North)
+                "#2E8B57" // Viridian (Dancheong Green)
+            ]
+        }
+    },
+    "geometry": {
+        "hanok_roof": {
+            "source": "ResearchGate (Traditional Korean Architecture)",
+            "description": "Eave to Roof Height Ratio 5.5:4.5",
+            "ratio_eave_roof": 1.22,
+            "angle_sum_deg": 119
+        }
+    }
+}

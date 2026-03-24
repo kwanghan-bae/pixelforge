@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "장산범의 하얀 털",
+    "nameEng": "",
+    "keywords": [
+      "하얀 모피",
+      "혹한",
+      "보온"
+    ],
+    "period": "민담",
+    "description": "모든 빙결 속성 상태이상에 대한 면역력 부여"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

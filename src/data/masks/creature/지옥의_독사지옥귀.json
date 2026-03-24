@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "지옥의 독사지옥귀",
+    "nameEng": "",
+    "keywords": [
+      "수천 마리 뱀",
+      "독 안개",
+      "비명"
+    ],
+    "period": "불교",
+    "description": "몸에서 뱀을 쏟아내어 플레이어를 중독시킴"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

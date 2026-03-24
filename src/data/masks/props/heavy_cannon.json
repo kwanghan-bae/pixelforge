@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "천자총통",
+    "nameEng": "Heavy Cannon",
+    "keywords": [
+      "무쇠 포신",
+      "화약",
+      "대형 탄환"
+    ],
+    "period": "조선",
+    "description": "공성용 대포, 구조물 파괴에 특화된 설치형 무기"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

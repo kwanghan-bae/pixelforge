@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "철릭",
+    "nameEng": "Cheollik",
+    "keywords": [
+      "주름치마",
+      "무관복",
+      "활동성"
+    ],
+    "period": "조선",
+    "description": "이동 속도와 회피율이 조화된 하이브리드 방어구"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

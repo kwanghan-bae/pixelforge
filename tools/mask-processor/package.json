@@ -1,0 +1,30 @@
+{
+  "name": "mask-processor",
+  "version": "1.0.0",
+  "description": "Napi-rs native module for converting images to JSON masks",
+  "main": "index.js",
+  "scripts": {
+    "build": "napi build --platform --release",
+    "build:debug": "napi build --platform",
+    "artifacts": "napi artifacts",
+    "test": "jest"
+  },
+  "napi": {
+    "binaryName": "maskProcessor",
+    "targets": [
+      "aarch64-apple-darwin",
+      "x86_64-apple-darwin"
+    ]
+  },
+  "dependencies": {
+    "@node-rs/helper": "^1.2.1"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "^3.5.1",
+    "jest": "^30.3.0"
+  },
+  "optionalDependencies": {
+    "mask-processor-darwin-arm64": "1.0.0",
+    "mask-processor-darwin-x64": "1.0.0"
+  }
+}

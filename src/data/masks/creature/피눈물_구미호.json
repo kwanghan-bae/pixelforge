@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "피눈물 구미호",
+    "nameEng": "",
+    "keywords": [
+      "아홉 꼬리",
+      "여우구슬",
+      "피눈물"
+    ],
+    "period": "설화",
+    "description": "매혹 스킬과 강력한 마법을 구사하는 상급 요괴"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

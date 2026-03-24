@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "고려 사천왕 부적",
+    "nameEng": "",
+    "keywords": [
+      "붉은 주사",
+      "불교 문양",
+      "위압"
+    ],
+    "period": "고려",
+    "description": "방어구에 부착 시 악귀형 적의 공격력을 20% 감소시킴"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

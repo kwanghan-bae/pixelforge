@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "전우치의 도술 부채",
+    "nameEng": "",
+    "keywords": [
+      "그림 속 풍경",
+      "바람",
+      "변신"
+    ],
+    "period": "설화/소설",
+    "description": "사용 시 지형지물로 변신하거나 바람을 타고 고속 이동"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

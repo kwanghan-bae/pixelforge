@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "애기살",
+    "nameEng": "편전",
+    "keywords": [
+      "짧은 살",
+      "통아",
+      "고속"
+    ],
+    "period": "조선",
+    "description": "보이지 않을 만큼 빠른 속도로 날아가는 기습용 살"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

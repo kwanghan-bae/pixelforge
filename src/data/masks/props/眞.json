@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "구미호의 여우구슬",
+    "nameEng": "眞",
+    "keywords": [
+      "정기 흡수",
+      "영롱함",
+      "매혹"
+    ],
+    "period": "설화",
+    "description": "공격 시 적의 체력을 흡수하여 자신의 것으로 만듦"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

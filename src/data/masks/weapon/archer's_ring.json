@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "깍지",
+    "nameEng": "Archer's Ring",
+    "keywords": [
+      "뿔/옥",
+      "엄지손가락",
+      "시위"
+    ],
+    "period": "공통",
+    "description": "활을 쏠 때 손가락을 보호하고 탄성을 높여주는 반지"
+  },
+  "layers": [
+    {
+      "name": "blade",
+      "colorIndex": 20,
+      "pixels": [
+        [
+          16,
+          10
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "hilt",
+      "colorIndex": 48,
+      "pixels": [
+        [
+          16,
+          17
+        ],
+        [
+          16,
+          18
+        ]
+      ]
+    }
+  ]
+}

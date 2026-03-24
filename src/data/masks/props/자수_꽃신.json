@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "자수 꽃신",
+    "nameEng": "",
+    "keywords": [
+      "비단",
+      "꽃 자수",
+      "경량"
+    ],
+    "period": "공통",
+    "description": "이동 시 스테미나 소모를 줄여주고 이동 속도 소폭 상승"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

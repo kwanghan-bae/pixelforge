@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "주모의 영양 국밥",
+    "nameEng": "",
+    "keywords": [
+      "뚝배기",
+      "연기",
+      "포만감"
+    ],
+    "period": "조선",
+    "description": "체력과 스테미나를 100% 회복시키는 최고의 음식"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

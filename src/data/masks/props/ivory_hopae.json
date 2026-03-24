@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "호패",
+    "nameEng": "Ivory Hopae",
+    "keywords": [
+      "상아",
+      "고급",
+      "고관대작"
+    ],
+    "period": "조선",
+    "description": "명성 수치가 높아야 착용 가능, 세력 평판 보너스"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

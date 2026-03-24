@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "강화도 고인돌 광장",
+    "nameEng": "대결",
+    "keywords": [
+      "거대 덮개돌",
+      "제사장",
+      "번개"
+    ],
+    "period": "고조선",
+    "description": "거대 보스 몬스터가 돌을 던져 공격하는 개활지"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "해태의 화강암 눈동자",
+    "nameEng": "",
+    "keywords": [
+      "화재 예방",
+      "통찰",
+      "석조"
+    ],
+    "period": "설화",
+    "description": "장신구 장착 시 화염 데미지 면역 및 은신 감지"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "고려 비색 청자 골렘",
+    "nameEng": "",
+    "keywords": [
+      "청자 파편",
+      "연꽃 문양",
+      "비색 광택"
+    ],
+    "period": "고려",
+    "description": "부서져도 청자 조각이 다시 붙는 재생형 몬스터"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

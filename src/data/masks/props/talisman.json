@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "주사 부적",
+    "nameEng": "Talisman",
+    "keywords": [
+      "붉은 주사",
+      "한지",
+      "주술"
+    ],
+    "period": "민담",
+    "description": "장비에 부착하여 언데드 적에게 추가 데미지 부여"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

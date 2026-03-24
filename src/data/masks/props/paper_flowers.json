@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "어사화",
+    "nameEng": "Paper Flowers",
+    "keywords": [
+      "종이꽃",
+      "합격",
+      "갓 장식"
+    ],
+    "period": "조선",
+    "description": "장착 시 퀘스트 완료 보상 골드 및 경험치 20% 증가"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

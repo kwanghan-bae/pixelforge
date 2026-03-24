@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "맷돌 귀신",
+    "nameEng": "Millstone",
+    "keywords": [
+      "회전 목재",
+      "가루 먼지",
+      "압착"
+    ],
+    "period": "민담",
+    "description": "회전하며 주변 모든 것을 갈아버리는 광역 딜러 몹"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

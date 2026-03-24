@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "거북선 용머리 파편",
+    "nameEng": "",
+    "keywords": [
+      "나무 조각",
+      "그을음",
+      "가시"
+    ],
+    "period": "조선",
+    "description": "방패 강화 시 전방 화염 저항력 및 반사 데미지 부여"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

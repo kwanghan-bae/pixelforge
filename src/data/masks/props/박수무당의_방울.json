@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "박수무당의 방울",
+    "nameEng": "",
+    "keywords": [
+      "청동",
+      "오색 끈",
+      "소리"
+    ],
+    "period": "민담",
+    "description": "사용 시 일정 범위 내 은신한 적을 강제로 노출"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

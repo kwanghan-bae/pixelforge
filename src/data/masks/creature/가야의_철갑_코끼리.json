@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "가야의 철갑 코끼리",
+    "nameEng": "",
+    "keywords": [
+      "철제 방어구",
+      "거대 상아",
+      "돌격"
+    ],
+    "period": "가야(상상)",
+    "description": "가야의 철기 기술이 접목된 거대 동물 병기 몬스터"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

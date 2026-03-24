@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "타락한 용궁 공주",
+    "nameEng": "",
+    "keywords": [
+      "비늘 드레스",
+      "산호 지팡이",
+      "물뱀"
+    ],
+    "period": "설화",
+    "description": "아름다운 외모 뒤에 잔혹한 수중 마법을 구사하는 보스"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

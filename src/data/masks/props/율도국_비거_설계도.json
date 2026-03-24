@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "율도국 비거 설계도",
+    "nameEng": "",
+    "keywords": [
+      "스팀펑크",
+      "태엽",
+      "날개"
+    ],
+    "period": "소설",
+    "description": "고성능 비행 탈것 '강화 비거'를 제작하기 위한 레시피"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

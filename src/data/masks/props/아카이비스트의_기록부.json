@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "아카이비스트의 기록부",
+    "nameEng": "",
+    "keywords": [
+      "고서",
+      "가죽 표지",
+      "은색 잉크"
+    ],
+    "period": "공통",
+    "description": "지금까지 조우한 모든 몬스터의 정보를 열람하는 도감"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

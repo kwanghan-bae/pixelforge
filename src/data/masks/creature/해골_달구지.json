@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "해골 달구지",
+    "nameEng": "",
+    "keywords": [
+      "부서진 바퀴",
+      "해골 무덤",
+      "사슬"
+    ],
+    "period": "공통",
+    "description": "수많은 해골이 뭉쳐 굴러다니며 돌진 공격을 함"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

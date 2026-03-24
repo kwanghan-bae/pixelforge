@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "지네 먹는 거대 닭",
+    "nameEng": "",
+    "keywords": [
+      "황금 깃털",
+      "날카로운 부리",
+      "거구"
+    ],
+    "period": "설화",
+    "description": "지네 요괴의 천적이나, 인간에게도 적대적인 영수"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

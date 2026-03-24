@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "살구 꽃기름",
+    "nameEng": "",
+    "keywords": [
+      "향기",
+      "윤기",
+      "화장품"
+    ],
+    "period": "공통",
+    "description": "장비의 부식을 방지하고 일시적 민첩성 부여"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

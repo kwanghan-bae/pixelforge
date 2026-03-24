@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "궁중 비빈의 원혼",
+    "nameEng": "",
+    "keywords": [
+      "화려한 가체",
+      "은장도",
+      "독기"
+    ],
+    "period": "조선",
+    "description": "암투에서 패배한 여인의 혼, 매혹과 독 공격 구사"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

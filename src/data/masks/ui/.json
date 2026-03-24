@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "premium",
+    "name": "설정",
+    "nameEng": "기어",
+    "keywords": [
+      "클릭 시 톱니바퀴가 맞물려 돌아감"
+    ],
+    "period": "전통 문양의 나무 톱니바퀴",
+    "description": "게임 옵션 메뉴"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 16,
+      "pixels": [
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          11
+        ]
+      ]
+    },
+    {
+      "name": "accent",
+      "colorIndex": 126,
+      "pixels": [
+        [
+          12,
+          12
+        ]
+      ]
+    }
+  ]
+}

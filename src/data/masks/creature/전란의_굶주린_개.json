@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "전란의 굶주린 개",
+    "nameEng": "",
+    "keywords": [
+      "앙상한 갈비뼈",
+      "붉은 눈",
+      "광견병"
+    ],
+    "period": "공통",
+    "description": "무리로 등장하며 출혈과 질병 디버프를 동시에 줌"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

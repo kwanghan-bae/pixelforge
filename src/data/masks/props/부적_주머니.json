@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "부적 주머니",
+    "nameEng": "",
+    "keywords": [
+      "주사 가루",
+      "붉은 주머니"
+    ],
+    "period": "민담",
+    "description": "귀신 계열 적의 접근 시 붉게 빛나는 경고용 아이템"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "백제 정림사지 5층 석탑",
+    "nameEng": "",
+    "keywords": [
+      "우아한 석탑",
+      "잔디 광장",
+      "평화"
+    ],
+    "period": "백제",
+    "description": "기도를 통해 아군의 스킬 위력을 높이는 신성 지역"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 46,
+      "pixels": [
+        [
+          10,
+          30
+        ],
+        [
+          20,
+          30
+        ]
+      ]
+    },
+    {
+      "name": "roof",
+      "colorIndex": 36,
+      "pixels": [
+        [
+          16,
+          10
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "강철이의 비늘 조각",
+    "nameEng": "",
+    "keywords": [
+      "화염",
+      "가뭄",
+      "열기"
+    ],
+    "period": "설화",
+    "description": "무기에 장착 시 모든 타격에 화상 효과 부여"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

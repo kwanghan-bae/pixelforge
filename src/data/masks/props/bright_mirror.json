@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "명경",
+    "nameEng": "Bright Mirror",
+    "keywords": [
+      "맑은 구리",
+      "진실",
+      "빛"
+    ],
+    "period": "공통",
+    "description": "변장하거나 은신한 몬스터의 본모습을 비춰줌"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

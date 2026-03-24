@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "용왕의 산호 지팡이",
+    "nameEng": "",
+    "keywords": [
+      "푸른 산호",
+      "진주 장식",
+      "파도"
+    ],
+    "period": "설화",
+    "description": "수속성 마법 전용 법구, 거대한 파도를 소환하는 스킬"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

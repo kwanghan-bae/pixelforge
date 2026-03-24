@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "premium",
+    "name": "ON/OFF 스위치",
+    "nameEng": "",
+    "keywords": [
+      "ON: 해가 뜸 / OFF: 달이 뜸 (낮밤 교차)"
+    ],
+    "period": "해시계 침(앙부일구) 형태",
+    "description": "기능 켜기/끄기"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 16,
+      "pixels": [
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          11
+        ]
+      ]
+    },
+    {
+      "name": "accent",
+      "colorIndex": 126,
+      "pixels": [
+        [
+          12,
+          12
+        ]
+      ]
+    }
+  ]
+}

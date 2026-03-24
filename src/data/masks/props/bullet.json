@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "조선식 철환",
+    "nameEng": "Bullet",
+    "keywords": [
+      "납/무쇠",
+      "구형",
+      "화약 안감"
+    ],
+    "period": "조선 후기",
+    "description": "조총의 전용 탄환, 관통력이 높으며 명중 시 추가 출혈 유발"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "만파식적 복제품",
+    "nameEng": "",
+    "keywords": [
+      "대나무",
+      "신비한 문양",
+      "피리"
+    ],
+    "period": "설화/신라",
+    "description": "원본보다 약하지만 광역 수면 효과를 가진 악기"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

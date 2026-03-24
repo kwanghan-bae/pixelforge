@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "사발 통문",
+    "nameEng": "Circular",
+    "keywords": [
+      "종이",
+      "원형 서명",
+      "결의"
+    ],
+    "period": "조선 후기",
+    "description": "용병 고용 비용을 낮추거나 동료 소환 시 사용"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

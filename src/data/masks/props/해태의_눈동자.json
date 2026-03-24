@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "해태의 눈동자",
+    "nameEng": "",
+    "keywords": [
+      "푸른 보석",
+      "통찰",
+      "화재 방지"
+    ],
+    "period": "설화",
+    "description": "장신구 장착 시 은신한 적을 감지하고 화염 피해 반감"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

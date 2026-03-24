@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "신라 황금 보관",
+    "nameEng": "",
+    "keywords": [
+      "수지형(나무모양)",
+      "곡옥",
+      "순금"
+    ],
+    "period": "신라",
+    "description": "지능과 지혜 스탯을 대폭 상승시키는 최상급 머리 장비"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

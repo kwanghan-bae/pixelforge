@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "한 맺힌 광대",
+    "nameEng": "",
+    "keywords": [
+      "찢어진 탈",
+      "줄타기 밧줄",
+      "부채"
+    ],
+    "period": "조선",
+    "description": "기괴한 몸놀림으로 공격을 회피하는 변칙 딜러"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

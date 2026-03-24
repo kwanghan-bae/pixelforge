@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "비단 댕기",
+    "nameEng": "",
+    "keywords": [
+      "붉은색",
+      "자수",
+      "머리 장식"
+    ],
+    "period": "공통",
+    "description": "민첩성 및 명중률 보정 효과가 있는 머리 장신구"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

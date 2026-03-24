@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "칠성 검",
+    "nameEng": "Seven Stars",
+    "keywords": [
+      "북두칠성",
+      "도술",
+      "빛"
+    ],
+    "period": "민담",
+    "description": "밤 시간대에 휘두를 때마다 빛의 잔상을 남기는 도검"
+  },
+  "layers": [
+    {
+      "name": "blade",
+      "colorIndex": 20,
+      "pixels": [
+        [
+          16,
+          10
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "hilt",
+      "colorIndex": 48,
+      "pixels": [
+        [
+          16,
+          17
+        ],
+        [
+          16,
+          18
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "철갑 두른 이무기",
+    "nameEng": "",
+    "keywords": [
+      "강철 비늘",
+      "늪지 위장",
+      "돌진"
+    ],
+    "period": "설화",
+    "description": "용이 되기 위해 철을 먹어치운 변종 이무기 보스"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

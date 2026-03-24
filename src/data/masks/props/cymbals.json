@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "청동 바라",
+    "nameEng": "Cymbals",
+    "keywords": [
+      "원형 판",
+      "금속음",
+      "파동"
+    ],
+    "period": "고려/불교",
+    "description": "충격파를 발산하여 비행형 몬스터를 지상으로 추락시킴"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

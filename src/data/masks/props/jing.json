@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "전장의 징",
+    "nameEng": "Jing",
+    "keywords": [
+      "청동",
+      "울림채",
+      "위엄"
+    ],
+    "period": "공통",
+    "description": "사용 시 일정 범위 내 아군의 방어력과 공포 저항력 상승"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

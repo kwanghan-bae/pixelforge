@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "제웅",
+    "nameEng": "Straw Doll",
+    "keywords": [
+      "짚 인형",
+      "부적",
+      "액막이"
+    ],
+    "period": "민담",
+    "description": "대신 데미지를 받아주거나 적에게 저주를 전이함"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

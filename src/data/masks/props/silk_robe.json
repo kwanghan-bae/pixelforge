@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "비단 도포",
+    "nameEng": "Silk Robe",
+    "keywords": [
+      "화려한 색상",
+      "비단",
+      "명성"
+    ],
+    "period": "조선/고려",
+    "description": "NPC 호감도 상승 및 매력 수치 증가"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "장산범의 하얀 모피",
+    "nameEng": "",
+    "keywords": [
+      "혹한 저항",
+      "하얀 털",
+      "매끄러움"
+    ],
+    "period": "민담",
+    "description": "모든 냉기 상태이상 면역 및 눈 위에서 이동 속도 2배"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

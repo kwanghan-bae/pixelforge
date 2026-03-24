@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "심마니의 비기 지도",
+    "nameEng": "",
+    "keywords": [
+      "낡은 한지",
+      "산맥도",
+      "붉은 점"
+    ],
+    "period": "공통",
+    "description": "사용 시 맵에 숨겨진 '전설 영초'의 위치를 일시적으로 표시"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

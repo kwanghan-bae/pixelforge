@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "지옥의 발설나찰",
+    "nameEng": "",
+    "keywords": [
+      "거대 가위",
+      "긴 혀",
+      "붉은 눈"
+    ],
+    "period": "불교",
+    "description": "플레이어의 영창(Casting)을 영구적으로 방해하는 적"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "조총",
+    "nameEng": "Matchlock",
+    "keywords": [
+      "화승",
+      "총신",
+      "가늠자"
+    ],
+    "period": "조선 후기",
+    "description": "강력한 원거리 단발 공격, 명중 시 높은 데미지"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

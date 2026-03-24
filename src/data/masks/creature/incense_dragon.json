@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "향로 연기룡",
+    "nameEng": "Incense Dragon",
+    "keywords": [
+      "보라색 연기",
+      "실체 없음",
+      "독기"
+    ],
+    "period": "백제/고려",
+    "description": "연기 형태의 몸으로 물리 공격을 무시하는 마법 몹"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

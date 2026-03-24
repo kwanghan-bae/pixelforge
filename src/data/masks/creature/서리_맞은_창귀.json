@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "서리 맞은 창귀",
+    "nameEng": "",
+    "keywords": [
+      "얼음 결정",
+      "푸른 피부",
+      "호랑이 발톱"
+    ],
+    "period": "북방",
+    "description": "빙결 속성을 가진 창귀 변종, 이동 속도 저하"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

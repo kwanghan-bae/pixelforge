@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "망나니의 보조자",
+    "nameEng": "Helper",
+    "keywords": [
+      "붉은 술병",
+      "칼 숫돌",
+      "거구"
+    ],
+    "period": "조선",
+    "description": "망나니 몹의 옆에서 공격력을 증폭시켜주는 버퍼"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

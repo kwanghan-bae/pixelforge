@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "name": "Dokkaebi Horn"
+  },
+  "layers": [
+    {
+      "name": "horn",
+      "colorIndex": 21,
+      "pixels": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    }
+  ]
+}

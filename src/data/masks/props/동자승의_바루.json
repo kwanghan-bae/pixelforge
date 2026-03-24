@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "동자승의 바루",
+    "nameEng": "",
+    "keywords": [
+      "나무 그릇",
+      "소박함",
+      "성물"
+    ],
+    "period": "공통",
+    "description": "식량 아이템 보관 시 회복 효율 및 유통기한 증가"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

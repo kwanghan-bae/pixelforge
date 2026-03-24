@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "철갑 상어 괴수",
+    "nameEng": "",
+    "keywords": [
+      "강철 비늘",
+      "뾰족한 코",
+      "거대 꼬리"
+    ],
+    "period": "조선/한강",
+    "description": "한강 깊은 곳에서 배를 뒤엎는 수중 돌격형 몹"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

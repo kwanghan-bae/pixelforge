@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "신기전 발사 수레",
+    "nameEng": "",
+    "keywords": [
+      "목재 바퀴",
+      "발사대",
+      "화약"
+    ],
+    "period": "조선",
+    "description": "거점에 배치하여 대규모 화살 비를 퍼붓는 공성 기구"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

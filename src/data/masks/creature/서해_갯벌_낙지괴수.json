@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "서해 갯벌 낙지괴수",
+    "nameEng": "",
+    "keywords": [
+      "거대 촉수",
+      "진흙 위장",
+      "점액"
+    ],
+    "period": "공통",
+    "description": "갯벌 속 매복형 몹, 촉수로 이동 속도 저하"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

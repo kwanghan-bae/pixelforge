@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "북방의 설인",
+    "nameEng": "Seolin",
+    "keywords": [
+      "하얀 긴 털",
+      "얼음 몽둥이",
+      "눈보라"
+    ],
+    "period": "북방/공통",
+    "description": "극한의 추위 속에서 거주하는 괴력의 아인종 몬스터"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

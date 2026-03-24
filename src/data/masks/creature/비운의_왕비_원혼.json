@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "비운의 왕비 원혼",
+    "nameEng": "",
+    "keywords": [
+      "화려한 당의",
+      "피 묻은 비녀",
+      "매혹"
+    ],
+    "period": "공통",
+    "description": "죽음의 무도를 추며 주변 플레이어의 체력을 흡수"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

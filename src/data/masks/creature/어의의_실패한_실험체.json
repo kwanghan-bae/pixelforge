@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "어의의 실패한 실험체",
+    "nameEng": "",
+    "keywords": [
+      "약탕기 머리",
+      "여러 개의 팔",
+      "약초 가시"
+    ],
+    "period": "조선",
+    "description": "한약재와 시체가 뒤섞인 기이한 형태의 연금술 괴물"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

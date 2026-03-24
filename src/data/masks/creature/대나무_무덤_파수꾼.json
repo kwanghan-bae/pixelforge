@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "대나무 무덤 파수꾼",
+    "nameEng": "",
+    "keywords": [
+      "죽창 팔",
+      "옹이 구멍 눈",
+      "가시 덩굴"
+    ],
+    "period": "민담",
+    "description": "무덤가 대나무가 시신을 먹고 변이한 식물형 괴물"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

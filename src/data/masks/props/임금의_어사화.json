@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "임금의 어사화",
+    "nameEng": "",
+    "keywords": [
+      "종이꽃",
+      "합격 장식",
+      "명예"
+    ],
+    "period": "조선",
+    "description": "장착 시 모든 스탯 +5 및 상점 아이템 20% 할인 혜택"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

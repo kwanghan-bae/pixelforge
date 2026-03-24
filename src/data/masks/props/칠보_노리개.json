@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "칠보 노리개",
+    "nameEng": "",
+    "keywords": [
+      "일곱 보석",
+      "매듭",
+      "화려함"
+    ],
+    "period": "조선",
+    "description": "행운(LUK) 수치를 높여 희귀 아이템 드랍률 상승"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

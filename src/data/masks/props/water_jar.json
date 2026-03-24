@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "물항아리",
+    "nameEng": "Water Jar",
+    "keywords": [
+      "진흙",
+      "냉기",
+      "갈증 해소"
+    ],
+    "period": "공통",
+    "description": "스테미나 회복 속도를 높여주는 신선한 물 저장용"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

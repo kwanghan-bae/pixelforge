@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "저승의 길잡이 개",
+    "nameEng": "",
+    "keywords": [
+      "검은 털",
+      "불타는 눈",
+      "쇠사슬"
+    ],
+    "period": "설화",
+    "description": "보이지 않는 길을 열거나 플레이어를 미궁으로 유도"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

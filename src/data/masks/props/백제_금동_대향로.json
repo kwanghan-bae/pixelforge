@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "백제 금동 대향로",
+    "nameEng": "",
+    "keywords": [
+      "연꽃",
+      "봉황",
+      "신비로운 연기"
+    ],
+    "period": "백제",
+    "description": "사용 시 주변 파티원 전원의 체력과 마나를 지속 회복"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

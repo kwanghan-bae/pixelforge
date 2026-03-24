@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "가야 덩이쇠",
+    "nameEng": "Iron Ingot",
+    "keywords": [
+      "철괴",
+      "납작한 모양",
+      "재료"
+    ],
+    "period": "가야",
+    "description": "최상급 철제 장비 제작 및 강화를 위한 핵심 재료"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

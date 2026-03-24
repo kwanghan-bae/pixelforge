@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "부서진 거북선 혼령",
+    "nameEng": "",
+    "keywords": [
+      "용머리 투구",
+      "검은 연기",
+      "철갑"
+    ],
+    "period": "조선",
+    "description": "부서진 판옥선 잔해가 뭉쳐 돌격하는 거대 언데드"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "등롱",
+    "nameEng": "Hand Lantern",
+    "keywords": [
+      "창호지",
+      "촛불",
+      "대나무"
+    ],
+    "period": "조선",
+    "description": "밤이나 던전 안에서 시야를 밝혀주는 휴대용 조명"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "백제 금동 용",
+    "nameEng": "",
+    "keywords": [
+      "금동 장식",
+      "푸른 불꽃",
+      "비늘"
+    ],
+    "period": "백제",
+    "description": "향로에서 튀어나온 수호룡, 광역 화염 브레스 사용"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

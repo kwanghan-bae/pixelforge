@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "빙벽 속의 손돌",
+    "nameEng": "",
+    "keywords": [
+      "얼음 조각",
+      "매서운 바람",
+      "비명"
+    ],
+    "period": "설화",
+    "description": "추위 그 자체가 형상화된 보스, 지속 냉기 피해"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

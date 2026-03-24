@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "벽란도 보물 상자",
+    "nameEng": "",
+    "keywords": [
+      "서역 문양",
+      "비단 장식",
+      "금화"
+    ],
+    "period": "고려",
+    "description": "열 때마다 무작위로 서역/동양 희귀 소모품 획득"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

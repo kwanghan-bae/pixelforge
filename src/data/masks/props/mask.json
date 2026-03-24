@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "부네 탈",
+    "nameEng": "Mask",
+    "keywords": [
+      "붉은 볼",
+      "요염함",
+      "유혹"
+    ],
+    "period": "민담",
+    "description": "착용 시 남성형 적의 어그로를 끌거나 명중률을 낮춤"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

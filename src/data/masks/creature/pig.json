@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "제주 돗괴물",
+    "nameEng": "Pig",
+    "keywords": [
+      "돼지 머리",
+      "인간 몸",
+      "거구"
+    ],
+    "period": "설화",
+    "description": "엄청난 힘으로 돌진하여 지형물을 파괴하는 요괴"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

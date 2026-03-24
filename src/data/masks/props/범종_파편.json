@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "범종 파편",
+    "nameEng": "",
+    "keywords": [
+      "청동",
+      "비천상 문양",
+      "소리"
+    ],
+    "period": "신라",
+    "description": "방패 강화 재료, 피격 시 광역 음파 스턴 발생 확률"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

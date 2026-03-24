@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "혼천의 수정구",
+    "nameEng": "",
+    "keywords": [
+      "천체도",
+      "수정",
+      "별자리"
+    ],
+    "period": "조선",
+    "description": "밤 시간대 지능(INT) 수치 대폭 상승 및 별빛 폭격"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

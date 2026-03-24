@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "신라 토우",
+    "nameEng": "Groom",
+    "keywords": [
+      "점토",
+      "말 탄 사람",
+      "주술"
+    ],
+    "period": "신라",
+    "description": "사용 시 일시적으로 환영 기병 1기를 소환함"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

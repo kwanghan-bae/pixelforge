@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "그슨새",
+    "nameEng": "Rainy Ghost",
+    "keywords": [
+      "젖은 삿갓",
+      "도롱이",
+      "낫"
+    ],
+    "period": "제주",
+    "description": "비 오는 날 안개 속에서 즉사기를 시전하는 보스"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

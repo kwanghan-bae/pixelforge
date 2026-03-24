@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "일월오봉도 악령",
+    "nameEng": "",
+    "keywords": [
+      "병풍 조각",
+      "일식과 월식",
+      "산맥"
+    ],
+    "period": "조선/설화",
+    "description": "병풍 속에서 튀어나온 정령, 낮과 밤에 따라 패턴 변화"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

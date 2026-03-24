@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "역병 든 내의원 원혼",
+    "nameEng": "",
+    "keywords": [
+      "피 묻은 침통",
+      "썩은 약탕기",
+      "너울"
+    ],
+    "period": "조선",
+    "description": "광역 전염병 디버프를 뿌리는 언데드 서포터 몹"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

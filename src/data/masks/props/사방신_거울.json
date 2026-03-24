@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "사방신 거울",
+    "nameEng": "",
+    "keywords": [
+      "청룡/백호/주작/현무",
+      "반사"
+    ],
+    "period": "삼국",
+    "description": "네 가지 속성 저항력을 고루 갖춘 방어형 장신구"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

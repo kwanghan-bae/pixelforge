@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "그릇 귀신",
+    "nameEng": "Tsukumogami",
+    "keywords": [
+      "깨진 사발",
+      "덜그럭 소리",
+      "파편"
+    ],
+    "period": "민담",
+    "description": "주방이나 폐가에서 나타나 파편으로 공격"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

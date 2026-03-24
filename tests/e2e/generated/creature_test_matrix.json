@@ -1,0 +1,24 @@
+[
+  {
+    "name": "creature_special_gumiho",
+    "params": {
+      "archetype": "beast"
+    },
+    "mask": "beast/tiger_body.json",
+    "keywords": [
+      "gumiho"
+    ],
+    "special": true
+  },
+  {
+    "name": "creature_special_dokkaebi",
+    "params": {
+      "archetype": "humanoid"
+    },
+    "mask": "humanoid/basic_human.json",
+    "keywords": [
+      "dokkaebi"
+    ],
+    "special": true
+  }
+]

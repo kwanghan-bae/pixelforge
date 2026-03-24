@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "피갑",
+    "nameEng": "Leather Armor",
+    "keywords": [
+      "질긴 가죽",
+      "옻칠",
+      "경량"
+    ],
+    "period": "삼국/조선",
+    "description": "가볍고 활동성이 뛰어난 보병용 가죽 갑옷"
+  },
+  "layers": [
+    {
+      "name": "blade",
+      "colorIndex": 20,
+      "pixels": [
+        [
+          16,
+          10
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "hilt",
+      "colorIndex": 48,
+      "pixels": [
+        [
+          16,
+          17
+        ],
+        [
+          16,
+          18
+        ]
+      ]
+    }
+  ]
+}

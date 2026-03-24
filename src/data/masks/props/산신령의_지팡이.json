@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "산신령의 지팡이",
+    "nameEng": "",
+    "keywords": [
+      "소나무 옹이",
+      "안개",
+      "이끼"
+    ],
+    "period": "설화",
+    "description": "사용 시 주변에 안개를 소환하여 적의 시야를 가림"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

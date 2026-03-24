@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "변이된 진묘수",
+    "nameEng": "",
+    "keywords": [
+      "무령왕릉",
+      "석수(石獸)",
+      "날카로운 뿔"
+    ],
+    "period": "백제",
+    "description": "고분의 수호 석수가 깨어나 침입자를 들이받음"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

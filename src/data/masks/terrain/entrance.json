@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "동해 용궁",
+    "nameEng": "Entrance",
+    "keywords": [
+      "소라 껍데기 문",
+      "물거품",
+      "산호초"
+    ],
+    "period": "설화/수중",
+    "description": "수중 탐험의 입구. 산소 게이지 관리가 필요한 구역"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

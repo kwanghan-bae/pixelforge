@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "거대 지렁이",
+    "nameEng": "Tudoji",
+    "keywords": [
+      "점액질 몸",
+      "거대 이빨",
+      "땅울림"
+    ],
+    "period": "민담",
+    "description": "지면 아래에서 진동을 일으켜 광역 넉백 유발"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

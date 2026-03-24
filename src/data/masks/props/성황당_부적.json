@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "성황당 부적",
+    "nameEng": "",
+    "keywords": [
+      "오색 천",
+      "붉은 글씨",
+      "보호"
+    ],
+    "period": "민담",
+    "description": "특정 구역에 설치 시 몬스터의 리스폰을 억제"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

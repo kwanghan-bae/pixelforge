@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "사발통문 서첩",
+    "nameEng": "",
+    "keywords": [
+      "원형 수인",
+      "한지",
+      "결의"
+    ],
+    "period": "조선",
+    "description": "용병 부대를 고용할 때 필요한 특수 계약 아이템"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

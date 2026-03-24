@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "보부상의 패랭이",
+    "nameEng": "",
+    "keywords": [
+      "목화 솜",
+      "대나무",
+      "장식"
+    ],
+    "period": "조선",
+    "description": "거래 시 판매 가격 상승 및 매입 가격 인하"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

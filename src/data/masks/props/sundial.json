@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "앙부일구",
+    "nameEng": "Sundial",
+    "keywords": [
+      "청동 가마솥",
+      "해시계",
+      "침"
+    ],
+    "period": "조선",
+    "description": "낮 시간 동안 시야 반경과 명중률을 비약적 상승"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

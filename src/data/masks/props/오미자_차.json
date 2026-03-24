@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "오미자 차",
+    "nameEng": "",
+    "keywords": [
+      "붉은 빛",
+      "다섯 가지 맛"
+    ],
+    "period": "공통",
+    "description": "사용 시 일시적으로 모든 속성 저항력 10% 상승"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

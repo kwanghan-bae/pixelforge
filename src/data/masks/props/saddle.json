@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "천마도 안장",
+    "nameEng": "Saddle",
+    "keywords": [
+      "날개 달린 말",
+      "화려한 문양",
+      "가죽"
+    ],
+    "period": "신라",
+    "description": "탈것의 이동 속도 및 점프력 대폭 증가"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

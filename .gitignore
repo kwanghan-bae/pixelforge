@@ -1,0 +1,99 @@
+# Dependencies
+node_modules
+dist-cli
+output
+
+# Build outputs
+*.log
+*.glb
+*.gltf
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+*~
+*.backup
+
+# Project specific
+# Generated artifacts
+assets/
+reports/
+final_all_assets/
+
+# Test outputs
+creature_test/
+manifest_test/
+manifestation_*/
+
+# Temporary working directories
+manifestation_v*/
+reference_images/
+scripts/*_verification_output/
+scripts/image_search_log.json
+scripts/deduplication_report.json
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+
+# Package manager
+package-lock.json
+
+# Legacy scripts
+scripts/extract_metadata.js
+scripts/metadata_extractor.js
+scripts/scaffold_armor_parts.js
+scripts/scaffold_building_parts.js
+scripts/scaffold_creature_parts.js
+scripts/scaffold_manifest_masks.js
+scripts/scaffold_masks.js
+scripts/test_conversion.js
+scripts/test_loading.js
+scripts/verify_integrated_pipeline.js
+scripts/verify_manifest.js
+scripts/verify_report.js
+scripts/mask_verification_output/
+src/data/masks.backup/
+
+# Static masks (dynamically fetched or built, optional to ignore if large)
+public/masks/
+
+# Extra generated & debug logs
+test_*.txt
+test_*.json
+trace_*.tmp
+debug_*.png
+*.log
+
+# Legacy data files
+src/data/asset_manifest.json
+src/data/manifest.json
+node_modules
+
+# Agent Memory
+agent_memory.db
+
+# Build & Test
+dist/
+target/
+verify_*.js
+tools/mask-processor/verify_*.js
+coverage/
+test-results/
+.github/copilot-instructions.md
+.cursorrules
+.clinerules
+.windsurfrules
+.opencode/AGENTS.md

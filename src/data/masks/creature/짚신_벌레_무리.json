@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "짚신 벌레 무리",
+    "nameEng": "",
+    "keywords": [
+      "낡은 짚신",
+      "군집 이동",
+      "짚먼지"
+    ],
+    "period": "민담",
+    "description": "수많은 짚신이 합쳐져 파도처럼 밀려오는 적"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "무당의 오색 부채",
+    "nameEng": "",
+    "keywords": [
+      "오방색",
+      "깃털",
+      "주술"
+    ],
+    "period": "민담",
+    "description": "사용 시 바람 속성 마법의 위력과 범위를 대폭 확장"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

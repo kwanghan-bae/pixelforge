@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "철퇴",
+    "nameEng": "Iron Flail",
+    "keywords": [
+      "육각형 머리",
+      "쇠사슬",
+      "타격"
+    ],
+    "period": "고려/조선",
+    "description": "중갑을 입은 적의 방어력을 무시하는 둔기류 무기"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

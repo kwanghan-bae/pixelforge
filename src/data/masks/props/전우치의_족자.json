@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "전우치의 족자",
+    "nameEng": "",
+    "keywords": [
+      "두루마리",
+      "그림",
+      "차원"
+    ],
+    "period": "설화",
+    "description": "사용 시 이전에 저장한 '그림(좌표)'으로 즉시 이동"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

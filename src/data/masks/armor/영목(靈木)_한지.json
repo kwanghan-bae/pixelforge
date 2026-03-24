@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "영목(靈木) 한지",
+    "nameEng": "",
+    "keywords": [
+      "닥나무",
+      "신령한 기운",
+      "질김"
+    ],
+    "period": "공통",
+    "description": "찢어지지 않는 한지, 최상급 부적이나 지갑(종이갑옷) 재료"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

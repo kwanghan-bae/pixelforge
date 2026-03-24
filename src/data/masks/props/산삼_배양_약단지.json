@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "산삼 배양 약단지",
+    "nameEng": "",
+    "keywords": [
+      "옹기",
+      "황금색 액체",
+      "회복"
+    ],
+    "period": "공통",
+    "description": "파티원 전체의 체력과 상태이상을 즉시 회복시키는 약"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

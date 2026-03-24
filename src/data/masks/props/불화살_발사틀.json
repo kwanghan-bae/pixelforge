@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "불화살 발사틀",
+    "nameEng": "",
+    "keywords": [
+      "나무 틀",
+      "도화선",
+      "다연장"
+    ],
+    "period": "조선",
+    "description": "한 번에 여러 발의 화전을 투사하는 설치형 기믹"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

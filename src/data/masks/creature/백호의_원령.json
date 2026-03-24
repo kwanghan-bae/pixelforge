@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "백호의 원령",
+    "nameEng": "",
+    "keywords": [
+      "하얀 불꽃 갈기",
+      "포효",
+      "구름"
+    ],
+    "period": "설화",
+    "description": "산악 지형 보스, 포효로 플레이어를 공포 상태로 만듦"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

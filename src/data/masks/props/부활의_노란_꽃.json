@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "부활의 노란 꽃",
+    "nameEng": "",
+    "keywords": [
+      "바리공주",
+      "꽃잎",
+      "빛"
+    ],
+    "period": "설화",
+    "description": "사망한 아군을 30% 체력으로 즉시 소생시키는 소모품"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

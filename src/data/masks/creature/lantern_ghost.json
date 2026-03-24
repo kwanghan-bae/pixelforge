@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "등롱귀",
+    "nameEng": "Lantern Ghost",
+    "keywords": [
+      "등롱 불빛",
+      "공중 부양",
+      "그림자"
+    ],
+    "period": "민담",
+    "description": "불빛으로 유혹해 낭떠러지로 떨어뜨리는 요괴"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

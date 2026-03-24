@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "용궁의 반란군",
+    "nameEng": "",
+    "keywords": [
+      "게 껍질 갑옷",
+      "집게 사슬",
+      "물대포"
+    ],
+    "period": "설화",
+    "description": "용왕에게 반항하는 수인형 군단병 (정예 몹)"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

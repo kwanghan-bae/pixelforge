@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "비거의 태엽",
+    "nameEng": "",
+    "keywords": [
+      "황동 톱니",
+      "강력한 스프링"
+    ],
+    "period": "설화",
+    "description": "기계 장치 아이템의 가동 시간을 늘려주는 강화 부품"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

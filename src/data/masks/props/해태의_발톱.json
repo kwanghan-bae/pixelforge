@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "해태의 발톱",
+    "nameEng": "",
+    "keywords": [
+      "화강암",
+      "날카로움",
+      "화재 방어"
+    ],
+    "period": "설화",
+    "description": "화염 속성 공격을 튕겨내는 방패 제작 핵심 재료"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

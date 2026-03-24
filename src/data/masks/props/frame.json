@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "보부상의 지게",
+    "nameEng": "Frame",
+    "keywords": [
+      "나무 틀",
+      "지팡이",
+      "적재"
+    ],
+    "period": "조선",
+    "description": "소지 아이템 무게 페널티를 대폭 완화하는 가방"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

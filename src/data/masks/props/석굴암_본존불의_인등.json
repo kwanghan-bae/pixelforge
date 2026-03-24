@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "석굴암 본존불의 인등",
+    "nameEng": "",
+    "keywords": [
+      "신성한 빛",
+      "온기",
+      "수호"
+    ],
+    "period": "신라",
+    "description": "반경 내 모든 악귀의 접근을 막는 강력한 수호 등불"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

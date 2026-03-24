@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "바다 이끼 여인",
+    "nameEng": "",
+    "keywords": [
+      "미역 머리카락",
+      "조개 껍데기",
+      "낫"
+    ],
+    "period": "설화",
+    "description": "타락한 해녀의 혼령, 작살과 낫으로 수중 습격"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

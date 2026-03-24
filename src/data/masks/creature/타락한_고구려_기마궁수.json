@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "타락한 고구려 기마궁수",
+    "nameEng": "",
+    "keywords": [
+      "해골 말",
+      "뼈 화살",
+      "깃털 장식"
+    ],
+    "period": "고구려",
+    "description": "거리를 유지하며 유도 기능이 있는 뼈 화살 발사"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

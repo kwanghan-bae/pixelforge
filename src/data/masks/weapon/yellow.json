@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "부활의 꽃",
+    "nameEng": "Yellow",
+    "keywords": [
+      "바리공주",
+      "노란 꽃",
+      "치유"
+    ],
+    "period": "설화",
+    "description": "사망한 파티원을 50%의 체력으로 부활시키는 아이템"
+  },
+  "layers": [
+    {
+      "name": "blade",
+      "colorIndex": 20,
+      "pixels": [
+        [
+          16,
+          10
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "hilt",
+      "colorIndex": 48,
+      "pixels": [
+        [
+          16,
+          17
+        ],
+        [
+          16,
+          18
+        ]
+      ]
+    }
+  ]
+}

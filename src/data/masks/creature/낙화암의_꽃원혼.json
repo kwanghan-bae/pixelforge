@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "낙화암의 꽃원혼",
+    "nameEng": "",
+    "keywords": [
+      "흩날리는 꽃잎",
+      "비단 띠",
+      "눈물"
+    ],
+    "period": "백제",
+    "description": "꽃잎 안개를 뿌려 시야를 가리고 정신력을 깎음"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

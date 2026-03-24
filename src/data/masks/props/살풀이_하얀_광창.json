@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "살풀이 하얀 광창",
+    "nameEng": "",
+    "keywords": [
+      "긴 비단 천",
+      "유연함",
+      "구속"
+    ],
+    "period": "민담",
+    "description": "적을 묶어 일정 시간 동안 이동 불가 상태로 만듦"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "팽배 가죽",
+    "nameEng": "Shield Skin",
+    "keywords": [
+      "질긴 가죽",
+      "방패 보수",
+      "방어"
+    ],
+    "period": "조선",
+    "description": "방패 내구도 수리 및 물리 방어력 강화 재료"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

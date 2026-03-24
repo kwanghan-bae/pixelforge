@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "심마니 곡괭이",
+    "nameEng": "",
+    "keywords": [
+      "무쇠 날",
+      "가죽 손잡이",
+      "정밀"
+    ],
+    "period": "공통",
+    "description": "약초 채집 시 '상급' 이상의 영초 획득 확률 상승"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

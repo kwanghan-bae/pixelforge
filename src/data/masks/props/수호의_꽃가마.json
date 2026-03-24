@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "수호의 꽃가마",
+    "nameEng": "",
+    "keywords": [
+      "비단 장막",
+      "가마 가사",
+      "결계"
+    ],
+    "period": "조선",
+    "description": "탑승 이동 시 외부 공격으로부터 완벽하게 보호받는 이동 수단"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

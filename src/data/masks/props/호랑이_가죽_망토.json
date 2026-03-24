@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "호랑이 가죽 망토",
+    "nameEng": "",
+    "keywords": [
+      "호랑이 무늬",
+      "위엄",
+      "보온"
+    ],
+    "period": "공통",
+    "description": "착용 시 야수형 몬스터들이 선제공격을 하지 않음"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

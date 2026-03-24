@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "창귀의 녹슨 사슬",
+    "nameEng": "",
+    "keywords": [
+      "쇠사슬",
+      "푸른 불꽃",
+      "속박"
+    ],
+    "period": "민담",
+    "description": "적의 발목을 묶어 이동 속도를 90% 저하시킴"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

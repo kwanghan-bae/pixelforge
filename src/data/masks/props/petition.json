@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "상소문",
+    "nameEng": "Petition",
+    "keywords": [
+      "두루마리",
+      "붓글씨",
+      "결단"
+    ],
+    "period": "조선",
+    "description": "특정 NPC와의 적대 관계를 해소하는 퀘스트 아이템"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

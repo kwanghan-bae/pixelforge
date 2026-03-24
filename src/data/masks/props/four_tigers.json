@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "사인검",
+    "nameEng": "Four Tigers",
+    "keywords": [
+      "호랑이 기운",
+      "벽사",
+      "별자리"
+    ],
+    "period": "조선",
+    "description": "인년/인월/인일/인시에 제작, 악귀형 적 즉사 확률 보유"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

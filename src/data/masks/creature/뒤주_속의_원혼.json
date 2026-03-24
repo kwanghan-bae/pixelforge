@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "뒤주 속의 원혼",
+    "nameEng": "",
+    "keywords": [
+      "낡은 뒤주",
+      "긁는 소리",
+      "어둠"
+    ],
+    "period": "조선",
+    "description": "뒤주 근처 접근 시 튀어나와 플레이어를 가둠"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

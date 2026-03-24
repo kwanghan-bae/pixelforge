@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "죽절 단소",
+    "nameEng": "",
+    "keywords": [
+      "대나무 마디",
+      "맑은 소리"
+    ],
+    "period": "조선",
+    "description": "연주 시 몬스터의 적개심(Aggro)을 낮추는 악기"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

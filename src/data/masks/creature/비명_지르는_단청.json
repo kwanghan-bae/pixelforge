@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "비명 지르는 단청",
+    "nameEng": "",
+    "keywords": [
+      "화려한 문양",
+      "기괴한 눈",
+      "압착"
+    ],
+    "period": "조선/고려",
+    "description": "건물 천장에 붙어 있다가 플레이어를 덮치는 위장 몹"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

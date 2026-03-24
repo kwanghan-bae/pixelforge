@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "바리공주의 무장승 방울",
+    "nameEng": "",
+    "keywords": [
+      "저승길",
+      "성불",
+      "은색 소리"
+    ],
+    "period": "설화",
+    "description": "언데드 몬스터를 아군으로 부리거나 즉시 성불시킴"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

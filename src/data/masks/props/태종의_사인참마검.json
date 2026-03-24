@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "태종의 사인참마검",
+    "nameEng": "",
+    "keywords": [
+      "거대 도검",
+      "벽사",
+      "왕의 검"
+    ],
+    "period": "조선",
+    "description": "거대 보스 몬스터에게 추가 데미지 50% 부여"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

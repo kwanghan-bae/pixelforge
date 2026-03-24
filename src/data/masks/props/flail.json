@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "편곤",
+    "nameEng": "Flail",
+    "keywords": [
+      "쇠사슬",
+      "타격",
+      "회전"
+    ],
+    "period": "조선",
+    "description": "마상에서 휘두르는 도깨비방망이 형태의 타격 무기"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

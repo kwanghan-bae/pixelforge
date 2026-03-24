@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "가시나무 울타리",
+    "nameEng": "",
+    "keywords": [
+      "가시",
+      "덩굴",
+      "방어"
+    ],
+    "period": "공통",
+    "description": "거점에 설치하여 접근하는 적에게 지속 데미지 부여"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

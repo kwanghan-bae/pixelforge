@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "조선 살수 유령",
+    "nameEng": "",
+    "keywords": [
+      "검은 복면",
+      "쇠사슬",
+      "연기"
+    ],
+    "period": "조선",
+    "description": "완벽한 은신을 사용하며 뒤에서 비수를 꽂는 적"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

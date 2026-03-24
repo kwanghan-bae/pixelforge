@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "흑백 바둑돌",
+    "nameEng": "Trap",
+    "keywords": [
+      "조약돌",
+      "흑과 백",
+      "진법"
+    ],
+    "period": "공통",
+    "description": "지면에 뿌려 적의 발을 묶거나 명중률을 낮추는 함정 아이템"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "매 사냥용 장갑",
+    "nameEng": "",
+    "keywords": [
+      "두꺼운 가죽",
+      "쇠고리",
+      "토시"
+    ],
+    "period": "고려",
+    "description": "매 소환수의 공격력과 복귀 속도를 높여주는 전용 장비"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "가야 덩이쇠",
+    "nameEng": "Iron",
+    "keywords": [
+      "철괴",
+      "재료",
+      "가야의 힘"
+    ],
+    "period": "가야",
+    "description": "모든 철제 무기의 등급을 한 단계 올리는 강화 재료"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "어둑시니의 연기",
+    "nameEng": "",
+    "keywords": [
+      "검은 연기",
+      "그림자",
+      "암전"
+    ],
+    "period": "민담",
+    "description": "사용 시 주변 적들의 시야를 0으로 만드는 연막탄"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

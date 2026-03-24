@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "장승 조각칼",
+    "nameEng": "",
+    "keywords": [
+      "나무 손잡이",
+      "날카로운 끝"
+    ],
+    "period": "민담",
+    "description": "설치형 버프 아이템인 '장승' 제작 시 필수 도구"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

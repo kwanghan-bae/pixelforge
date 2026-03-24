@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "혼돈의 기린",
+    "nameEng": "Chaos Kirin",
+    "keywords": [
+      "오색 비늘",
+      "뿔 전격",
+      "정화 불가"
+    ],
+    "period": "설화",
+    "description": "모든 버프를 해제하고 무작위 상태이상을 부여"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

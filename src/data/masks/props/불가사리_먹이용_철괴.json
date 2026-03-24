@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "불가사리 먹이용 철괴",
+    "nameEng": "",
+    "keywords": [
+      "고철",
+      "쇳물",
+      "유인"
+    ],
+    "period": "설화",
+    "description": "불가사리 소환수를 성장시키거나 야생 개체를 유인하는 템"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

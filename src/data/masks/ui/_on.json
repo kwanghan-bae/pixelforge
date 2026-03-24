@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "premium",
+    "name": "자동 전투 ON",
+    "nameEng": "",
+    "keywords": [
+      "도장 주변으로 붉은 기운이 계속 회전"
+    ],
+    "period": "붉은색 도장(인주)이 찍힌 상태",
+    "description": "방치 모드 활성화 표시"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 16,
+      "pixels": [
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          11
+        ]
+      ]
+    },
+    {
+      "name": "accent",
+      "colorIndex": 126,
+      "pixels": [
+        [
+          12,
+          12
+        ]
+      ]
+    }
+  ]
+}

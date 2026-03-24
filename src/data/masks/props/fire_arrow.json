@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "화전",
+    "nameEng": "Fire Arrow",
+    "keywords": [
+      "횃불",
+      "기름 주머니",
+      "화살"
+    ],
+    "period": "공통",
+    "description": "명중 시 화염 데미지를 입히는 원거리 소모품"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

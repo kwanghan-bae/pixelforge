@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "동굴 메아리 요괴",
+    "nameEng": "",
+    "keywords": [
+      "실체 없는 목소리",
+      "음파 파동"
+    ],
+    "period": "공통",
+    "description": "플레이어의 공격 소리를 증폭시켜 반사하는 특수 몹"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

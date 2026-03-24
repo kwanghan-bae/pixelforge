@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "용궁의 여의주",
+    "nameEng": "",
+    "keywords": [
+      "푸른 구슬",
+      "바다의 힘",
+      "전설"
+    ],
+    "period": "설화",
+    "description": "수중 전투력 200% 상승 및 물줄기 브레스 사용 가능"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

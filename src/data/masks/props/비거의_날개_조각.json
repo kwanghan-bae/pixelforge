@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "비거의 날개 조각",
+    "nameEng": "",
+    "keywords": [
+      "가죽막",
+      "나무 프레임"
+    ],
+    "period": "설화",
+    "description": "낙하 시 펼치면 낙하 속도를 늦춰주는 소모성 장비"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

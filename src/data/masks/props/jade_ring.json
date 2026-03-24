@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "옥가락지",
+    "nameEng": "Jade Ring",
+    "keywords": [
+      "비취색",
+      "원형",
+      "매끄러움"
+    ],
+    "period": "공통",
+    "description": "마나 소비량 감소 및 마법 명중률 보정 장신구"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "망나니의 술",
+    "nameEng": "Buff",
+    "keywords": [
+      "붉은 술",
+      "독함",
+      "광기"
+    ],
+    "period": "조선",
+    "description": "사용 시 일시적으로 공격력이 폭증하나 방어력 급감"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

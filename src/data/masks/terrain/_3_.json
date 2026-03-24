@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "지옥 3층: 화탕 지옥",
+    "nameEng": "",
+    "keywords": [
+      "끓는 가마솥",
+      "용암 강",
+      "유황"
+    ],
+    "period": "설화",
+    "description": "뜨거운 기름이 튀며 발판이 실시간으로 녹는 맵"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

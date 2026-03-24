@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "버려진 검은 가마",
+    "nameEng": "",
+    "keywords": [
+      "비단 장막",
+      "보이지 않는 가마꾼"
+    ],
+    "period": "조선",
+    "description": "가마 안으로 플레이어를 납치해 지속 데미지를 입힘"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

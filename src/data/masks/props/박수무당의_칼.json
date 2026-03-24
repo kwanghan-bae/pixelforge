@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "박수무당의 칼",
+    "nameEng": "",
+    "keywords": [
+      "날카로움",
+      "방울 장식",
+      "강신"
+    ],
+    "period": "민담",
+    "description": "공격 시 낮은 확률로 신령의 힘(추가 타격) 발동"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

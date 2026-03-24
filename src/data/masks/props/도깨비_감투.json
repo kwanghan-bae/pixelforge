@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "도깨비 감투",
+    "nameEng": "",
+    "keywords": [
+      "짚",
+      "투명화",
+      "낡은 외형"
+    ],
+    "period": "설화",
+    "description": "착용 시 플레이어를 투명 상태로 만드는 은신 장비"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

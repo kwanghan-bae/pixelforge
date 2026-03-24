@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "고려 비색 찻잔",
+    "nameEng": "",
+    "keywords": [
+      "청자",
+      "연꽃 무늬",
+      "은은한 광택"
+    ],
+    "period": "고려",
+    "description": "사용 시 마나(MP) 재생 속도 및 지능 수치 일시 상승"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

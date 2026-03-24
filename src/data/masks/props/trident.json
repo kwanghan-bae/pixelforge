@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "당파",
+    "nameEng": "Trident",
+    "keywords": [
+      "삼지창",
+      "포졸",
+      "제압"
+    ],
+    "period": "조선",
+    "description": "적의 무기를 걸어 채거나 방어하는 데 능한 무기"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

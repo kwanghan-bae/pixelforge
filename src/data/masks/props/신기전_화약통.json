@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "신기전 화약통",
+    "nameEng": "",
+    "keywords": [
+      "화약",
+      "대나무 통",
+      "도화선"
+    ],
+    "period": "조선",
+    "description": "원거리 무기에 폭발 속성을 부여하는 소모성 강화 아이템"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "불가사리의 무쇠 뿔",
+    "nameEng": "",
+    "keywords": [
+      "금속질",
+      "부식",
+      "날카로움"
+    ],
+    "period": "설화",
+    "description": "무기 강화 시 적의 갑옷 내구도를 파괴하는 속성 부여"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

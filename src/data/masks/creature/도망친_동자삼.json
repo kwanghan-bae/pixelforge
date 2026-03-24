@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "도망친 동자삼",
+    "nameEng": "",
+    "keywords": [
+      "어린아이 형상",
+      "뿌리 다리",
+      "붉은 열매"
+    ],
+    "period": "설화",
+    "description": "산삼이 영물이 되어 도망침, 처치 시 고성능 회복템"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

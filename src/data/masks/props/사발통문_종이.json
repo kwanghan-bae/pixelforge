@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "사발통문 종이",
+    "nameEng": "",
+    "keywords": [
+      "원형 서명",
+      "결의",
+      "한지"
+    ],
+    "period": "조선 후기",
+    "description": "반란군 용병 고용 및 동맹 퀘스트 수주 아이템"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

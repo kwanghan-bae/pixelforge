@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "강물의 인신공양 원혼",
+    "nameEng": "",
+    "keywords": [
+      "젖은 한복",
+      "연꽃",
+      "물귀신"
+    ],
+    "period": "설화",
+    "description": "제물로 바쳐진 이들의 원한, 수중 포박에 특화"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

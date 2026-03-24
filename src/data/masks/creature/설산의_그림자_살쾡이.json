@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "설산의 그림자 살쾡이",
+    "nameEng": "",
+    "keywords": [
+      "하얀 털",
+      "얼음 발톱",
+      "은신"
+    ],
+    "period": "북방",
+    "description": "눈 속에 숨어 있다가 순식간에 배후를 노림"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

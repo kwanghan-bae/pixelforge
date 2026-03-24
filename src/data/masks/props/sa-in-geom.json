@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "사인검",
+    "nameEng": "Sa-in-geom",
+    "keywords": [
+      "호랑이 기운",
+      "별자리",
+      "참마검"
+    ],
+    "period": "조선",
+    "description": "인(寅)자가 네 번 겹칠 때 제작, 악귀형 적에게 치명타"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

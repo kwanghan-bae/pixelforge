@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "사인검",
+    "nameEng": "Holy Sword",
+    "keywords": [
+      "호랑이 기운",
+      "별자리 각인"
+    ],
+    "period": "조선",
+    "description": "인(寅)년, 인월, 인일, 인시에 제작된 강력한 퇴마검"
+  },
+  "layers": [
+    {
+      "name": "blade",
+      "colorIndex": 20,
+      "pixels": [
+        [
+          16,
+          10
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          16,
+          16
+        ]
+      ]
+    },
+    {
+      "name": "hilt",
+      "colorIndex": 48,
+      "pixels": [
+        [
+          16,
+          17
+        ],
+        [
+          16,
+          18
+        ]
+      ]
+    }
+  ]
+}

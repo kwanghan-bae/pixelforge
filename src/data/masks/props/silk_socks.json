@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "비단 버선",
+    "nameEng": "Silk Socks",
+    "keywords": [
+      "흰색",
+      "곡선미",
+      "자수"
+    ],
+    "period": "공통",
+    "description": "소음 발생을 줄여 은신 확률을 높여주는 발 장비"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "premium",
+    "name": "잠금 상태",
+    "nameEng": "Locked",
+    "keywords": [
+      "클릭 시 쇠사슬이 철컹거리는 소리와 진동"
+    ],
+    "period": "자물쇠와 쇠사슬이 감긴 아이콘",
+    "description": "미해금 콘텐츠 표시"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 16,
+      "pixels": [
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          11
+        ]
+      ]
+    },
+    {
+      "name": "accent",
+      "colorIndex": 126,
+      "pixels": [
+        [
+          12,
+          12
+        ]
+      ]
+    }
+  ]
+}

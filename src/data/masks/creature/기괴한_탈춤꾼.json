@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "기괴한 탈춤꾼",
+    "nameEng": "",
+    "keywords": [
+      "하회탈(비대칭)",
+      "외줄",
+      "부채"
+    ],
+    "period": "조선",
+    "description": "예측 불가능한 도약과 춤사위로 공격을 회피"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

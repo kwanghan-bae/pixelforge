@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "국새",
+    "nameEng": "National Seal",
+    "keywords": [
+      "황금 거북",
+      "옥",
+      "권위"
+    ],
+    "period": "공통",
+    "description": "국가 퀘스트 완료 및 세력 평판 최대치 해금"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

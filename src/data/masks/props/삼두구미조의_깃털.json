@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "삼두구미조의 깃털",
+    "nameEng": "",
+    "keywords": [
+      "황금 깃털",
+      "불꽃",
+      "비행"
+    ],
+    "period": "설화",
+    "description": "신발 장착 시 낙하 속도 감소 및 고공 도약 가능"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "도술 비기 두루마리",
+    "nameEng": "",
+    "keywords": [
+      "붓글씨",
+      "환영",
+      "안개"
+    ],
+    "period": "설화",
+    "description": "사용 시 주변 지형을 바꿔 적을 미궁에 가두는 일회성 아이템"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

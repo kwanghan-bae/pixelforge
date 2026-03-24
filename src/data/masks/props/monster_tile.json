@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "귀면와",
+    "nameEng": "Monster Tile",
+    "keywords": [
+      "도깨비 얼굴",
+      "구운 점토",
+      "수호"
+    ],
+    "period": "공통",
+    "description": "방패에 부착 시 공포 효과(넉백) 확률 발생"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "대나무 낚싯대",
+    "nameEng": "",
+    "keywords": [
+      "유연함",
+      "명주실",
+      "찌"
+    ],
+    "period": "공통",
+    "description": "낚시 미니게임 성공률 및 희귀 물고기 포획 확률 보정"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

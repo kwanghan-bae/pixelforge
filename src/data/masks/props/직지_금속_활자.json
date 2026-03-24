@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "직지 금속 활자",
+    "nameEng": "",
+    "keywords": [
+      "청동",
+      "글자 각인",
+      "지식"
+    ],
+    "period": "고려",
+    "description": "소지 시 스킬 학습에 필요한 경험치 요구량 15% 감소"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

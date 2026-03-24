@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "가시 당파",
+    "nameEng": "Spiked Trident",
+    "keywords": [
+      "삼지창",
+      "철 가시",
+      "포박"
+    ],
+    "period": "조선",
+    "description": "적의 무기를 걸어 채거나 무장 해제시키는 방어무기"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

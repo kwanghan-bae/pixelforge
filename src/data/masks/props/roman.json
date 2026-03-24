@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "신라 유리 잔",
+    "nameEng": "Roman",
+    "keywords": [
+      "투명한 청색",
+      "이국적",
+      "보석"
+    ],
+    "period": "신라",
+    "description": "버프 음식을 담아 마시면 버프 지속 시간이 3배 증가"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

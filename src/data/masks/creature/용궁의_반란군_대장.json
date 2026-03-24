@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "용궁의 반란군 대장",
+    "nameEng": "",
+    "keywords": [
+      "상어 갑옷",
+      "삼지창",
+      "소라 나팔"
+    ],
+    "period": "설화",
+    "description": "수중 생물들을 지휘하여 대규모 물대포 공격 감행"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

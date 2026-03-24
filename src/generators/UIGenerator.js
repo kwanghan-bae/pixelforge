@@ -1,0 +1,54 @@
+import { Generator } from '../core/Generator.js';
+import { ModularUIStrategy } from './ui/ModularUIStrategy.js';
+
+/**
+ * UIGenerator 클래스는 버튼, 창, 아이콘 등 UI 요소 에셋 생성을 총괄하는 제너레이터입니다.
+ * 내부적으로 ModularUIStrategy를 사용하여 다양한 스타일의 UI를 생성합니다.
+ */
+export class UIGenerator extends Generator {
+    /**
+     * UIGenerator 인스턴스를 초기화합니다.
+     * 
+     * @param {PaletteManager} paletteManager - UI 색상 적용을 위한 팔레트 관리 객체
+     */
+    constructor(paletteManager) {
+        super("generators.ui", 64, 64);
+        
+        /** 
+         * UI 생성의 실제 로직을 수행하는 전략 객체입니다.
+         * @type {ModularUIStrategy} 
+         */
+        this.strategy = new ModularUIStrategy(paletteManager);
+        
+        /**
+         * 제너레이터에서 사용할 파라미터 설정입니다. 전략 객체로부터 가져옵니다.
+         * @type {Object}
+         */
+        this.params = this.strategy.params;
+    }
+
+    /**
+     * 제너레이터의 고유 이름을 반환합니다.
+     * 
+     * @returns {string} 제너레이터 식별 이름 ("generators.ui")
+     */
+    getName() {
+        return "generators.ui";
+    }
+
+    /**
+     * UI 에셋을 실제로 생성(렌더링)합니다.
+     * 
+     * @param {Object} r - 렌더러 객체
+     * @param {number} w - 에셋의 너비
+     * @param {number} h - 에셋의 높이
+     * @param {Object} rng - 난수 생성기 객체
+     * @param {Object} p - 생성 옵션 파라미터
+     * @param {Object} [manifestItem=null] - 매니페스트 아이템 데이터 (선택 사항)
+     * @param {Object} [maskData=null] - 마스크 데이터 (선택 사항)
+     * @returns {Promise<void>|void} 생성 프로세스 완료
+     */
+    generate(r, w, h, rng, p, manifestItem = null, maskData = null) {
+        return this.strategy.generate(r, w, h, rng, p, manifestItem, maskData);
+    }
+}

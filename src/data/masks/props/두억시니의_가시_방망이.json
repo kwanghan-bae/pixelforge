@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "두억시니의 가시 방망이",
+    "nameEng": "",
+    "keywords": [
+      "가시 돌기",
+      "옹이 나무",
+      "공포"
+    ],
+    "period": "설화",
+    "description": "타격 시 적에게 '혼란' 상태이상을 부여하는 중화기"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

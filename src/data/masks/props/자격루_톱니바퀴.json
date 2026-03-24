@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "자격루 톱니바퀴",
+    "nameEng": "",
+    "keywords": [
+      "황동",
+      "정교함",
+      "자동화"
+    ],
+    "period": "조선",
+    "description": "복잡한 기계식 함정이나 장치를 만드는 핵심 재료"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

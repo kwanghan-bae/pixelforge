@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "백제 금동관",
+    "nameEng": "Crown",
+    "keywords": [
+      "불꽃 문양",
+      "금판 세공",
+      "우아함"
+    ],
+    "period": "백제",
+    "description": "착용 시 지능(INT)과 모든 마법 속성 저항력 상승"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

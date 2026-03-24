@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "나전칠기함",
+    "nameEng": "Inlay Box",
+    "keywords": [
+      "전복 껍데기",
+      "옻칠",
+      "영롱함"
+    ],
+    "period": "고려",
+    "description": "귀중품 보관 시 내구도 감소 방지 및 무게 경감"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

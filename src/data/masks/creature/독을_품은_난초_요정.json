@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "독을 품은 난초 요정",
+    "nameEng": "",
+    "keywords": [
+      "보라색 꽃잎",
+      "마비 가루",
+      "덩굴"
+    ],
+    "period": "민담",
+    "description": "아름다운 꽃으로 위장했다가 마비 가루 살포"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

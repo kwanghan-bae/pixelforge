@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "왕실의 엄명",
+    "nameEng": "King's Decree",
+    "keywords": [
+      "황금 어보",
+      "압도적 위엄",
+      "무릎 꿇기"
+    ],
+    "period": "성령/제어",
+    "description": "범위 내 인간형 적들을 강제로 항복(행동 불능) 상태로 만듦"
+  },
+  "layers": [
+    {
+      "name": "core",
+      "colorIndex": 21,
+      "pixels": [
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ]
+    },
+    {
+      "name": "spark",
+      "colorIndex": 111,
+      "pixels": [
+        [
+          14,
+          14
+        ],
+        [
+          18,
+          18
+        ]
+      ]
+    }
+  ]
+}

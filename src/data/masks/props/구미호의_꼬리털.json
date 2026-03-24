@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "구미호의 꼬리털",
+    "nameEng": "",
+    "keywords": [
+      "하얀 털",
+      "비단결",
+      "매혹"
+    ],
+    "period": "설화",
+    "description": "장신구 제작 시 적을 매혹(혼란)시키는 옵션 부여"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "육각봉",
+    "nameEng": "Hexagonal Staff",
+    "keywords": [
+      "단단한 나무",
+      "각진 면",
+      "포도청"
+    ],
+    "period": "조선",
+    "description": "적을 포박하거나 기절시키는 제압용 무기"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

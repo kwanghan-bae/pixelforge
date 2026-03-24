@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "한국의 기억",
+    "nameEng": "The Archive",
+    "keywords": [
+      "모든 카테고리의 정수"
+    ],
+    "period": "공통",
+    "description": "2,000개 에셋의 힘을 하나로 모은 최종 아티팩트"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

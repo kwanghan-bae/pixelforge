@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "얼어붙은 손돌의 혼",
+    "nameEng": "",
+    "keywords": [
+      "매서운 칼바람",
+      "얼음 송곳",
+      "비명"
+    ],
+    "period": "설화",
+    "description": "주변 온도를 낮춰 플레이어의 스테미나 소모 촉진"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

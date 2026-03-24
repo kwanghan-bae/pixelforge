@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "여우누이",
+    "nameEng": "",
+    "keywords": [
+      "피 묻은 입",
+      "여우 꼬리",
+      "간(Liver)"
+    ],
+    "period": "민담",
+    "description": "인간의 모습으로 방심시킨 뒤 본색을 드러냄"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

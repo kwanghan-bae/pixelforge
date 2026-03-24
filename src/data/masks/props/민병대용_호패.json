@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "민병대용 호패",
+    "nameEng": "",
+    "keywords": [
+      "나무",
+      "이름 각인",
+      "소집"
+    ],
+    "period": "조선",
+    "description": "사용 시 마을 NPC들을 일정 시간 의병으로 소환하여 전투"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

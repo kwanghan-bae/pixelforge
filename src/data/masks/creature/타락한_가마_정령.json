@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "타락한 가마 정령",
+    "nameEng": "",
+    "keywords": [
+      "타오르는 불꽃",
+      "옹기 파편",
+      "고열"
+    ],
+    "period": "고려/조선",
+    "description": "도자기 굽는 가마가 괴물화됨, 무작위 파편 발사"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

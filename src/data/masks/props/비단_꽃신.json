@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "비단 꽃신",
+    "nameEng": "",
+    "keywords": [
+      "자수",
+      "곡선미",
+      "가벼움"
+    ],
+    "period": "조선",
+    "description": "회피율과 민첩성(AGI)을 보정하는 발 장비"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

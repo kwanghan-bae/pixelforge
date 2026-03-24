@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "곡옥 목걸이",
+    "nameEng": "Gogok",
+    "keywords": [
+      "쉼표 모양",
+      "비취",
+      "태아"
+    ],
+    "period": "신라",
+    "description": "생명력(HP) 재생 속도를 비약적으로 상승시키는 부적"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "지옥의 확탕귀",
+    "nameEng": "",
+    "keywords": [
+      "기름 끓는 가마솥",
+      "화염 고리"
+    ],
+    "period": "불교",
+    "description": "플레이어를 가마솥에 넣어 구속 상태로 만듦"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

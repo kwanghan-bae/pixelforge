@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "용의 비늘",
+    "nameEng": "Scale",
+    "keywords": [
+      "푸른 빛",
+      "단단함",
+      "전설"
+    ],
+    "period": "설화",
+    "description": "장비의 최대 내구도를 2배로 늘려주는 최상급 재료"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "오방기",
+    "nameEng": "Aura Flag",
+    "keywords": [
+      "다섯 색깔",
+      "속성",
+      "깃대"
+    ],
+    "period": "민담",
+    "description": "주변 파티원에게 무작위 속성 오라(Aura)를 부여"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

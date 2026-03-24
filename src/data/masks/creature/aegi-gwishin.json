@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "애기귀신",
+    "nameEng": "Aegi-Gwishin",
+    "keywords": [
+      "작은 체구",
+      "기괴한 울음",
+      "고속 이동"
+    ],
+    "period": "민담",
+    "description": "좁은 틈에서 튀어나와 플레이어의 등에 매달림"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

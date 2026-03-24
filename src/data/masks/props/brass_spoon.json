@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "놋쇠 수저",
+    "nameEng": "Brass Spoon",
+    "keywords": [
+      "황금빛",
+      "독 탐지",
+      "식기"
+    ],
+    "period": "공통",
+    "description": "독이 든 음식을 섭취할 때 알림을 주는 장신구"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

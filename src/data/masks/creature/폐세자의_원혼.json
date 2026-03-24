@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "폐세자의 원혼",
+    "nameEng": "",
+    "keywords": [
+      "찢어진 룡포",
+      "검은 안개",
+      "부러진 검"
+    ],
+    "period": "조선",
+    "description": "왕권 다툼의 희생자, 강력한 기(氣) 공격을 가하는 보스"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

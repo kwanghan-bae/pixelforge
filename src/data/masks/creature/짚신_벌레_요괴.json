@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "짚신 벌레 요괴",
+    "nameEng": "",
+    "keywords": [
+      "수천 켤레 짚신",
+      "거대 지네 형상"
+    ],
+    "period": "민담",
+    "description": "버려진 짚신들이 모여 만들어진 군집형 괴물"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

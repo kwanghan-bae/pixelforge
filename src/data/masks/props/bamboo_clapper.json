@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "죽비",
+    "nameEng": "Bamboo Clapper",
+    "keywords": [
+      "두 갈래",
+      "타찰",
+      "경각심"
+    ],
+    "period": "불교/공통",
+    "description": "사용 시 기절(Stun) 상태의 아군을 즉시 깨움"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

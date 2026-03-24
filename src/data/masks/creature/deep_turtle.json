@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "심해의 현무",
+    "nameEng": "Deep Turtle",
+    "keywords": [
+      "뱀 꼬리",
+      "거대 등껍질",
+      "냉기"
+    ],
+    "period": "설화",
+    "description": "압도적인 방어력과 지면 빙결 능력을 가진 보스"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

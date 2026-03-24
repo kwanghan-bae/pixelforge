@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "두억시니",
+    "nameEng": "Dueoksini",
+    "keywords": [
+      "거구",
+      "뿔 몽둥이",
+      "광기"
+    ],
+    "period": "설화",
+    "description": "머리를 짓누르는 고통(디버프)을 주는 요괴 왕"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "화로",
+    "nameEng": "Portable Brazier",
+    "keywords": [
+      "놋쇠",
+      "숯불",
+      "온기"
+    ],
+    "period": "공통",
+    "description": "추운 지형(설산 등)에서 체온 유지 및 빙결 방지"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

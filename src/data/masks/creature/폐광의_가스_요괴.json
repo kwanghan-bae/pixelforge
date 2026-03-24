@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "폐광의 가스 요괴",
+    "nameEng": "",
+    "keywords": [
+      "투명한 몸",
+      "폭발",
+      "노란 눈"
+    ],
+    "period": "공통",
+    "description": "불 속성 공격을 받으면 광역 폭발을 일으키는 위험 몹"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

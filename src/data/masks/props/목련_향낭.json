@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "목련 향낭",
+    "nameEng": "",
+    "keywords": [
+      "꽃 문양",
+      "비단",
+      "향기"
+    ],
+    "period": "고려",
+    "description": "착용 시 주변 NPC들의 호감도 상승 속도 보너스"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "두억시니의 뿔 가면",
+    "nameEng": "",
+    "keywords": [
+      "위압감",
+      "광기",
+      "도깨비 왕"
+    ],
+    "period": "설화",
+    "description": "착용 시 주변 약한 몬스터들이 아군을 공격하게 함"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

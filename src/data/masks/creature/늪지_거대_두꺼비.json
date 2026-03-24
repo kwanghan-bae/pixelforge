@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "늪지 거대 두꺼비",
+    "nameEng": "",
+    "keywords": [
+      "독 점액",
+      "거대 혀",
+      "비대한 몸"
+    ],
+    "period": "설화",
+    "description": "혀를 뻗어 플레이어를 삼키거나 독을 뿜음"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

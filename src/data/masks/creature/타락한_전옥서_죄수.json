@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "타락한 전옥서 죄수",
+    "nameEng": "",
+    "keywords": [
+      "쇠사슬",
+      "칼(목에 거는 형구)",
+      "오물"
+    ],
+    "period": "조선",
+    "description": "감옥에서 굶어 죽은 죄수, 쇠사슬을 휘둘러 포박"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

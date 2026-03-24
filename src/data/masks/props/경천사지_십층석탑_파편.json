@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "경천사지 십층석탑 파편",
+    "nameEng": "",
+    "keywords": [
+      "대리석",
+      "조각",
+      "신성"
+    ],
+    "period": "고려",
+    "description": "방패 강화 재료, 모든 속성 데미지를 30% 확률로 무효화"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

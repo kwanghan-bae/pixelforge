@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "요령",
+    "nameEng": "Exorcist Bell",
+    "keywords": [
+      "청동 방울",
+      "소리 파동",
+      "퇴마"
+    ],
+    "period": "민담",
+    "description": "흔들어서 영체(Ghost) 몬스터의 은신 해제 및 스턴"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

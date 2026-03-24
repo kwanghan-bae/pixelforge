@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "지하 감옥 쇠사슬귀",
+    "nameEng": "",
+    "keywords": [
+      "쇠사슬",
+      "칼(형구)",
+      "오물"
+    ],
+    "period": "조선",
+    "description": "죄수들의 원한이 뭉친 요괴, 플레이어 원거리 포박"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}

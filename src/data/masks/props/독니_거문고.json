@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "독니 거문고",
+    "nameEng": "",
+    "keywords": [
+      "날카로운 현",
+      "독침",
+      "음파"
+    ],
+    "period": "고구려/가상",
+    "description": "연주와 동시에 현에서 독침을 발사하는 기습용 악기 무기"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

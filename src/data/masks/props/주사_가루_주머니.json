@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "주사 가루 주머니",
+    "nameEng": "",
+    "keywords": [
+      "붉은 가루",
+      "액막이",
+      "주술"
+    ],
+    "period": "민담",
+    "description": "사용 시 일정 범위 내 악귀들의 접근을 강제 차단"
+  },
+  "layers": [
+    {
+      "name": "base",
+      "colorIndex": 23,
+      "pixels": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "region": "common",
+    "style": "standard",
+    "name": "염라대왕의 화신",
+    "nameEng": "",
+    "keywords": [
+      "거대 낫",
+      "명부의 불꽃",
+      "심판"
+    ],
+    "period": "설화/명부",
+    "description": "모든 망자의 주인, 즉사급 스킬을 보유한 최종 보스"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "colorIndex": 18,
+      "pixels": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "name": "eye",
+      "colorIndex": 9,
+      "pixels": [
+        [
+          16,
+          14
+        ]
+      ]
+    }
+  ]
+}
