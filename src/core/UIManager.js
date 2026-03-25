@@ -16,13 +16,13 @@ export class UIManager {
      * [initUI] 메서드는 에셋 제너레이터의 좌측 패널과 상단 컨트롤러 UI를 초기화합니다.
      */
     initUI() {
-        const container = document.getElementById('generator-controls');
+        const container = document.getElementById('generator-list');
         if (!container) return;
         container.innerHTML = '';
 
         this.app.generators.forEach((gen, idx) => {
             const btn = document.createElement('button');
-            btn.className = `gen-btn ${this.app.currentGen === gen ? 'active' : ''}`;
+            btn.className = `generator-btn gen-btn ${this.app.currentGen === gen ? 'active' : ''}`;
             btn.setAttribute('data-gen-id', gen.getId());
             btn.innerHTML = `${gen.icon || '📦'} <span>${i18n.t(gen.getName())}</span>`;
             btn.onclick = () => {
@@ -40,18 +40,72 @@ export class UIManager {
      * [renderParams] 현재 선택된 제너레이터의 파라미터 조절 UI를 렌더링합니다.
      */
     renderParams() {
-        const container = document.getElementById('param-controls');
+        const container = document.getElementById('controls-container');
         if (!container || !this.app.currentGen) return;
         container.innerHTML = '';
 
         Object.entries(this.app.currentGen.params).forEach(([key, param]) => {
             const div = document.createElement('div');
             div.className = 'param-group';
-            div.innerHTML = `<label>${i18n.t(param.label)}</label>`;
+            
+            const labelDiv = document.createElement('div');
+            labelDiv.className = 'param-label';
+            labelDiv.innerText = i18n.t(param.label);
+            div.appendChild(labelDiv);
 
-            const input = document.createElement('input');
-            input.type = param.options ? 'select' : 'range';
-            // ... (파라미터 타입별 UI 생성 로직)
+            if (param.options) {
+                const select = document.createElement('select');
+                select.id = `param-${key}`;
+                if (key === 'viewMode') select.id = 'view-mode-selector';
+                param.options.forEach(optObj => {
+                    const opt = document.createElement('option');
+                    opt.value = optObj.value;
+                    opt.innerText = i18n.t(optObj.label || optObj.value);
+                    if (optObj.value == param.value) opt.selected = true;
+                    select.appendChild(opt);
+                });
+                select.onchange = (e) => {
+                    const parsed = Number(e.target.value);
+                    param.value = isNaN(parsed) ? e.target.value : parsed;
+                    if (e.target.value === 'true' || e.target.value === 'false') param.value = e.target.value === 'true';
+                    this.app.render();
+                };
+                div.appendChild(select);
+            } else if (typeof param.value === 'boolean') {
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.checked = param.value;
+                checkbox.onchange = (e) => {
+                    param.value = e.target.checked;
+                    this.app.render();
+                };
+                div.appendChild(checkbox);
+            } else {
+                const wrapper = document.createElement('div');
+                wrapper.style.display = 'flex';
+                wrapper.style.alignItems = 'center';
+                wrapper.style.gap = '8px';
+
+                const input = document.createElement('input');
+                input.type = 'range';
+                input.min = param.min !== undefined ? param.min : 0;
+                input.max = param.max !== undefined ? param.max : 100;
+                if (param.step !== undefined) input.step = param.step;
+                input.value = param.value;
+                
+                const valSpan = document.createElement('span');
+                valSpan.className = 'param-val';
+                valSpan.innerText = param.value;
+
+                input.oninput = (e) => {
+                    param.value = Number(e.target.value);
+                    valSpan.innerText = param.value;
+                    this.app.debounceManager.debounce('renderParams', () => this.app.render());
+                };
+                wrapper.appendChild(input);
+                wrapper.appendChild(valSpan);
+                div.appendChild(wrapper);
+            }
             container.appendChild(div);
         });
     }

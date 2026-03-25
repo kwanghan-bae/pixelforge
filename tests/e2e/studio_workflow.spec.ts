@@ -4,7 +4,7 @@ test('스튜디오 워크플로우: 기본 UI 렌더 + 배치 그리드/다운�
     await page.goto('/?mode=ulw');
 
     await expect(page.locator('#generator-list')).toBeVisible();
-    await expect(page.locator('#main-canvas')).toBeVisible();
+    await expect(page.locator('#unipixel-canvas')).toBeVisible();
     await expect(page.locator('#controls-container')).toBeVisible();
 
     await expect(page.locator('#grid-container')).toBeAttached();

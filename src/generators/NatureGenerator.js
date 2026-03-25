@@ -38,10 +38,11 @@ export class NatureGenerator extends BaseGenerator {
     constructor(paletteManager, maskManager) {
         super();
         this.paletteManager = paletteManager;
-        /** @type {Object} 생성 파라미터 (나무 종류, 계절, 시드 등) */
+        /** @type {Object} 생성 파라미터 (나무 종류, 계절, 뷰 모드, 시드 등) */
         this.params = {
-            treeType: { type: 'select', label: 'Tree Type', default: 'oak', options: [ { value: 'oak', label: 'Oak' }, { value: 'pine', label: 'Pine' }, { value: 'willow', label: 'Willow' }, { value: 'bamboo', label: 'Bamboo' }, { value: 'palm', label: 'Palm' } ] },
-            season: { type: 'select', label: 'Season', default: 'summer', options: [ { value: 'spring', label: 'Spring' }, { value: 'summer', label: 'Summer' }, { value: 'autumn', label: 'Autumn' }, { value: 'winter', label: 'Winter' } ] },
+            treeType: { type: 'select', label: 'Tree Type', value: 'oak', options: [ { value: 'oak', label: 'Oak' }, { value: 'pine', label: 'Pine' }, { value: 'willow', label: 'Willow' }, { value: 'bamboo', label: 'Bamboo' }, { value: 'palm', label: 'Palm' } ] },
+            season: { type: 'select', label: 'Season', value: 'summer', options: [ { value: 'spring', label: 'Spring' }, { value: 'summer', label: 'Summer' }, { value: 'autumn', label: 'Autumn' }, { value: 'winter', label: 'Winter' } ] },
+            viewMode: { type: 'select', label: 'View Mode', value: 'SIDE', options: [ { value: 'SIDE', label: 'Side View' }, { value: 'TOP', label: 'Top-Down' }, { value: 'QUARTER', label: 'Quarter View' }, { value: 'ISOMETRIC', label: 'Isometric' } ] },
             seed: { label: "Seed", value: 12345, min: 1, max: 99999 }
         };
     }
@@ -55,6 +56,8 @@ export class NatureGenerator extends BaseGenerator {
      * @param {Object} p - 생성 파라미터
      */
     async generate(renderer, _w, _h, rng, p) {
+        // rng가 Math 객체일 경우 range 메서드 폴리필
+        if (!rng.range) rng = { random: () => Math.random(), range: (min, max) => min + Math.floor(Math.random() * (max - min + 1)) };
         const GW = 32, GH = 32, layer = new Layer(GW, GH);
         const palette = this.paletteManager.getPalette();
         const paletteRgb = palette.map(c => HexCodec.hexToRgb(c));

@@ -11,13 +11,8 @@ test.describe('Texture UI & Rendering Verification', () => {
         await page.waitForTimeout(500);
 
         // Switch to Building Generator
-        const buildingBtn = page.locator('button.generator-btn', { hasText: '🏰' });
-
-        if (await buildingBtn.count() > 0) {
-            await buildingBtn.first().click();
-        } else {
-            await page.click('button:has-text("generators.building")');
-        }
+        const buildingBtn = page.locator('button[data-gen-id="gen_building"]');
+        await buildingBtn.click();
         await page.waitForTimeout(500);
     });
 
@@ -52,7 +47,7 @@ test.describe('Texture UI & Rendering Verification', () => {
         // We expect the 'Brick' texture to have variance, unlike a flat fill.
 
         const variance = await page.evaluate(() => {
-            const canvas = window.unipixelCanvas;
+            const canvas = document.getElementById('unipixel-canvas');
             const ctx = canvas.getContext('2d');
             const cx = 16;
             const cy = 24;

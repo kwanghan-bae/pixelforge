@@ -19,6 +19,8 @@ export class TextureManager {
      * @param {Object} rng - 난수 생성기 인스턴스 (random() 메서드 포함)
      */
     static applyNoise(ctx, x, y, w, h, intensity = 0.1, rng) {
+        // Node.js CLI 환경에서는 document가 없으므로 건너뜀
+        if (typeof document === 'undefined') return;
         const canW = ctx.canvas.width;
         const canH = ctx.canvas.height;
 

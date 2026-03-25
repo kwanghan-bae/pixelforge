@@ -46,7 +46,8 @@ export class WeaponGenerator extends BaseGenerator {
      */
     async generate(renderer, width, height, rng, params) {
         const layer = new Layer(32, 32);
-        const nativeCore = require('../../tools/mask-processor/index.js');
+        let nativeCore = null;
+        try { nativeCore = require('../../tools/mask-processor/index.js'); } catch (e) { /* 브라우저/ESM 환경 - JS 폴백 사용 */ }
         const palette = this.paletteManager.getPalette();
 
         if (nativeCore && nativeCore.render_item_part) {

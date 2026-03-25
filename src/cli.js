@@ -99,6 +99,68 @@ class NodeRenderer {
         stats.hash = createHash('sha256').update(this.buffer).digest('hex').substring(0, 16);
         return stats;
     }
+
+    /** [canvas] BuildingGenerator 등 Canvas 2D API를 사용하는 제너레이터 호환용 스텁 */
+    get canvas() {
+        const self = this;
+        return {
+            width: self.width,
+            height: self.height,
+            getContext: (type) => {
+                if (type === '2d') {
+                    return {
+                        canvas: { width: self.width, height: self.height },
+                        getImageData: (x, y, w, h) => ({ data: self.buffer, width: w, height: h }),
+                        putImageData: (imgData) => self.putImageData(imgData),
+                        clearRect: () => {},
+                        fillRect: (x, y, w, h) => {
+                            // fillRect 최소 구현: 현재 fillStyle 색상으로 픽셀 채우기
+                            for (let py = Math.max(0, y); py < Math.min(self.height, y + h); py++) {
+                                for (let px = Math.max(0, x); px < Math.min(self.width, x + w); px++) {
+                                    const idx = (py * self.width + px) * 4;
+                                    self.buffer[idx] = self._fillR || 128;
+                                    self.buffer[idx + 1] = self._fillG || 128;
+                                    self.buffer[idx + 2] = self._fillB || 128;
+                                    self.buffer[idx + 3] = 255;
+                                }
+                            }
+                        },
+                        set fillStyle(color) {
+                            if (typeof color === 'string' && color.startsWith('#')) {
+                                const hex = color.slice(1);
+                                self._fillR = Number.parseInt(hex.substring(0, 2), 16);
+                                self._fillG = Number.parseInt(hex.substring(2, 4), 16);
+                                self._fillB = Number.parseInt(hex.substring(4, 6), 16);
+                            }
+                        },
+                        get fillStyle() { return `#${(self._fillR || 0).toString(16).padStart(2,'0')}${(self._fillG || 0).toString(16).padStart(2,'0')}${(self._fillB || 0).toString(16).padStart(2,'0')}`; },
+                        save: () => {},
+                        restore: () => {},
+                        beginPath: () => {},
+                        moveTo: () => {},
+                        lineTo: () => {},
+                        closePath: () => {},
+                        fill: () => {},
+                        stroke: () => {},
+                        clip: () => {},
+                        translate: () => {},
+                        scale: () => {},
+                        setTransform: () => {},
+                        resetTransform: () => {},
+                        set imageSmoothingEnabled(v) {},
+                        drawImage: () => {}
+                    };
+                }
+                return null;
+            },
+            toDataURL: () => ''
+        };
+    }
+
+    /** [ctx] canvas.getContext('2d') 단축 접근자 */
+    get ctx() {
+        return this.canvas.getContext('2d');
+    }
 }
 
 /**
@@ -138,10 +200,15 @@ function setupGenerators(pm) {
     ];
     const map = {};
     gens.forEach(g => {
-        const key = g.getName().replace('generators.', '');
-        map[key === 'props' ? 'item' : key] = g;
-        if (key === 'props') map['props'] = g;
-        if (key === 'equipment') map['armor'] = g;
+        // 클래스명에서 키 추출: WeaponGenerator → weapon, BuildingGenerator → building
+        const className = g.constructor.name.replace('Generator', '').toLowerCase();
+        map[className] = g;
+        // getName()에서도 키 추출 (generators.weapon → weapon)
+        const nameKey = (g.getName?.() || '').replace('generators.', '');
+        if (nameKey && nameKey !== className) map[nameKey] = g;
+        // 별칭 등록
+        if (className === 'props') map['item'] = g;
+        if (className === 'equipment') map['armor'] = g;
     });
     return { gens, map };
 }
@@ -172,17 +239,29 @@ async function runManifestMode(config, genMap, auditResults) {
 /**
  * runRandomMode: 임의의 시드 값을 사용하여 에셋을 무작위로 생성합니다.
  */
-async function runRandomMode(config, generators, auditResults) {
-    for (const gen of generators) {
-        if (config.type !== 'all' && gen.getName().replace('generators.', '') !== config.type) continue;
-        const typeDir = path.join(config.outDir, gen.getName().replace('generators.', ''));
+async function runRandomMode(config, generators, auditResults, genMap) {
+    /** @type {Array} 실행 대상 [typeName, generator] 쌍 */
+    const targets = [];
+    if (config.type === 'all') {
+        for (const gen of generators) {
+            const key = gen.getName().replace('generators.', '');
+            targets.push([key, gen]);
+        }
+    } else {
+        // genMap에서 직접 조회 (weapon, building 등 CLI 타입명으로)
+        const gen = genMap[config.type];
+        if (gen) targets.push([config.type, gen]);
+    }
+
+    for (const [typeName, gen] of targets) {
+        const typeDir = path.join(config.outDir, typeName);
         if (!fs.existsSync(typeDir)) fs.mkdirSync(typeDir, { recursive: true });
         for (let i = 0; i < config.count; i++) {
             const renderer = new NodeRenderer(config.width, config.height);
             const seed = config.seed ? Number.parseInt(config.seed) : i;
             await gen.generate(renderer, config.width, config.height, new RNG(seed), { seed });
             renderer.save(path.join(typeDir, `asset_${i}.png`));
-            auditResults.push({ ...renderer.audit(), id: i, type: gen.getName() });
+            auditResults.push({ ...renderer.audit(), id: i, type: typeName });
             process.stdout.write(`.`);
         }
     }
@@ -207,7 +286,7 @@ async function main() {
     if (config.useManifest) {
         await runManifestMode(config, map, auditResults);
     } else {
-        await runRandomMode(config, gens, auditResults);
+        await runRandomMode(config, gens, auditResults, map);
     }
 
     fs.writeFileSync(path.join(config.outDir, 'audit_report.json'), JSON.stringify(auditResults, null, 2));

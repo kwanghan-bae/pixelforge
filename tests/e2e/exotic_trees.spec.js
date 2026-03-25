@@ -13,7 +13,7 @@ test.describe('Exotic Trees Generation', () => {
     test('Should generate Bamboo with multi-stem trunk', async ({ page }) => {
         // 1. Select Bamboo from Dropdown
         const select = page.locator('#param-treeType');
-        await select.selectOption({ label: 'Bamboo (대나무)' });
+        await select.selectOption({ label: 'Bamboo' });
 
         // 2. Click Generate
         await page.click('#regenerate-btn');
@@ -21,7 +21,7 @@ test.describe('Exotic Trees Generation', () => {
 
         // 3. Analyze Canvas Pixels
         const pixelData = await page.evaluate(() => {
-            const canvas = document.getElementById('main-canvas');
+            const canvas = document.getElementById('unipixel-canvas');
             const ctx = canvas.getContext('2d');
             const width = canvas.width;
             const height = canvas.height;
@@ -56,7 +56,7 @@ test.describe('Exotic Trees Generation', () => {
     test('Should generate Palm Tree with star-burst canopy', async ({ page }) => {
         // 1. Select Palm
         const select = page.locator('#param-treeType');
-        await select.selectOption({ label: 'Palm Tree (야자수)' });
+        await select.selectOption({ label: 'Palm' });
 
         // 2. Click Generate
         await page.click('#regenerate-btn');
@@ -64,7 +64,7 @@ test.describe('Exotic Trees Generation', () => {
 
         // 3. Analyze Canvas Pixels (Star Burst Check)
         const checkData = await page.evaluate(() => {
-            const canvas = document.getElementById('main-canvas');
+            const canvas = document.getElementById('unipixel-canvas');
             const ctx = canvas.getContext('2d');
             const w = canvas.width;
             const h = canvas.height;

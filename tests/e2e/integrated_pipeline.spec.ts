@@ -46,7 +46,7 @@ test('통합 파이프라인: 웹 캔버스 출력과 CLI(NodeRenderer) 출력 �
             const runner = await import('node:child_process');
             await page.goto(`/?mode=ulw&gen=${generator}&seed=${seed}`);
             await page.waitForLoadState('networkidle');
-            const canvasLocator = page.locator('#main-canvas');
+            const canvasLocator = page.locator('#unipixel-canvas');
             await expect(canvasLocator).toBeVisible();
 
             const webCanvasSize = await canvasLocator.evaluate(el => {
@@ -90,7 +90,7 @@ test('통합 파이프라인: 웹 캔버스 출력과 CLI(NodeRenderer) 출력 �
 
             const webPngBytesPath = path.join(caseDir, 'web_bytes.png');
             const webBytes = await page.evaluate(() => {
-                const c = document.querySelector('#main-canvas');
+                const c = document.querySelector('#unipixel-canvas');
                 if (!c) return null;
                 if (!(c instanceof HTMLCanvasElement)) return null;
                 const dataUrl = c.toDataURL('image/png');

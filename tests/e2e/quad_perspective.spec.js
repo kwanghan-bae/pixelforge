@@ -34,7 +34,7 @@ test.describe('Quad-Perspective Engine', () => {
 
         // Let's evaluate the canvas pixels.
         const gridSlopeCheck = await page.evaluate(() => {
-            const canvas = document.getElementById('main-canvas');
+            const canvas = document.getElementById('unipixel-canvas');
             const ctx = canvas.getContext('2d');
             const w = canvas.width;
             const h = canvas.height;
@@ -94,7 +94,7 @@ test.describe('Quad-Perspective Engine', () => {
         // So pixels at y=30 should be EMPTY.
 
         const rootCheck = await page.evaluate(() => {
-            const canvas = document.getElementById('main-canvas');
+            const canvas = document.getElementById('unipixel-canvas');
             const ctx = canvas.getContext('2d');
 
             // Check y=30 (Side View Ground)
