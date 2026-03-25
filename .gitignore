@@ -92,8 +92,13 @@ verify_*.js
 tools/mask-processor/verify_*.js
 coverage/
 test-results/
+
+# AI Assistants & Lint states
+.fast-lint*
 .github/copilot-instructions.md
 .cursorrules
 .clinerules
 .windsurfrules
-.opencode/AGENTS.md
+.opencode/
+.gemini/
+.geminirules
