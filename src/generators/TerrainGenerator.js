@@ -43,44 +43,11 @@ export class TerrainStrategy {
      * @param {Object} p - 생성 파라미터
      */
     async generate(renderer, width, height, rng, p) {
-        // 1. JSON 프리셋 기반 렌더링 확인 (나노바나나 등에서 생성된 데이터)
+        // 1. JSON 프리셋 기반 렌더링 확인 (나노바나나/LPC 데이터 기반 고도화)
         const candidates = maskManager.query({ category: 'terrain' });
-        if (candidates && candidates.length > 0) {
-            // mapIdx와 seed를 이용해 결정론적으로 마스크 선택
-            const seedNum = (p.mapIdx || 0) + (p.seed || 0);
-            const idx = seedNum % candidates.length;
-            const maskEntry = candidates[idx];
-            
-            let maskData = maskEntry.data;
-            if (!maskData) {
-                try {
-                    maskData = await maskManager.loadMask(maskEntry.id);
-                } catch (e) {
-                    console.error("Failed to load terrain mask", e);
-                }
-            }
+        const lpcCandidates = candidates ? candidates.filter(c => c.id.includes('lpc')) : [];
 
-            if (maskData && maskData.layers) {
-                const palette = this.paletteManager.getPalette();
-                for (const layer of maskData.layers) {
-                    const colorIdx = layer.colorIndex || 0;
-                    const drawColor = (palette && palette[colorIdx]) ? palette[colorIdx] : "#000";
-                    
-                    if (layer.pixels) {
-                        for (const pixel of layer.pixels) {
-                            const px = pixel[0]; // X 좌표
-                            const py = pixel[1]; // Y 좌표
-                            renderer.drawPixel(px, py, drawColor);
-                        }
-                    }
-                }
-                
-                // 마스크 렌더링이 성공하면 기존 생성(셀룰러 오토마타) 생략
-                return;
-            }
-        }
-
-        // 2. 생태계(Biome) 및 테마 결정 (FallBack: 나노바나나 데이터 기반 고도화)
+        // 테마 및 키워드 추출
         const entry = MapsDB[p.mapIdx % MapsDB.length] || {};
         const keywords = (entry['핵심 디자인 키워드 (3개)'] || "").toLowerCase();
         const detail = (entry['시각적 디테일 (나노바나나)'] || "").toLowerCase();
@@ -94,6 +61,70 @@ export class TerrainStrategy {
         else if (keywords.includes('궁궐') || detail.includes('석조')) theme = 4;
         else if (keywords.includes('해안') || keywords.includes('바다')) theme = 5;
         else theme = p.mapIdx % 6;
+
+        // LPC 고품질 타일 렌더링 파이프라인 (2x2 Auto-Grid)
+        if (lpcCandidates.length > 0) {
+            // 테마에 맞는 LPC 바이옴(Biome) 선택
+            let targetBiome = 'grass';
+            if (theme === 2) targetBiome = 'snow';
+            else if (theme === 3) targetBiome = 'stone';
+            else if (theme === 4) targetBiome = 'stone';
+            else if (theme === 5) targetBiome = 'water'; // 해안가는 일차적으로 물 베이스
+            else if (p.mapIdx % 3 === 0) targetBiome = 'dirt';
+
+            const biomeCandidates = lpcCandidates.filter(c => c.id.includes(`lpc_${targetBiome}`));
+            
+            // 바이옴 데이터가 충분하다면 2x2 그리드로 64x64 화면 채우기
+            if (biomeCandidates.length >= 4) {
+                // 시드에 맞춰 4개의 타일 선택
+                const seedNum = (p.mapIdx || 0) + (p.seed || 0);
+
+                // 2x2 레이아웃 (32x32 타일)
+                const gridOffsets = [
+                    { dx: 0, dy: 0 },
+                    { dx: 32, dy: 0 },
+                    { dx: 0, dy: 32 },
+                    { dx: 32, dy: 32 }
+                ];
+
+                let allLoaded = true;
+                for (let i = 0; i < 4; i++) {
+                    const maskEntry = biomeCandidates[(seedNum + i * 7) % biomeCandidates.length];
+                    let maskData = maskEntry.data;
+                    
+                    if (!maskData) {
+                        try {
+                            maskData = await maskManager.loadMask(maskEntry.id);
+                        } catch (e) {
+                            console.error("Failed to load LPC terrain mask", e);
+                            allLoaded = false;
+                        }
+                    }
+
+                    if (maskData && maskData.layers) {
+                        const { dx, dy } = gridOffsets[i];
+                        for (const layer of maskData.layers) {
+                            // LPC 타일 전용 raw hex color 오버라이드 기능
+                            const drawColor = layer.colorOverride || "#000";
+                            if (layer.pixels) {
+                                for (const pixel of layer.pixels) {
+                                    // 32x32 타일을 정해진 오프셋으로 시프트하여 64x64 채우기
+                                    renderer.drawPixel(pixel[0] + dx, pixel[1] + dy, drawColor);
+                                }
+                            }
+                        }
+                    } else {
+                        allLoaded = false;
+                    }
+                }
+                
+                // 4개의 마스크 타일 블리팅(Blitting)이 성공하면 원본 절차적 생성 생략
+                if (allLoaded) return;
+            }
+        }
+
+        // 2. 생태계(Biome) 및 테마 결정 (FallBack: 원본 절차적 생성 로직)
+        // 위에서 추출한 entry, keywords, detail, theme 변수를 그대로 사용합니다.
 
         // Native Acceleration for Theme-based Generation
         if (nativeCore && nativeCore.generateTerrainIndices) {
