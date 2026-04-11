@@ -1,0 +1,81 @@
+<!-- packages/web/src/lib/components/Explore/AssetCard.svelte -->
+<script lang="ts">
+  import { getContext } from 'svelte';
+  import type { StudioStore } from '$lib/stores/studio.svelte.js';
+  import type { AssetEntry } from '$lib/stores/explore.svelte.js';
+
+  const studio = getContext<StudioStore>('studioStore');
+  let { asset }: { asset: AssetEntry } = $props();
+
+  function openStudio() {
+    studio.open({ id: asset.id, category: asset.category, seed: asset.seed, generator: asset.generator });
+  }
+
+  function downloadPng(e: MouseEvent) {
+    e.stopPropagation();
+    const a = document.createElement('a');
+    a.href = asset.thumbnail;
+    a.download = `${asset.category}-${asset.seed}.png`;
+    a.click();
+  }
+
+  function editAsset(e: MouseEvent) {
+    e.stopPropagation();
+    openStudio();
+  }
+</script>
+
+<div
+  class="card"
+  onclick={openStudio}
+  role="button"
+  tabindex="0"
+  onkeydown={(e) => e.key === 'Enter' && openStudio()}
+>
+  <img src={asset.thumbnail} alt="{asset.category}-{asset.seed}" style="image-rendering: pixelated;" />
+  <div class="overlay">
+    <div class="actions">
+      <button class="btn-accent" style="font-size:11px;padding:4px 10px;" onclick={downloadPng}>↓ PNG</button>
+      <button style="font-size:11px;padding:4px 10px;" onclick={editAsset}>✦ Edit</button>
+    </div>
+    <div class="meta">{asset.category} · #{asset.seed}</div>
+  </div>
+</div>
+
+<style>
+  .card {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--glass-bg);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+  .card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 24px rgba(233, 69, 96, 0.12);
+  }
+  .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+  }
+  .card:hover .overlay { opacity: 1; }
+  .actions { display: flex; gap: 6px; }
+  .meta { font-size: 10px; color: var(--text-muted); }
+</style>
