@@ -51,12 +51,32 @@ export function analyzeStructure(sprite: SpriteData): StructureResult {
   }
   boundaries.push(globalMaxY + 1);
 
+  // Per-category part name map
+  const PART_NAMES: Record<string, string[]> = {
+    weapon:     ['blade', 'guard', 'hilt', 'pommel'],
+    character:  ['head', 'torso', 'legs', 'feet'],
+    creature:   ['head', 'body', 'limbs', 'tail'],
+    building:   ['roof', 'walls', 'door', 'foundation'],
+    terrain:    ['surface', 'subsurface', 'bedrock', 'detail'],
+    nature:     ['canopy', 'trunk', 'roots', 'ground'],
+    armor:      ['crest', 'plate', 'waist', 'greaves'],
+    item:       ['cap', 'body', 'base', 'detail'],
+    vfx:        ['core', 'emission', 'trail', 'ambient'],
+    ui:         ['header', 'content', 'footer', 'border'],
+    equipment:  ['gem', 'band', 'setting', 'chain'],
+    props:      ['top', 'body', 'base', 'detail'],
+    vehicle:    ['cabin', 'chassis', 'wheels', 'cargo'],
+    food:       ['garnish', 'main', 'plate', 'steam'],
+    portrait:   ['hair', 'face', 'neck', 'shoulders'],
+    animation:  ['head', 'torso', 'arms', 'legs'],
+    dungeon:    ['ceiling', 'walls', 'floor', 'feature'],
+    clothing:   ['collar', 'chest', 'waist', 'hem'],
+    tool:       ['head', 'shaft', 'grip', 'tip'],
+    decoration: ['top', 'middle', 'bottom', 'mount'],
+  };
+
   // Name parts based on position
-  const partNames = sprite.category === 'weapon'
-    ? ['blade', 'guard', 'hilt', 'pommel']
-    : sprite.category === 'character'
-      ? ['head', 'torso', 'legs', 'feet']
-      : ['top', 'middle', 'bottom', 'base'];
+  const partNames = PART_NAMES[sprite.category] ?? ['top', 'middle', 'bottom', 'base'];
 
   const parts: Record<string, PartInfo> = {};
   for (let i = 0; i < boundaries.length - 1 && i < partNames.length; i++) {
