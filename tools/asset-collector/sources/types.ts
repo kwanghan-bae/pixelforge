@@ -1,6 +1,17 @@
+export interface AssetMetadata {
+  license?: 'CC0' | 'CC-BY-3.0' | 'CC-BY-4.0' | 'CC-BY-SA-3.0' | 'CC-BY-SA-4.0';
+  author?: string;
+  sourceUrl?: string;
+  title?: string;
+}
+
 export interface AssetSource {
   name: string;
-  collect(category: string, limit: number): AsyncGenerator<{ buffer: Buffer; filename: string }>;
+  collect(category: string, limit: number): AsyncGenerator<{
+    buffer: Buffer;
+    filename: string;
+    meta?: AssetMetadata;
+  }>;
 }
 
 export const CATEGORY_SEARCH_TERMS: Record<string, string[]> = {
