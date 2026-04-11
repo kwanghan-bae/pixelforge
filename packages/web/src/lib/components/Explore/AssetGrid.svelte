@@ -12,7 +12,7 @@
 
   let generating = $state(false);
 
-  async function generateBatch(count = 24) {
+  async function generateBatch(count = 60) {
     if (generating) return;
     generating = true;
     const generators = genStore.registry.getAll();
@@ -45,7 +45,15 @@
     generating = false;
   }
 
-  onMount(() => { generateBatch(48); });
+  onMount(() => {
+    // Wait for template manifest to load
+    const check = setInterval(() => {
+      if (genStore.ready) {
+        clearInterval(check);
+        generateBatch(120);
+      }
+    }, 100);
+  });
 </script>
 
 <div class="grid">

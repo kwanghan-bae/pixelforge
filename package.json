@@ -20,21 +20,24 @@
     "test:legacy": "vitest run tests/*.test.js --coverage",
     "test:e2e": "playwright test",
     "convert-masks": "tsx tools/convert-masks.ts",
-    "collect-and-analyze": "tsx tools/asset-collector/pipeline.ts"
+    "collect-and-analyze": "tsx tools/asset-collector/pipeline.ts",
+    "collect-templates": "tsx tools/asset-collector/template-collector.ts",
+    "build-manifest": "tsx tools/asset-collector/build-template-manifest.ts"
   },
   "devDependencies": {
+    "@playwright/test": "^1.58.0",
     "@typescript-eslint/eslint-plugin": "^8.0.0",
     "@typescript-eslint/parser": "^8.0.0",
+    "@vitest/coverage-v8": "^4.0.18",
     "eslint": "^9.0.0",
     "eslint-config-prettier": "^10.0.0",
     "prettier": "^3.4.0",
     "typescript": "^5.7.0",
-    "@playwright/test": "^1.58.0",
-    "@vitest/coverage-v8": "^4.0.18",
     "vite": "^7.3.1",
     "vitest": "^4.0.18"
   },
   "dependencies": {
+    "@msgpack/msgpack": "^3.1.3",
     "pngjs": "^7.0.0"
   },
   "engines": {

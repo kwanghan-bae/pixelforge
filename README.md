@@ -133,6 +133,7 @@ pnpm collect-and-analyze --limit 100
 ```
 
 수집 소스:
+
 - **OpenGameArt.org** — HTML 스크래핑, CC0/CC-BY 필터, 다중 검색어 + 페이지네이션
 - **Kenney.nl** — ZIP 팩 다운로드 (전체 CC0)
 - **game-icons.net** — GitHub SVG 아카이브 → PNG 래스터화 (CC-BY-3.0)
@@ -143,7 +144,7 @@ pnpm collect-and-analyze --limit 100
 
 ## 아키텍처
 
-```
+```ini
 packages/
 ├── core/          # TypeScript 엔진 (Layer, RNG, HexCodec, PaletteManager, Pipeline)
 ├── generators/    # 12개 프로시저럴 생성기
@@ -184,6 +185,7 @@ data/
 | **SubPixelHighlight** | 볼록한 표면에 반사 하이라이트 |
 
 생성기별 커스터마이즈:
+
 - 무기/갑옷: 전체 + 하이라이트
 - 지형: 전체 + 디더링
 - VFX: 셰이딩/아웃라인 없음

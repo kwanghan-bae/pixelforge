@@ -13,3 +13,4 @@ export { VFXGenerator } from './vfx/VFXGenerator.js';
 export { UIGenerator } from './ui/UIGenerator.js';
 export { EquipmentGenerator } from './equipment/EquipmentGenerator.js';
 export { PropsGenerator } from './props/PropsGenerator.js';
+export { TemplateBasedGenerator } from './template/TemplateBasedGenerator.js';
