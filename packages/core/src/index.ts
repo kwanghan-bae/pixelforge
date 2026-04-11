@@ -18,3 +18,10 @@ export { BinaryCodec } from './data/BinaryCodec.js';
 // Mask
 export { MaskLoader } from './mask/MaskLoader.js';
 export type { MaskFetcher, MaskLoaderConfig } from './mask/MaskLoader.js';
+
+// Pipeline
+export {
+  PostProcessPipeline, createDefaultPipeline,
+  autoShading, selOutline, ambientOcclusion, dithering, subPixelHighlight,
+} from './pipeline/index.js';
+export type { PostProcessConfig, PipelineEffect } from './pipeline/index.js';
