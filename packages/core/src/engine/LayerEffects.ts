@@ -3,12 +3,12 @@ import type { IRNG } from '../types/rng.js';
 import { PIXEL_COLORS, WEATHER_TYPE, type WeatherType } from '../types/constants.js';
 
 export class LayerEffects {
-  static applyBleed(layer: ILayer, probability = 0.3, bleedColor = PIXEL_COLORS.INK_BLEED): ILayer {
+  static applyBleed(layer: ILayer, rng: IRNG, probability = 0.3, bleedColor = PIXEL_COLORS.INK_BLEED): ILayer {
     const newBuffer = new Uint8Array(layer.buffer);
     for (let y = 1; y < layer.height - 1; y++) {
       for (let x = 1; x < layer.width - 1; x++) {
         const idx = y * layer.width + x;
-        if (layer.buffer[idx] !== 0 && Math.random() < probability) {
+        if (layer.buffer[idx] !== 0 && rng.next() < probability) {
           const neighbors = [idx - 1, idx + 1, idx - layer.width, idx + layer.width];
           for (const n of neighbors) {
             if (newBuffer[n] === 0) newBuffer[n] = bleedColor;
@@ -27,7 +27,7 @@ export class LayerEffects {
       for (let i = 0; i < count; i++) {
         const x = rng.range(0, layer.width - 1);
         const y = rng.range(0, layer.height - 1);
-        this.drawSumiLine(layer, x, y, x - 1, y + 2, PIXEL_COLORS.RAIN_SNOW, 0);
+        this.drawSumiLine(layer, rng, x, y, x - 1, y + 2, PIXEL_COLORS.RAIN_SNOW, 0);
       }
     } else if (type === WEATHER_TYPE.SNOW) {
       for (let i = 0; i < count * 2; i++) {
@@ -38,7 +38,7 @@ export class LayerEffects {
   }
 
   static drawSumiLine(
-    layer: ILayer, x0: number, y0: number, x1: number, y1: number,
+    layer: ILayer, rng: IRNG, x0: number, y0: number, x1: number, y1: number,
     colorIndex: number, dryFactor = 0.2,
   ): ILayer {
     const dx = Math.abs(x1 - x0);
@@ -48,7 +48,7 @@ export class LayerEffects {
     let err = dx - dy;
     let cx = x0, cy = y0, step = 0;
     while (true) {
-      if (Math.random() > (step / 50) * dryFactor) layer.setPixel(cx, cy, colorIndex);
+      if (rng.next() > (step / 50) * dryFactor) layer.setPixel(cx, cy, colorIndex);
       if (cx === x1 && cy === y1) break;
       const e2 = 2 * err;
       if (e2 > -dy) { err -= dy; cx += sx; }
@@ -71,21 +71,21 @@ export class LayerEffects {
     return layer;
   }
 
-  static applyPaperTexture(layer: ILayer, intensity = 0.1): ILayer {
+  static applyPaperTexture(layer: ILayer, rng: IRNG, intensity = 0.1): ILayer {
     for (let i = 0; i < layer.buffer.length; i++) {
-      if (layer.buffer[i] !== 0 && Math.random() < intensity) {
-        layer.buffer[i] = Math.random() > 0.5 ? PIXEL_COLORS.PAPER_NOISE_1 : PIXEL_COLORS.PAPER_NOISE_2;
+      if (layer.buffer[i] !== 0 && rng.next() < intensity) {
+        layer.buffer[i] = rng.next() > 0.5 ? PIXEL_COLORS.PAPER_NOISE_1 : PIXEL_COLORS.PAPER_NOISE_2;
       }
     }
     return layer;
   }
 
-  static applyJitter(layer: ILayer, probability = 0.1): ILayer {
+  static applyJitter(layer: ILayer, rng: IRNG, probability = 0.1): ILayer {
     for (let i = 0; i < layer.buffer.length; i++) {
       const val = layer.buffer[i] ?? 0;
-      if (val !== 0 && Math.random() < probability) {
-        const offsetX = Math.floor(Math.random() * 3) - 1;
-        const offsetY = Math.floor(Math.random() * 3) - 1;
+      if (val !== 0 && rng.next() < probability) {
+        const offsetX = rng.range(0, 2) - 1;
+        const offsetY = rng.range(0, 2) - 1;
         const targetIdx = i + offsetY * layer.width + offsetX;
         if (targetIdx >= 0 && targetIdx < layer.buffer.length) {
           layer.buffer[targetIdx] = val;

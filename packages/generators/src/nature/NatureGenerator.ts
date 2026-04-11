@@ -59,7 +59,7 @@ export class NatureGenerator extends BaseGenerator {
       this.drawOak(layer, cx, h, colors, rng);
     }
 
-    ctx.commitLayer(this.postProcess(layer));
+    ctx.commitLayer(this.postProcess(layer, params));
   }
 
   private drawOak(l: ILayer, cx: number, h: number, c: { trunk: number; leaf: number }, rng: IRNG): void {

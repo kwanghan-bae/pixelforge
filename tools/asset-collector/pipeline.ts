@@ -37,7 +37,7 @@ async function analyzeSpriteData(sprite: Awaited<ReturnType<typeof parseSprite>>
   };
 }
 
-async function collectAndAnalyze(categories: string[], sourceNames: string[], limitPerSource: number) {
+async function collectAndAnalyze(categories: string[], sourceNames: string[], limitPerSource: number, concurrency: number) {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   fs.mkdirSync(HASH_DIR, { recursive: true });
 
@@ -48,9 +48,10 @@ async function collectAndAnalyze(categories: string[], sourceNames: string[], li
   console.log(`   Sources: ${activeSources.map(s => s.name).join(', ')}`);
   console.log(`   Categories: ${categories.join(', ')}`);
   console.log(`   Limit per source/category: ${limitPerSource}`);
+  console.log(`   Concurrency: ${concurrency}`);
   console.log(`   Max potential: ${limitPerSource * activeSources.length} per category\n`);
 
-  for (const category of categories) {
+  async function processCategory(category: string) {
     const categoryStart = Date.now();
     console.log(`\n--- ${category.toUpperCase()} ---`);
 
@@ -71,8 +72,7 @@ async function collectAndAnalyze(categories: string[], sourceNames: string[], li
       const sourceStart = Date.now();
       let sourceCount = 0;
       let skipCount = 0;
-
-      process.stdout.write(`  [${source.name}] `);
+      process.stdout.write(`  [${source.name}:${category}] `);
 
       try {
         for await (const { buffer } of source.collect(category, limitPerSource)) {
@@ -102,7 +102,7 @@ async function collectAndAnalyze(categories: string[], sourceNames: string[], li
 
     if (analyses.length === 0 && existingCount === 0) {
       console.log(`  No samples, skipping.`);
-      continue;
+      return;
     }
 
     const rules = aggregate(category, analyses);
@@ -112,6 +112,12 @@ async function collectAndAnalyze(categories: string[], sourceNames: string[], li
 
     const elapsed = ((Date.now() - categoryStart) / 1000).toFixed(1);
     console.log(`  ${rules.sampleCount} total samples (${analyses.length} new) -> ${existingPath} (${elapsed}s)`);
+  }
+
+  // Process categories in batches of `concurrency`
+  for (let i = 0; i < categories.length; i += concurrency) {
+    const batch = categories.slice(i, i + concurrency);
+    await Promise.allSettled(batch.map(cat => processCategory(cat)));
   }
 
   cleanupGameIcons();
@@ -144,5 +150,6 @@ const getArg = (name: string, def: string) => {
 const categories = getArg('categories', ALL_CATEGORIES.join(',')).split(',');
 const sources = getArg('sources', 'opengameart,kenney,gameicons').split(',');
 const limitPerSource = parseInt(getArg('limit', '500'), 10);
+const concurrency = parseInt(getArg('concurrency', '3'), 10);
 
-collectAndAnalyze(categories, sources, limitPerSource).catch(console.error);
+collectAndAnalyze(categories, sources, limitPerSource, concurrency).catch(console.error);

@@ -1,11 +1,13 @@
 <!-- packages/web/src/lib/components/Canvas/PixelCanvas.svelte -->
 <script lang="ts">
+  import { getContext } from 'svelte';
   import { RNG } from '@unipixel/core';
   import { BrowserRenderContext } from '$lib/engine/BrowserRenderContext.js';
   import type { GeneratorStore } from '$lib/stores/generator.svelte.js';
   import type { CanvasStore } from '$lib/stores/canvas.svelte.js';
 
-  let { generatorStore, canvasStore }: { generatorStore: GeneratorStore; canvasStore: CanvasStore } = $props();
+  const generatorStore = getContext<GeneratorStore>('generatorStore');
+  const canvasStore = getContext<CanvasStore>('canvasStore');
 
   let canvasEl: HTMLCanvasElement;
   let renderCtx: BrowserRenderContext | null = null;

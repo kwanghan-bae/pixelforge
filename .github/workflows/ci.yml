@@ -20,7 +20,7 @@ jobs:
           node-version: '20'
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @unipixel/core test
+      - run: pnpm --filter @unipixel/core test:coverage
       - run: pnpm --filter @unipixel/generators test
 
   unit-rust:
@@ -32,6 +32,10 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
       - run: cd packages/rust-core && cargo test -p unipixel-core
+      - name: Build WASM target
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cd packages/rust-core && cargo build -p unipixel-wasm --target wasm32-unknown-unknown
 
   integration:
     name: Integration Tests

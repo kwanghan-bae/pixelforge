@@ -1,8 +1,8 @@
 export const PIXEL_COLORS = {
   TRANSPARENT: 0x00,
-  INK_BLEED: 0x09,
-  PAPER_NOISE_1: 0x09,
-  PAPER_NOISE_2: 0x08,
+  INK_BLEED: 0x01,
+  PAPER_NOISE_1: 0x08,
+  PAPER_NOISE_2: 0x07,
   RAIN_SNOW: 0x0f,
   DEFAULT_PEN: 0x01,
 } as const;

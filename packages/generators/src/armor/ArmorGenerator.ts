@@ -91,6 +91,6 @@ export class ArmorGenerator extends BaseGenerator {
       layer.setPixel(cx + rng.range(-5, 5), cy + rng.range(-5, 5), mat.highlight);
     }
 
-    ctx.commitLayer(this.postProcess(layer, { highlights: true }));
+    ctx.commitLayer(this.postProcess(layer, params, { highlights: true }));
   }
 }

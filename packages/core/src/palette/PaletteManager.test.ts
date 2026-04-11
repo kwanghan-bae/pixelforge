@@ -48,4 +48,18 @@ describe('PaletteManager', () => {
     const pm = new PaletteManager();
     expect(pm.findNearest(0, 0, 0)).toBe(1);
   });
+
+  it('subscribe returns unsubscribe function', () => {
+    const pm = new PaletteManager();
+    let count = 0;
+    const unsub = pm.subscribe(() => { count++; });
+    const custom = new Array<string | null>(256).fill('#ff0000');
+    custom[0] = null;
+    pm.registerPreset('test', custom);
+    pm.setPalette('test');
+    expect(count).toBe(1);
+    unsub();
+    pm.setPalette('test');
+    expect(count).toBe(1); // not called after unsubscribe
+  });
 });

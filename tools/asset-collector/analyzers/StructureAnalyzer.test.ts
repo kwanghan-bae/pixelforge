@@ -25,7 +25,33 @@ function makeSwordSprite(): SpriteData {
   return { width: w, height: h, pixels, category: 'weapon' };
 }
 
+function makeCharacterSprite(): SpriteData {
+  const w = 32, h = 32;
+  const pixels = new Uint8Array(w * h * 4);
+  // Head: narrow, top
+  for (let y = 4; y < 12; y++) {
+    for (let x = 13; x < 19; x++) {
+      const i = (y * w + x) * 4;
+      pixels[i] = 200; pixels[i + 1] = 150; pixels[i + 2] = 100; pixels[i + 3] = 255;
+    }
+  }
+  // Body: wider, bottom
+  for (let y = 12; y < 26; y++) {
+    for (let x = 10; x < 22; x++) {
+      const i = (y * w + x) * 4;
+      pixels[i] = 100; pixels[i + 1] = 100; pixels[i + 2] = 200; pixels[i + 3] = 255;
+    }
+  }
+  return { width: w, height: h, pixels, category: 'character' };
+}
+
 describe('StructureAnalyzer', () => {
+  it('uses category-specific part names for character', () => {
+    const result = analyzeStructure(makeCharacterSprite());
+    const names = Object.keys(result.parts);
+    expect(names).toContain('head');
+  });
+
   it('detects parts for weapon category', () => {
     const result = analyzeStructure(makeSwordSprite());
     expect(Object.keys(result.parts).length).toBeGreaterThanOrEqual(2);

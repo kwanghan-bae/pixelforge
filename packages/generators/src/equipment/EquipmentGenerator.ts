@@ -79,6 +79,6 @@ export class EquipmentGenerator extends BaseGenerator {
       layer.setPixel(cx, cy + 2 - pSize - 1, metal);
     }
 
-    ctx.commitLayer(this.postProcess(layer, { highlights: true }));
+    ctx.commitLayer(this.postProcess(layer, params, { highlights: true }));
   }
 }

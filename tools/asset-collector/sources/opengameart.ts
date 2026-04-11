@@ -1,15 +1,30 @@
 import type { AssetSource } from './types.js';
 import { CATEGORY_SEARCH_TERMS } from './types.js';
+import { isAllowedByRobots } from './robots.js';
+import fs from 'fs';
+import path from 'path';
 
 const BASE = 'https://opengameart.org';
-const HEADERS = { 'User-Agent': 'UniPixel8-Collector/2.0 (research; open-source)' };
-const DELAY_MS = 800; // Rate limiting between requests
+const HEADERS = { 'User-Agent': 'UniPixel8-Collector/2.1 (research; open-source)' };
+const DELAY_MS = 400; // Reduced from 800ms — still respectful
+const PNG_BATCH_SIZE = 5; // Download 5 PNGs in parallel
+const VISITED_CACHE_DIR = path.resolve('data/reference-rules/.visited');
 
 async function fetchText(url: string): Promise<string | null> {
   try {
     const res = await fetch(url, { headers: HEADERS });
     if (!res.ok) return null;
     return await res.text();
+  } catch { return null; }
+}
+
+async function fetchPng(url: string): Promise<Buffer | null> {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length > 2 * 1024 * 1024 || buf.length < 100) return null;
+    return buf;
   } catch { return null; }
 }
 
@@ -42,15 +57,29 @@ function isPermissiveLicense(html: string): boolean {
     || html.includes('CC-BY ') || html.includes('CC-BY-');
 }
 
+function loadVisitedPages(category: string): Set<string> {
+  const filePath = path.join(VISITED_CACHE_DIR, `${category}.json`);
+  if (!fs.existsSync(filePath)) return new Set();
+  try {
+    return new Set(JSON.parse(fs.readFileSync(filePath, 'utf-8')) as string[]);
+  } catch { return new Set(); }
+}
+
+function saveVisitedPages(category: string, visited: Set<string>): void {
+  fs.mkdirSync(VISITED_CACHE_DIR, { recursive: true });
+  fs.writeFileSync(path.join(VISITED_CACHE_DIR, `${category}.json`), JSON.stringify([...visited]));
+}
+
 export const openGameArt: AssetSource = {
   name: 'opengameart',
   async *collect(category: string, limit: number) {
     const terms = CATEGORY_SEARCH_TERMS[category] ?? [category];
     let totalCount = 0;
-    const visitedArtPages = new Set<string>();
+    const visitedArtPages = loadVisitedPages(category);
+    const newVisited = new Set<string>();
 
     for (const term of terms) {
-      if (totalCount >= limit) return;
+      if (totalCount >= limit) break;
 
       for (let page = 0; page < 20; page++) {
         if (totalCount >= limit) break;
@@ -64,28 +93,39 @@ export const openGameArt: AssetSource = {
 
         for (const artPath of artLinks) {
           if (totalCount >= limit) break;
-          if (visitedArtPages.has(artPath)) continue;
-          visitedArtPages.add(artPath);
+          if (visitedArtPages.has(artPath) || newVisited.has(artPath)) continue;
+          newVisited.add(artPath);
+
+          if (!(await isAllowedByRobots(`${BASE}${artPath}`, 'UniPixel8-Collector'))) continue;
 
           const artHtml = await fetchText(`${BASE}${artPath}`);
           if (!artHtml || !isPermissiveLicense(artHtml)) continue;
 
           const pngUrls = extractPngUrls(artHtml);
-          for (const pngUrl of pngUrls) {
+
+          // Parallel PNG download in batches of PNG_BATCH_SIZE
+          for (let i = 0; i < pngUrls.length; i += PNG_BATCH_SIZE) {
             if (totalCount >= limit) break;
-            try {
-              const imgRes = await fetch(pngUrl);
-              if (!imgRes.ok) continue;
-              const buffer = Buffer.from(await imgRes.arrayBuffer());
-              if (buffer.length > 2 * 1024 * 1024 || buffer.length < 100) continue;
-              yield { buffer, filename: pngUrl.split('/').pop() ?? `oga_${totalCount}.png` };
-              totalCount++;
-            } catch { /* skip */ }
+            const batch = pngUrls.slice(i, i + PNG_BATCH_SIZE);
+            const results = await Promise.allSettled(batch.map(url => fetchPng(url)));
+
+            for (let j = 0; j < results.length; j++) {
+              if (totalCount >= limit) break;
+              const result = results[j]!;
+              if (result.status === 'fulfilled' && result.value) {
+                yield { buffer: result.value, filename: batch[j]!.split('/').pop() ?? `oga_${totalCount}.png` };
+                totalCount++;
+              }
+            }
           }
 
           await new Promise(r => setTimeout(r, DELAY_MS));
         }
       }
     }
+
+    // Merge new visited pages into cache and persist
+    for (const p of newVisited) visitedArtPages.add(p);
+    saveVisitedPages(category, visitedArtPages);
   },
 };

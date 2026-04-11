@@ -89,6 +89,6 @@ export class UIGenerator extends BaseGenerator {
       layer.drawRect(x0 + 2, y0 + 2, size - 4, size - 4, rng.range(1, 3));
     }
 
-    ctx.commitLayer(this.postProcess(layer, { ao: false }));
+    ctx.commitLayer(this.postProcess(layer, params, { ao: false }));
   }
 }
