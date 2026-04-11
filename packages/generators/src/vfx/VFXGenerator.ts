@@ -80,6 +80,6 @@ export class VFXGenerator extends BaseGenerator {
       layer.setPixel(cx + Math.round(Math.cos(angle) * r), cy + Math.round(Math.sin(angle) * r), ramp[0]!);
     }
 
-    ctx.commitLayer(this.postProcess(layer, { shading: false, outline: false }));
+    ctx.commitLayer(this.postProcess(layer, params, { shading: false, outline: false }));
   }
 }

@@ -74,6 +74,6 @@ export class ItemGenerator extends BaseGenerator {
       layer.drawRect(cx + 6, cy - 1, 1, 3, metal);
     }
 
-    ctx.commitLayer(this.postProcess(layer, { highlights: true }));
+    ctx.commitLayer(this.postProcess(layer, params, { highlights: true }));
   }
 }

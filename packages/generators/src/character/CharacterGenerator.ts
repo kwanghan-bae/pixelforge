@@ -85,6 +85,6 @@ export class CharacterGenerator extends BaseGenerator {
     layer.drawRect(cx - s(2), legY + legH, s(2), 1, shoes);
     layer.drawRect(cx, legY + legH, s(2), 1, shoes);
 
-    ctx.commitLayer(this.postProcess(layer));
+    ctx.commitLayer(this.postProcess(layer, params));
   }
 }

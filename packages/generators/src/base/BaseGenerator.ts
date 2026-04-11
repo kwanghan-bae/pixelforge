@@ -27,10 +27,11 @@ export abstract class BaseGenerator implements IGenerator {
   }
 
   /** Apply default post-processing pipeline to a layer */
-  protected postProcess(layer: ILayer, overrides?: Partial<PostProcessConfig>): ILayer {
+  protected postProcess(layer: ILayer, params?: ParamValues, overrides?: Partial<PostProcessConfig>): ILayer {
     const pipeline = createDefaultPipeline();
+    const pal = (params?.['__palette'] as IPalette | undefined) ?? this.palette;
     return pipeline.apply(layer, {
-      palette: this.palette,
+      palette: pal,
       shading: true,
       outline: true,
       ao: true,

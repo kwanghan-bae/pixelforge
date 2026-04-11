@@ -84,6 +84,6 @@ export class TerrainGenerator extends BaseGenerator {
       layer.setPixel(x, y, theme.detail);
     }
 
-    ctx.commitLayer(this.postProcess(layer, { dithering: true }));
+    ctx.commitLayer(this.postProcess(layer, params, { dithering: true }));
   }
 }
