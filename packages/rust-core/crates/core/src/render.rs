@@ -211,3 +211,68 @@ pub fn apply_post_processing_core(
         current_seed = current_seed.wrapping_add(12345);
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn make_rgba_buffer(width: u32, height: u32, fill_alpha: u8) -> Vec<u8> {
+        let mut buf = vec![0u8; (width * height * 4) as usize];
+        // Set every pixel to a solid color with given alpha
+        for i in (0..buf.len()).step_by(4) {
+            buf[i] = 128;     // R
+            buf[i + 1] = 64;  // G
+            buf[i + 2] = 32;  // B
+            buf[i + 3] = fill_alpha;
+        }
+        buf
+    }
+
+    #[test]
+    fn test_apply_bleed_core_output_size() {
+        let width = 16u32;
+        let height = 16u32;
+        let buf = make_rgba_buffer(width, height, 255);
+        let result = apply_bleed_core(buf, width, height, 0.5, [0, 0, 0, 255]);
+        assert_eq!(result.len(), (width * height * 4) as usize);
+    }
+
+    #[test]
+    fn test_apply_bleed_core_zero_probability_no_change() {
+        let width = 8u32;
+        let height = 8u32;
+        let buf = make_rgba_buffer(width, height, 255);
+        let original = buf.clone();
+        let result = apply_bleed_core(buf, width, height, 0.0, [255, 0, 0, 255]);
+        assert_eq!(result, original, "zero probability bleed should not modify buffer");
+    }
+
+    #[test]
+    fn test_apply_lighting_pass_core_output_size() {
+        let width = 16u32;
+        let height = 16u32;
+        let buf = make_rgba_buffer(width, height, 255);
+        let result = apply_lighting_pass_core(buf, width, height, 42);
+        assert_eq!(result.len(), (width * height * 4) as usize);
+    }
+
+    #[test]
+    fn test_apply_lighting_pass_core_deterministic() {
+        let width = 16u32;
+        let height = 16u32;
+        let buf1 = make_rgba_buffer(width, height, 200);
+        let buf2 = make_rgba_buffer(width, height, 200);
+        let result1 = apply_lighting_pass_core(buf1, width, height, 99);
+        let result2 = apply_lighting_pass_core(buf2, width, height, 99);
+        assert_eq!(result1, result2, "same seed should produce deterministic lighting");
+    }
+
+    #[test]
+    fn test_apply_bleed_indices_core_output_size() {
+        let width = 8u32;
+        let height = 8u32;
+        let buf = vec![1u8; (width * height) as usize];
+        let result = apply_bleed_indices_core(&buf, width, height, 0.5, 2, 42);
+        assert_eq!(result.len(), (width * height) as usize);
+    }
+}

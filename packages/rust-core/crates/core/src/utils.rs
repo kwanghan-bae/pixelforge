@@ -78,3 +78,53 @@ pub fn calculate_crc32(buf: &[u8]) -> u32 {
     }
     crc ^ 0xffffffffu32
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_encode_hex_roundtrip() {
+        let original = vec![0x00u8, 0xFF, 0xAB, 0x12, 0x34];
+        let encoded = encode_hex(&original);
+        let decoded = decode_hex(&encoded);
+        assert_eq!(decoded, original, "encode then decode should return original bytes");
+    }
+
+    #[test]
+    fn test_encode_hex_known_values() {
+        assert_eq!(encode_hex(&[0x00]), "00");
+        assert_eq!(encode_hex(&[0xFF]), "FF");
+        assert_eq!(encode_hex(&[0xAB, 0xCD]), "ABCD");
+    }
+
+    #[test]
+    fn test_decode_hex_case_insensitive() {
+        let lower = decode_hex("abcdef");
+        let upper = decode_hex("ABCDEF");
+        assert_eq!(lower, upper, "decode_hex should handle both upper and lower case");
+    }
+
+    #[test]
+    fn test_encode_hex_empty() {
+        assert_eq!(encode_hex(&[]), "", "empty input should produce empty string");
+        assert_eq!(decode_hex(""), Vec::<u8>::new(), "empty string should decode to empty vec");
+    }
+
+    #[test]
+    fn test_parse_hex_color_valid() {
+        let result = parse_hex_color("#FF8800");
+        assert!(result.is_some());
+        let (r, g, b) = result.unwrap();
+        assert_eq!(r, 0xFF);
+        assert_eq!(g, 0x88);
+        assert_eq!(b, 0x00);
+    }
+
+    #[test]
+    fn test_parse_hex_color_invalid() {
+        assert!(parse_hex_color("not-a-color").is_none());
+        assert!(parse_hex_color("#XYZ123").is_none());
+        assert!(parse_hex_color("#FFF").is_none());
+    }
+}

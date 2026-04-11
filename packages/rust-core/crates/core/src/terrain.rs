@@ -112,3 +112,43 @@ pub fn generate_terrain_indices_core(width: u32, height: u32, seed: u32, theme: 
     }
     result
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_generate_terrain_indices_output_size() {
+        let width = 64u32;
+        let height = 64u32;
+        let result = generate_terrain_indices_core(width, height, 42, 0);
+        assert_eq!(
+            result.len(),
+            (width * height) as usize,
+            "output buffer should be width * height bytes"
+        );
+    }
+
+    #[test]
+    fn test_generate_terrain_indices_deterministic() {
+        let result1 = generate_terrain_indices_core(64, 64, 12345, 0);
+        let result2 = generate_terrain_indices_core(64, 64, 12345, 0);
+        assert_eq!(result1, result2, "same seed should produce identical terrain");
+    }
+
+    #[test]
+    fn test_generate_terrain_different_seeds_differ() {
+        let result1 = generate_terrain_indices_core(64, 64, 1, 0);
+        let result2 = generate_terrain_indices_core(64, 64, 2, 0);
+        assert_ne!(result1, result2, "different seeds should produce different terrain");
+    }
+
+    #[test]
+    fn test_generate_terrain_all_themes() {
+        // All themes (0-5) should produce valid output without panicking
+        for theme in 0..=5u32 {
+            let result = generate_terrain_indices_core(64, 64, 42, theme);
+            assert_eq!(result.len(), 64 * 64, "theme {} should produce correct buffer size", theme);
+        }
+    }
+}
