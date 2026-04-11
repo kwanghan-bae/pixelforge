@@ -6,7 +6,7 @@
 </script>
 
 <header>
-  <div class="logo">UNIPIXEL</div>
+  <div class="logo">PIXELFORGE</div>
   <nav>
     <a href="/" class="nav-link active">Explore</a>
     <a href="/packs" class="nav-link">Packs</a>
