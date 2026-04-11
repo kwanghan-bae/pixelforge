@@ -57,8 +57,12 @@ export class PaletteManager implements IPalette {
     return index;
   }
 
-  subscribe(callback: PaletteChangeListener): void {
+  subscribe(callback: PaletteChangeListener): () => void {
     this.listeners.push(callback);
+    return () => {
+      const idx = this.listeners.indexOf(callback);
+      if (idx >= 0) this.listeners.splice(idx, 1);
+    };
   }
 
   private notify(): void {
