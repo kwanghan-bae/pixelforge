@@ -20,7 +20,8 @@
     "test:legacy": "vitest run tests/*.test.js --coverage",
     "test:e2e": "playwright test",
     "convert-masks": "tsx tools/convert-masks.ts",
-    "collect-and-analyze": "tsx tools/asset-collector/pipeline.ts"
+    "collect-and-analyze": "tsx tools/asset-collector/pipeline.ts",
+    "collect-templates": "tsx tools/asset-collector/template-collector.ts"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.0.0",
