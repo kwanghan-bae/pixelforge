@@ -6,7 +6,7 @@ export class VariationEngine {
    * Shift all non-transparent palette indices by an offset.
    * Keeps indices within valid range (1-255), wraps around.
    */
-  static colorShift(pixels: Uint8Array, _size: number, offset: number): Uint8Array {
+  static colorShift(pixels: Uint8Array<ArrayBuffer>, _size: number, offset: number): Uint8Array<ArrayBuffer> {
     const result = new Uint8Array(pixels.length);
     for (let i = 0; i < pixels.length; i++) {
       if (pixels[i] === 0) { result[i] = 0; continue; }
@@ -21,7 +21,7 @@ export class VariationEngine {
   /**
    * Mirror pixels horizontally.
    */
-  static mirror(pixels: Uint8Array, width: number, height: number): Uint8Array {
+  static mirror(pixels: Uint8Array<ArrayBuffer>, width: number, height: number): Uint8Array<ArrayBuffer> {
     const result = new Uint8Array(pixels.length);
     for (let y = 0; y < height; y++) {
       for (let x = 0; x < width; x++) {
@@ -34,7 +34,7 @@ export class VariationEngine {
   /**
    * Swap two color ranges — e.g., shift reds to blues.
    */
-  static hueRotate(pixels: Uint8Array, rotateAmount: number): Uint8Array {
+  static hueRotate(pixels: Uint8Array<ArrayBuffer>, rotateAmount: number): Uint8Array<ArrayBuffer> {
     const result = new Uint8Array(pixels.length);
     for (let i = 0; i < pixels.length; i++) {
       if (pixels[i] === 0) { result[i] = 0; continue; }
@@ -61,7 +61,7 @@ export class VariationEngine {
   /**
    * Brighten or darken all non-transparent pixels.
    */
-  static brightnessShift(pixels: Uint8Array, amount: number): Uint8Array {
+  static brightnessShift(pixels: Uint8Array<ArrayBuffer>, amount: number): Uint8Array<ArrayBuffer> {
     const result = new Uint8Array(pixels.length);
     for (let i = 0; i < pixels.length; i++) {
       if (pixels[i] === 0) { result[i] = 0; continue; }
@@ -82,8 +82,8 @@ export class VariationEngine {
   /**
    * Apply a random combination of variations.
    */
-  static randomVariation(pixels: Uint8Array, width: number, height: number, rng: IRNG): Uint8Array {
-    let result = new Uint8Array(pixels);
+  static randomVariation(pixels: Uint8Array<ArrayBuffer>, width: number, height: number, rng: IRNG): Uint8Array<ArrayBuffer> {
+    let result: Uint8Array<ArrayBuffer> = Uint8Array.from(pixels);
 
     // 50% chance: mirror
     if (rng.next() > 0.5) {
