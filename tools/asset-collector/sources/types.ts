@@ -16,6 +16,15 @@ export const CATEGORY_SEARCH_TERMS: Record<string, string[]> = {
   ui: ['ui', 'button', 'frame', 'icon', 'hud', 'health bar', 'mana bar', 'inventory', 'cursor', 'border'],
   equipment: ['ring', 'amulet', 'accessory', 'jewelry', 'necklace', 'bracelet', 'pendant', 'talisman', 'charm', 'brooch'],
   props: ['barrel', 'crate', 'chest', 'torch', 'furniture', 'table', 'chair', 'pot', 'lamp', 'sign'],
+  // New 8
+  vehicle: ['cart', 'ship', 'boat', 'wagon', 'horse', 'carriage', 'canoe', 'airship', 'mount', 'vehicle'],
+  food: ['food', 'fruit', 'bread', 'meat', 'fish', 'apple', 'mushroom food', 'cooking', 'meal', 'drink'],
+  portrait: ['portrait', 'face', 'bust', 'dialogue', 'avatar', 'headshot', 'emotion', 'expression', 'mugshot', 'profile'],
+  animation: ['walk cycle', 'attack animation', 'idle animation', 'run cycle', 'death animation', 'cast animation', 'animation spritesheet', 'animated sprite', 'jump animation', 'dodge animation'],
+  dungeon: ['dungeon', 'door', 'trap', 'stairs', 'wall tile', 'dungeon tile', 'lever', 'switch', 'gate', 'prison'],
+  clothing: ['hat', 'cape', 'cloak', 'robe', 'dress', 'tunic', 'scarf', 'gloves', 'hood', 'outfit'],
+  tool: ['pickaxe', 'shovel', 'hammer', 'fishing rod', 'saw', 'wrench', 'bucket', 'rake', 'hoe', 'lantern'],
+  decoration: ['banner', 'flag', 'painting', 'rug', 'carpet', 'curtain', 'tapestry', 'statue', 'vase', 'chandelier'],
 };
 
 export const ALL_CATEGORIES = Object.keys(CATEGORY_SEARCH_TERMS);

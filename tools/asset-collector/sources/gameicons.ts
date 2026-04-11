@@ -19,6 +19,15 @@ const ICON_KEYWORDS: Record<string, string[]> = {
   vfx: ['fire', 'lightning', 'explosion', 'magic', 'spark', 'flame'],
   terrain: ['mountain', 'hill', 'river', 'island', 'cliff'],
   ui: ['heart', 'star', 'arrow', 'cross', 'circle', 'square'],
+  // New 8
+  vehicle: ['horse', 'ship', 'cart', 'wagon', 'boat', 'chariot'],
+  food: ['apple', 'meat', 'fish', 'bread', 'grapes', 'cheese'],
+  portrait: ['face', 'head', 'skull', 'mask', 'eye', 'crown'],
+  animation: ['run', 'jump', 'walk', 'sprint', 'dodge'],
+  dungeon: ['door', 'key', 'lock', 'trap', 'lever', 'gate', 'stairs'],
+  clothing: ['hat', 'cape', 'hood', 'crown', 'robe', 'gloves'],
+  tool: ['hammer', 'pickaxe', 'shovel', 'wrench', 'saw', 'bucket'],
+  decoration: ['flag', 'banner', 'candle', 'vase', 'mirror', 'painting'],
 };
 
 function findSvgs(dir: string): string[] {
