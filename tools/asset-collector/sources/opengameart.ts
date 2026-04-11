@@ -1,5 +1,6 @@
 import type { AssetSource } from './types.js';
 import { CATEGORY_SEARCH_TERMS } from './types.js';
+import { isAllowedByRobots } from './robots.js';
 import fs from 'fs';
 import path from 'path';
 
@@ -94,6 +95,8 @@ export const openGameArt: AssetSource = {
           if (totalCount >= limit) break;
           if (visitedArtPages.has(artPath) || newVisited.has(artPath)) continue;
           newVisited.add(artPath);
+
+          if (!(await isAllowedByRobots(`${BASE}${artPath}`, 'UniPixel8-Collector'))) continue;
 
           const artHtml = await fetchText(`${BASE}${artPath}`);
           if (!artHtml || !isPermissiveLicense(artHtml)) continue;
