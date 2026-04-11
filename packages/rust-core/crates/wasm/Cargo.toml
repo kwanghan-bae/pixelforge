@@ -9,3 +9,4 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 unipixel-core = { path = "../core" }
 wasm-bindgen = "0.2"
+serde_json = "1.0"
