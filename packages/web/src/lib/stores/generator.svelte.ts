@@ -1,7 +1,7 @@
 // packages/web/src/lib/stores/generator.svelte.ts
 import {
   type IGenerator, type ParamSchema, type ParamValues,
-  RNG, PaletteManager, createEasternPalette,
+  PaletteManager, createEasternPalette,
 } from '@unipixel/core';
 import {
   GeneratorRegistry, WeaponGenerator, BuildingGenerator, TerrainGenerator,
