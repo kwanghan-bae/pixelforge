@@ -1,4 +1,4 @@
-import type { AssetSource } from './types.js';
+import type { AssetSource, AssetMetadata } from './types.js';
 import { CATEGORY_SEARCH_TERMS } from './types.js';
 import { isAllowedByRobots } from './robots.js';
 import fs from 'fs';
@@ -57,6 +57,20 @@ function isPermissiveLicense(html: string): boolean {
     || html.includes('CC-BY ') || html.includes('CC-BY-');
 }
 
+function extractLicense(html: string): AssetMetadata['license'] {
+  if (html.includes('CC0') || html.includes('Public Domain')) return 'CC0';
+  if (html.includes('CC-BY-SA 4')) return 'CC-BY-SA-4.0';
+  if (html.includes('CC-BY-SA 3') || html.includes('CC-BY-SA')) return 'CC-BY-SA-3.0';
+  if (html.includes('CC-BY 4')) return 'CC-BY-4.0';
+  if (html.includes('CC-BY 3') || html.includes('CC-BY ')) return 'CC-BY-3.0';
+  return undefined;
+}
+
+function extractAuthor(html: string): string | undefined {
+  const match = html.match(/class="username"[^>]*>([^<]+)</);
+  return match ? match[1]!.trim() : undefined;
+}
+
 function loadVisitedPages(category: string): Set<string> {
   const filePath = path.join(VISITED_CACHE_DIR, `${category}.json`);
   if (!fs.existsSync(filePath)) return new Set();
@@ -113,7 +127,16 @@ export const openGameArt: AssetSource = {
               if (totalCount >= limit) break;
               const result = results[j]!;
               if (result.status === 'fulfilled' && result.value) {
-                yield { buffer: result.value, filename: batch[j]!.split('/').pop() ?? `oga_${totalCount}.png` };
+                yield {
+                  buffer: result.value,
+                  filename: batch[j]!.split('/').pop() ?? `oga_${totalCount}.png`,
+                  meta: {
+                    license: extractLicense(artHtml),
+                    author: extractAuthor(artHtml),
+                    sourceUrl: `${BASE}${artPath}`,
+                    title: artPath.split('/').pop()?.replace(/-/g, ' '),
+                  },
+                };
                 totalCount++;
               }
             }

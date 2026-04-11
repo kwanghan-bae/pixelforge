@@ -22,7 +22,8 @@
     "convert-masks": "tsx tools/convert-masks.ts",
     "collect-and-analyze": "tsx tools/asset-collector/pipeline.ts",
     "collect-templates": "tsx tools/asset-collector/template-collector.ts",
-    "build-manifest": "tsx tools/asset-collector/build-template-manifest.ts"
+    "build-manifest": "tsx tools/asset-collector/build-template-manifest.ts",
+    "catalog-collect": "tsx tools/asset-collector/catalog-collector.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.0",

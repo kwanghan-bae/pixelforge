@@ -45,8 +45,38 @@
     generating = false;
   }
 
+  async function loadCatalog() {
+    const categories = ['weapon','character','creature','building','terrain','nature',
+      'armor','item','vfx','ui','equipment','props'];
+    for (const cat of categories) {
+      try {
+        const res = await fetch(`/catalog/${cat}.json`);
+        if (!res.ok) continue;
+        const entries = await res.json() as Array<{
+          id: string; category: string; thumbnail: string;
+          license: string; author: string; sourceUrl: string; title: string;
+        }>;
+        const assetEntries = entries.slice(0, 20).map(e => ({
+          id: e.id,
+          category: e.category,
+          seed: 0,
+          params: {},
+          thumbnail: e.thumbnail,
+          generator: null,
+          isCatalog: true as const,
+          license: e.license,
+          author: e.author,
+          sourceUrl: e.sourceUrl,
+          title: e.title,
+        }));
+        explore.addAssets(assetEntries);
+      } catch { /* no catalog for this category */ }
+    }
+  }
+
   onMount(() => {
-    // Wait for template manifest to load
+    // Load catalog assets first, then wait for template manifest to load
+    loadCatalog();
     const check = setInterval(() => {
       if (genStore.ready) {
         clearInterval(check);

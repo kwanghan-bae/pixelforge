@@ -7,7 +7,13 @@ export interface AssetEntry {
   seed: number;
   params: Record<string, unknown>;
   thumbnail: string; // data URL
-  generator: IGenerator;
+  generator: IGenerator | null;
+  // Catalog fields:
+  isCatalog?: boolean;
+  license?: string;
+  author?: string;
+  sourceUrl?: string;
+  title?: string;
 }
 
 export class ExploreStore {
