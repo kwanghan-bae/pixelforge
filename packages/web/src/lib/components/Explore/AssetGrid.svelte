@@ -73,12 +73,12 @@
 <style>
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-    gap: 4px;
-    padding: 0 16px 24px;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+    padding: 8px 24px 24px;
   }
   @media (min-width: 768px) {
-    .grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; padding: 0 24px 24px; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; padding: 8px 32px 32px; }
   }
   .load-more { text-align: center; padding: 16px 0 32px; }
 </style>
