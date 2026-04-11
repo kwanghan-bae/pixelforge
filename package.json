@@ -14,7 +14,8 @@
     "dev:legacy": "vite",
     "build:legacy": "vite build",
     "test:legacy": "vitest run tests/*.test.js --coverage",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "convert-masks": "tsx tools/convert-masks.ts"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.0.0",
