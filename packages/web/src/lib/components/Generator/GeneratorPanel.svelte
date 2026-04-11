@@ -1,9 +1,10 @@
 <!-- packages/web/src/lib/components/Generator/GeneratorPanel.svelte -->
 <script lang="ts">
+  import { getContext } from 'svelte';
   import type { GeneratorStore } from '$lib/stores/generator.svelte.js';
   import ParamControl from './ParamControl.svelte';
 
-  let { store }: { store: GeneratorStore } = $props();
+  const store = getContext<GeneratorStore>('generatorStore');
 
   const generators = $derived(store.registry.getAll());
 </script>

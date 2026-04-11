@@ -1,11 +1,13 @@
 <!-- packages/web/src/lib/components/Gallery/AssetGrid.svelte -->
 <script lang="ts">
-  import { RNG, type IGenerator, type IPalette } from '@unipixel/core';
+  import { getContext } from 'svelte';
+  import { RNG } from '@unipixel/core';
   import { BrowserRenderContext } from '$lib/engine/BrowserRenderContext.js';
+  import type { GeneratorStore } from '$lib/stores/generator.svelte.js';
 
-  let { generator, palette, count = 12, size = 64 }: {
-    generator: IGenerator | null;
-    palette: IPalette;
+  const generatorStore = getContext<GeneratorStore>('generatorStore');
+
+  let { count = 12, size = 64 }: {
     count?: number;
     size?: number;
   } = $props();
@@ -14,16 +16,16 @@
   let generating = $state(false);
 
   export async function generateBatch() {
-    if (!generator) return;
+    if (!generatorStore.current) return;
     generating = true;
     items = [];
     const newItems: string[] = [];
 
     for (let i = 0; i < count; i++) {
       const offscreen = document.createElement('canvas');
-      const ctx = new BrowserRenderContext(offscreen, size, size, palette);
+      const ctx = new BrowserRenderContext(offscreen, size, size, generatorStore.palette);
       const seed = Math.floor(Math.random() * 99999) + 1;
-      await generator.generate(ctx, new RNG(seed), { seed });
+      await generatorStore.current.generate(ctx, new RNG(seed), { seed });
       newItems.push(offscreen.toDataURL('image/png'));
     }
 
@@ -35,7 +37,7 @@
 <div class="gallery">
   <div class="gallery-header">
     <h3>Batch Gallery</h3>
-    <button onclick={generateBatch} disabled={generating || !generator}>
+    <button onclick={generateBatch} disabled={generating || !generatorStore.current}>
       {generating ? 'Generating...' : `Generate ${count}`}
     </button>
   </div>
