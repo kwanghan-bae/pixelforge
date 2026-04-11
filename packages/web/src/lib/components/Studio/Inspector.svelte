@@ -10,19 +10,19 @@
   {#each Object.entries(studio.schema) as [key, def]}
     {#if key !== 'seed'}
       <div class="param">
-        <label>{def.label}</label>
+        <label for="inspector-{key}">{def.label}</label>
         {#if def.type === 'select' && def.options}
-          <select value={String(studio.params[key])} onchange={(e) => studio.updateParam(key, e.currentTarget.value)}>
+          <select id="inspector-{key}" value={String(studio.params[key])} onchange={(e) => studio.updateParam(key, e.currentTarget.value)}>
             {#each def.options as opt}
               <option value={opt.value}>{opt.label}</option>
             {/each}
           </select>
         {:else if def.type === 'range'}
-          <input type="range" min={def.min ?? 0} max={def.max ?? 100} value={Number(studio.params[key])}
+          <input id="inspector-{key}" type="range" min={def.min ?? 0} max={def.max ?? 100} value={Number(studio.params[key])}
             oninput={(e) => studio.updateParam(key, Number(e.currentTarget.value))} />
           <span class="range-val">{studio.params[key]}</span>
         {:else}
-          <input type="number" min={def.min} max={def.max} value={Number(studio.params[key])}
+          <input id="inspector-{key}" type="number" min={def.min} max={def.max} value={Number(studio.params[key])}
             oninput={(e) => studio.updateParam(key, Number(e.currentTarget.value))} />
         {/if}
       </div>
@@ -30,9 +30,9 @@
   {/each}
 
   <div class="param">
-    <label>Seed</label>
+    <label for="inspector-seed">Seed</label>
     <div class="seed-row">
-      <input type="number" value={Number(studio.params['seed'] ?? 42)}
+      <input id="inspector-seed" type="number" value={Number(studio.params['seed'] ?? 42)}
         oninput={(e) => studio.updateParam('seed', Number(e.currentTarget.value))} />
       <button onclick={() => studio.updateParam('seed', Math.floor(Math.random() * 99999) + 1)}>🎲</button>
     </div>

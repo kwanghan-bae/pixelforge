@@ -10,7 +10,7 @@
   const studio = getContext<StudioStore>('studioStore');
   const genStore = getContext<GeneratorStore>('generatorStore');
 
-  let canvasEl: HTMLCanvasElement;
+  let canvasEl = $state<HTMLCanvasElement>(null!);
   let renderCtx: BrowserRenderContext | null = null;
 
   function initAndGenerate() {
@@ -64,7 +64,7 @@
       <!-- Center: Canvas + Variations -->
       <div class="center">
         <canvas bind:this={canvasEl} width={64} height={64}
-          style="width: 256px; height: 256px; image-rendering: pixelated; border-radius: var(--radius-md); background: var(--bg-deep);" />
+          style="width: 256px; height: 256px; image-rendering: pixelated; border-radius: var(--radius-md); background: var(--bg-deep);"></canvas>
 
         <div class="variations">
           {#each studio.variations as thumb}

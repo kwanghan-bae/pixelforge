@@ -9,7 +9,7 @@
   const explore = getContext<ExploreStore>('exploreStore');
   const genStore = getContext<GeneratorStore>('generatorStore');
 
-  let inputEl: HTMLInputElement;
+  let inputEl = $state<HTMLInputElement>(null!);
 
   const categories = $derived(genStore.registry.getCategories().map(c => c.toLowerCase()));
   const results = $derived(() => {
