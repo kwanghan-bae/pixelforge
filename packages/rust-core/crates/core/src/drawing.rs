@@ -187,3 +187,56 @@ pub fn draw_polygon_core(
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_draw_line_horizontal() {
+        let mut buf = vec![0u8; 10 * 10];
+        draw_line_core(&mut buf, 10, 10, 0, 5, 9, 5, 1);
+        // All pixels on row 5 should be set
+        for x in 0..10 {
+            assert_eq!(buf[5 * 10 + x], 1, "pixel at ({}, 5) should be 1", x);
+        }
+    }
+
+    #[test]
+    fn test_draw_line_vertical() {
+        let mut buf = vec![0u8; 10 * 10];
+        draw_line_core(&mut buf, 10, 10, 3, 0, 3, 9, 2);
+        for y in 0..10 {
+            assert_eq!(buf[y * 10 + 3], 2, "pixel at (3, {}) should be 2", y);
+        }
+    }
+
+    #[test]
+    fn test_draw_circle_filled() {
+        let mut buf = vec![0u8; 20 * 20];
+        draw_circle_core(&mut buf, 20, 20, 10, 10, 3, 5, true);
+        // Center pixel must be set
+        assert_eq!(buf[10 * 20 + 10], 5);
+        // Corner pixel far away must be 0
+        assert_eq!(buf[0], 0);
+    }
+
+    #[test]
+    fn test_merge_layers_basic() {
+        let mut base = vec![0u8; 4];
+        let top = vec![0u8, 7u8, 0u8, 0u8];
+        merge_layers_core(&mut base, 4, 1, &top, 4, 1, 0, 0);
+        // Only non-zero values from top are written
+        assert_eq!(base[1], 7);
+        assert_eq!(base[0], 0);
+    }
+
+    #[test]
+    fn test_draw_rect() {
+        let mut buf = vec![0u8; 10 * 10];
+        draw_rect_core(&mut buf, 10, 10, 2, 2, 3, 3, 9);
+        assert_eq!(buf[2 * 10 + 2], 9);
+        assert_eq!(buf[4 * 10 + 4], 9);
+        assert_eq!(buf[0], 0);
+    }
+}

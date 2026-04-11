@@ -93,3 +93,36 @@ impl Perlin {
         buffer
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_perlin_output_range() {
+        let perlin = Perlin::new(42);
+        let buf = perlin.generate_buffer(8, 8, 0.1, 0.0);
+        assert_eq!(buf.len(), 64);
+        for &v in &buf {
+            assert!(v >= -1.0 && v <= 1.0, "noise value {} out of range [-1, 1]", v);
+        }
+    }
+
+    #[test]
+    fn test_perlin_deterministic() {
+        let p1 = Perlin::new(1337);
+        let p2 = Perlin::new(1337);
+        let b1 = p1.generate_buffer(4, 4, 0.1, 0.5);
+        let b2 = p2.generate_buffer(4, 4, 0.1, 0.5);
+        assert_eq!(b1, b2, "same seed should produce identical noise");
+    }
+
+    #[test]
+    fn test_perlin_different_seeds() {
+        let p1 = Perlin::new(1);
+        let p2 = Perlin::new(2);
+        let b1 = p1.generate_buffer(4, 4, 0.1, 0.0);
+        let b2 = p2.generate_buffer(4, 4, 0.1, 0.0);
+        assert_ne!(b1, b2, "different seeds should usually produce different noise");
+    }
+}
