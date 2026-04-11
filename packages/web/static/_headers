@@ -1,0 +1,6 @@
+/template-manifest.json
+  Cache-Control: public, max-age=3600
+/catalog/*
+  Cache-Control: public, max-age=3600
+/_app/*
+  Cache-Control: public, max-age=31536000, immutable
