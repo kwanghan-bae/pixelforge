@@ -1,33 +1,38 @@
 {
-    "name": "asset-generator",
-    "version": "1.1.0",
-    "scripts": {
-        "dev": "vite",
-        "build": "vite build",
-        "test": "vitest run tests/*.test.js --coverage",
-        "serve": "vite preview",
-        "test:e2e": "playwright test",
-        "test:e2e:ui": "playwright test --project=chromium tests/e2e/ui.test.ts",
-        "test:e2e:headed": "playwright test --headed",
-        "test:e2e:report": "playwright show-report"
-    },
-    "devDependencies": {
-        "@playwright/test": "^1.58.0",
-        "@types/pngjs": "^6.0.5",
-        "@vitest/coverage-v8": "^4.0.18",
-        "jsdom": "^28.1.0",
-        "pixelmatch": "^7.1.0",
-        "sharp": "^0.34.5",
-        "ts-node": "^10.9.2",
-        "tsx": "^4.19.2",
-        "vite": "^7.3.1",
-        "vitest": "^4.0.18"
-    },
-    "type": "module",
-    "dependencies": {
-        "pngjs": "^7.0.0",
-        "react": "^19.2.3",
-        "react-dom": "^19.2.3",
-        "react-window": "^2.2.5"
-    }
+  "name": "unipixel-8",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "test:coverage": "pnpm -r test:coverage",
+    "lint": "eslint 'packages/*/src/**/*.ts'",
+    "lint:fix": "eslint 'packages/*/src/**/*.ts' --fix",
+    "format": "prettier --write 'packages/*/src/**/*.ts'",
+    "clean": "pnpm -r exec rm -rf dist",
+    "dev:legacy": "vite",
+    "build:legacy": "vite build",
+    "test:legacy": "vitest run tests/*.test.js --coverage",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^10.0.0",
+    "prettier": "^3.4.0",
+    "typescript": "^5.7.0",
+    "@playwright/test": "^1.58.0",
+    "@vitest/coverage-v8": "^4.0.18",
+    "vite": "^7.3.1",
+    "vitest": "^4.0.18"
+  },
+  "dependencies": {
+    "pngjs": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=9.0.0"
+  }
 }
