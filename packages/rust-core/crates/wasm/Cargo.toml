@@ -1,5 +1,5 @@
 [package]
-name = "unipixel-wasm"
+name = "pixelforge-wasm"
 version = "3.0.0"
 edition = "2021"
 
@@ -7,6 +7,6 @@ edition = "2021"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-unipixel-core = { path = "../core" }
+pixelforge-core = { path = "../core" }
 wasm-bindgen = "0.2"
 serde_json = "1.0"

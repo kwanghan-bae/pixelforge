@@ -1,5 +1,5 @@
 // packages/generators/src/terrain/TerrainGenerator.ts
-import type { GeneratorMeta, ParamSchema, ParamValues, IRenderContext, IRNG } from '@unipixel/core';
+import type { GeneratorMeta, ParamSchema, ParamValues, IRenderContext, IRNG } from '@pixelforge/core';
 import { BaseGenerator } from '../base/BaseGenerator.js';
 
 const THEMES: Record<string, { ground: number; accent: number; water: number; detail: number }> = {

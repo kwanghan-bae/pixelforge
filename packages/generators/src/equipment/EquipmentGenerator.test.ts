@@ -1,7 +1,7 @@
 // packages/generators/src/equipment/EquipmentGenerator.test.ts
 import { describe, it, expect } from 'vitest';
-import { MockRenderContext } from '@unipixel/core/testing';
-import { RNG } from '@unipixel/core';
+import { MockRenderContext } from '@pixelforge/core/testing';
+import { RNG } from '@pixelforge/core';
 import { EquipmentGenerator } from './EquipmentGenerator.js';
 
 const defaults = { equipType: 'shield', seed: 42 };

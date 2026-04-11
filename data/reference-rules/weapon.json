@@ -1,24 +1,24 @@
 {
   "category": "weapon",
-  "sampleCount": 1041,
+  "sampleCount": 1038,
   "silhouette": {
     "aspectRatio": {
-      "mean": 1.1893990271587205,
-      "std": 0.9224146474019006
+      "mean": 1.1958730872462484,
+      "std": 0.9264418585371184
     },
     "centerOfMass": {
-      "x": 0.47956510030968774,
-      "y": 0.48437877608202246
+      "x": 0.4791883562802552,
+      "y": 0.484149068430902
     },
     "fillRatio": {
-      "mean": 0.6187672610470701,
-      "std": 0.36797490309919434
+      "mean": 0.6208848898121387,
+      "std": 0.3665701006146188
     }
   },
   "shading": {
     "highlightPosition": {
-      "x": 0.4001560999039385,
-      "y": 0.34609149855907784
+      "x": 0.4003793352601156,
+      "y": 0.34603805394990367
     },
     "shadowDirection": "bottom-right",
     "brightnessSteps": 0,
@@ -36,26 +36,26 @@
       0,
       0.9549549549549551
     ],
-    "contrastRatio": 7.121104839111674,
+    "contrastRatio": 7.51452062246988,
     "paletteClusterCount": 4
   },
   "structure": {
     "parts": {
       "blade": {
-        "heightRatio": 0.839010506573431,
-        "widthRatio": 0.7815222652468539
+        "heightRatio": 0.8383171696023647,
+        "widthRatio": 0.7841929611650486
       },
       "guard": {
-        "heightRatio": 0.3716587341235613,
-        "widthRatio": 0.4591439688715953
+        "heightRatio": 0.378546899992611,
+        "widthRatio": 0.4649360236220472
       },
       "hilt": {
-        "heightRatio": 0.25239736745143027,
-        "widthRatio": 0.4323601973684211
+        "heightRatio": 0.2540253844468347,
+        "widthRatio": 0.425625
       },
       "pommel": {
-        "heightRatio": 0.19951379019662385,
-        "widthRatio": 0.37129934210526316
+        "heightRatio": 0.2002692121611503,
+        "widthRatio": 0.375
       }
     }
   },

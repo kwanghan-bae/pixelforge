@@ -1,5 +1,5 @@
-import { Layer } from '@unipixel/core';
-import type { ILayer, IRenderContext, PixelImageData, IPalette } from '@unipixel/core';
+import { Layer } from '@pixelforge/core';
+import type { ILayer, IRenderContext, PixelImageData, IPalette } from '@pixelforge/core';
 
 export class NodeRenderContext implements IRenderContext {
   readonly width: number;

@@ -16,7 +16,7 @@ export function getNativeCore(): INativeCore | null {
   // Node.js: try NAPI module
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    instance = require('@unipixel/rust-core');
+    instance = require('@pixelforge/rust-core');
   } catch {
     instance = null;
   }
@@ -27,7 +27,7 @@ export async function initWasmCore(): Promise<INativeCore | null> {
   // If not in a browser-like environment (no document), fall back to native
   if (!('document' in globalThis)) return getNativeCore();
   try {
-    const wasmPath = '@unipixel/rust-core/wasm';
+    const wasmPath = '@pixelforge/rust-core/wasm';
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const wasm = await (import(/* @vite-ignore */ wasmPath) as Promise<any>);
     instance = wasm as unknown as INativeCore;

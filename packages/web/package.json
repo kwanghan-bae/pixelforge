@@ -1,5 +1,5 @@
 {
-  "name": "@unipixel/web",
+  "name": "@pixelforge/web",
   "version": "3.0.0",
   "private": true,
   "type": "module",
@@ -9,8 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@unipixel/core": "workspace:*",
-    "@unipixel/generators": "workspace:*"
+    "@pixelforge/core": "workspace:*",
+    "@pixelforge/generators": "workspace:*"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.0",

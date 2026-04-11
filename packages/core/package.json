@@ -1,5 +1,5 @@
 {
-  "name": "@unipixel/core",
+  "name": "@pixelforge/core",
   "version": "3.0.0",
   "type": "module",
   "main": "./dist/index.js",

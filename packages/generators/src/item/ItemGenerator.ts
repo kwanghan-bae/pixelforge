@@ -1,5 +1,5 @@
 // packages/generators/src/item/ItemGenerator.ts
-import type { GeneratorMeta, ParamSchema, ParamValues, IRenderContext, IRNG } from '@unipixel/core';
+import type { GeneratorMeta, ParamSchema, ParamValues, IRenderContext, IRNG } from '@pixelforge/core';
 import { BaseGenerator } from '../base/BaseGenerator.js';
 
 const LIQUID_COLORS = [9, 40, 68, 55, 4]; // red, green, blue, yellow, purple

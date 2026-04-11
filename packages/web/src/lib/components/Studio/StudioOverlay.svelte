@@ -1,7 +1,7 @@
 <!-- packages/web/src/lib/components/Studio/StudioOverlay.svelte -->
 <script lang="ts">
   import { getContext } from 'svelte';
-  import { RNG } from '@unipixel/core';
+  import { RNG } from '@pixelforge/core';
   import { BrowserRenderContext } from '$lib/engine/BrowserRenderContext.js';
   import type { StudioStore } from '$lib/stores/studio.svelte.js';
   import type { GeneratorStore } from '$lib/stores/generator.svelte.js';

@@ -1,5 +1,5 @@
 // packages/generators/src/equipment/EquipmentGenerator.ts
-import type { GeneratorMeta, ParamSchema, ParamValues, IRenderContext, IRNG } from '@unipixel/core';
+import type { GeneratorMeta, ParamSchema, ParamValues, IRenderContext, IRNG } from '@pixelforge/core';
 import { BaseGenerator } from '../base/BaseGenerator.js';
 
 export class EquipmentGenerator extends BaseGenerator {

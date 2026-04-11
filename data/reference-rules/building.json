@@ -1,24 +1,24 @@
 {
   "category": "building",
-  "sampleCount": 1111,
+  "sampleCount": 1010,
   "silhouette": {
     "aspectRatio": {
-      "mean": 1.2231820974825862,
-      "std": 1.0079104314592895
+      "mean": 1.2212246070780122,
+      "std": 1.005844465441263
     },
     "centerOfMass": {
-      "x": 0.47892070335061876,
-      "y": 0.48496705497205544
+      "x": 0.4787766851525631,
+      "y": 0.48512168409039086
     },
     "fillRatio": {
-      "mean": 0.6691133855712166,
-      "std": 0.3203866534108686
+      "mean": 0.6689965578589109,
+      "std": 0.3202377043806209
     }
   },
   "shading": {
     "highlightPosition": {
-      "x": 0.3864366963402572,
-      "y": 0.3841493570722057
+      "x": 0.3842512376237624,
+      "y": 0.38514851485148516
     },
     "shadowDirection": "bottom-right",
     "brightnessSteps": 0,
@@ -36,26 +36,26 @@
       0,
       0.9549549549549551
     ],
-    "contrastRatio": 6.842575101362429,
+    "contrastRatio": 6.840111560299016,
     "paletteClusterCount": 4
   },
   "structure": {
     "parts": {
-      "top": {
-        "heightRatio": 0.8737553651039729,
-        "widthRatio": 0.8370469215491559
+      "roof": {
+        "heightRatio": 0.8733856676580811,
+        "widthRatio": 0.8358909045725647
       },
-      "middle": {
-        "heightRatio": 0.41903085892500913,
-        "widthRatio": 0.5811543367346939
+      "walls": {
+        "heightRatio": 0.42243514638003576,
+        "widthRatio": 0.5876602564102564
       },
-      "bottom": {
-        "heightRatio": 0.2210117168725703,
-        "widthRatio": 0.4504977876106195
+      "door": {
+        "heightRatio": 0.2217032082720263,
+        "widthRatio": 0.44386061946902655
       },
-      "base": {
-        "heightRatio": 0.14912336472334675,
-        "widthRatio": 0.4068287037037037
+      "foundation": {
+        "heightRatio": 0.1535470170451812,
+        "widthRatio": 0.4090909090909091
       }
     }
   },

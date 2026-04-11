@@ -2,12 +2,12 @@
 import {
   type IGenerator, type ParamSchema, type ParamValues,
   PaletteManager, createEasternPalette,
-} from '@unipixel/core';
+} from '@pixelforge/core';
 import {
   GeneratorRegistry, WeaponGenerator, BuildingGenerator, TerrainGenerator,
   NatureGenerator, CharacterGenerator, CreatureGenerator, ArmorGenerator,
   ItemGenerator, VFXGenerator, UIGenerator, EquipmentGenerator, PropsGenerator,
-} from '@unipixel/generators';
+} from '@pixelforge/generators';
 
 function createRegistry(): GeneratorRegistry {
   const registry = new GeneratorRegistry();

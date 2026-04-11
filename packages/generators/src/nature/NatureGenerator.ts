@@ -1,5 +1,5 @@
 // packages/generators/src/nature/NatureGenerator.ts
-import type { GeneratorMeta, ParamSchema, ParamValues, IRenderContext, IRNG, ILayer } from '@unipixel/core';
+import type { GeneratorMeta, ParamSchema, ParamValues, IRenderContext, IRNG, ILayer } from '@pixelforge/core';
 import { BaseGenerator } from '../base/BaseGenerator.js';
 
 const SEASONS: Record<string, { trunk: number; leaf: number; ground: number }> = {

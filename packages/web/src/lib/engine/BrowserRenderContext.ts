@@ -1,5 +1,5 @@
 // packages/web/src/lib/engine/BrowserRenderContext.ts
-import { Layer, type ILayer, type IRenderContext, type PixelImageData, type IPalette } from '@unipixel/core';
+import { Layer, type ILayer, type IRenderContext, type PixelImageData, type IPalette } from '@pixelforge/core';
 
 /**
  * BrowserRenderContext: IRenderContext implementation for HTML Canvas.

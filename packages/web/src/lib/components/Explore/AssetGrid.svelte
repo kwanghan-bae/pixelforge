@@ -3,7 +3,7 @@
   import { getContext, onMount } from 'svelte';
   import type { ExploreStore, AssetEntry } from '$lib/stores/explore.svelte.js';
   import type { GeneratorStore } from '$lib/stores/generator.svelte.js';
-  import { RNG } from '@unipixel/core';
+  import { RNG } from '@pixelforge/core';
   import { BrowserRenderContext } from '$lib/engine/BrowserRenderContext.js';
   import AssetCard from './AssetCard.svelte';
 

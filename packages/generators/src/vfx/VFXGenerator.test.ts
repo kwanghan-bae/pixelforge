@@ -1,7 +1,7 @@
 // packages/generators/src/vfx/VFXGenerator.test.ts
 import { describe, it, expect } from 'vitest';
-import { MockRenderContext } from '@unipixel/core/testing';
-import { RNG } from '@unipixel/core';
+import { MockRenderContext } from '@pixelforge/core/testing';
+import { RNG } from '@pixelforge/core';
 import { VFXGenerator } from './VFXGenerator.js';
 
 const defaults = { effect: 'fire', intensity: 50, seed: 42 };

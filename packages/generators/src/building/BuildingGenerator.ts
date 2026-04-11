@@ -1,5 +1,5 @@
 // packages/generators/src/building/BuildingGenerator.ts
-import type { GeneratorMeta, ParamSchema, ParamValues, IRenderContext, IRNG, ILayer } from '@unipixel/core';
+import type { GeneratorMeta, ParamSchema, ParamValues, IRenderContext, IRNG, ILayer } from '@pixelforge/core';
 import { BaseGenerator } from '../base/BaseGenerator.js';
 
 const MATERIALS: Record<string, { base: number; light: number; dark: number }> = {

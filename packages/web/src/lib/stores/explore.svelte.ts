@@ -1,5 +1,5 @@
 // packages/web/src/lib/stores/explore.svelte.ts
-import type { IGenerator } from '@unipixel/core';
+import type { IGenerator } from '@pixelforge/core';
 
 export interface AssetEntry {
   id: string;

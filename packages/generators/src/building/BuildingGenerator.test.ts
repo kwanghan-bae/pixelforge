@@ -1,7 +1,7 @@
 // packages/generators/src/building/BuildingGenerator.test.ts
 import { describe, it, expect } from 'vitest';
-import { MockRenderContext } from '@unipixel/core/testing';
-import { RNG } from '@unipixel/core';
+import { MockRenderContext } from '@pixelforge/core/testing';
+import { RNG } from '@pixelforge/core';
 import { BuildingGenerator } from './BuildingGenerator.js';
 
 const defaults = { buildingType: 'House', material: 'Brick', viewMode: 'SIDE', seed: 42 };

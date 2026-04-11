@@ -1,17 +1,17 @@
 use napi::bindgen_prelude::*;
 use napi_derive::napi;
 
-use unipixel_core::drawing::{draw_line_core, draw_circle_core, merge_layers_core, draw_rect_core};
-use unipixel_core::render::apply_jitter_indices_core;
+use pixelforge_core::drawing::{draw_line_core, draw_circle_core, merge_layers_core, draw_rect_core};
+use pixelforge_core::render::apply_jitter_indices_core;
 
 #[napi]
 pub fn encode_hex(buffer: Buffer) -> String {
-    unipixel_core::utils::encode_hex(&buffer)
+    pixelforge_core::utils::encode_hex(&buffer)
 }
 
 #[napi]
 pub fn decode_hex(hex: String) -> Buffer {
-    unipixel_core::utils::decode_hex(&hex).into()
+    pixelforge_core::utils::decode_hex(&hex).into()
 }
 
 #[napi]
@@ -46,7 +46,7 @@ pub fn draw_polygon(
             mapped_points.push((p[0], p[1]));
         }
     }
-    unipixel_core::drawing::draw_polygon_core(&mut buffer, width, height, &mapped_points, val);
+    pixelforge_core::drawing::draw_polygon_core(&mut buffer, width, height, &mapped_points, val);
     buffer
 }
 

@@ -103,3 +103,6 @@ test-results/
 .gemini/
 .geminirules
 screenshots/
+.playwright-mcp/
+.superpowers/
+screenshots/

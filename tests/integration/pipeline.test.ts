@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { MockRenderContext } from '@unipixel/core/testing';
-import { RNG } from '@unipixel/core';
+import { MockRenderContext } from '@pixelforge/core/testing';
+import { RNG } from '@pixelforge/core';
 import {
   GeneratorRegistry, WeaponGenerator, BuildingGenerator, TerrainGenerator,
   NatureGenerator, CharacterGenerator, CreatureGenerator, ArmorGenerator,
   ItemGenerator, VFXGenerator, UIGenerator, EquipmentGenerator, PropsGenerator,
-} from '@unipixel/generators';
+} from '@pixelforge/generators';
 
 function createFullRegistry(): GeneratorRegistry {
   const registry = new GeneratorRegistry();

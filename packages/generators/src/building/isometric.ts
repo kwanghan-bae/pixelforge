@@ -1,5 +1,5 @@
 // packages/generators/src/building/isometric.ts
-import type { ILayer, IRNG } from '@unipixel/core';
+import type { ILayer, IRNG } from '@pixelforge/core';
 
 /** Draw an isometric prism (box) for building structures */
 export function drawIsoPrism(

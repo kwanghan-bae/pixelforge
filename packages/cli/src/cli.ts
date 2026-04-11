@@ -1,4 +1,4 @@
-import { RNG, PaletteManager, createEasternPalette } from '@unipixel/core';
+import { RNG, PaletteManager, createEasternPalette } from '@pixelforge/core';
 import {
   GeneratorRegistry,
   WeaponGenerator,
@@ -13,7 +13,7 @@ import {
   UIGenerator,
   EquipmentGenerator,
   PropsGenerator,
-} from '@unipixel/generators';
+} from '@pixelforge/generators';
 import { NodeRenderContext } from './NodeRenderContext.js';
 import fs from 'fs';
 import path from 'path';

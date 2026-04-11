@@ -1,5 +1,5 @@
 // packages/web/src/lib/stores/studio.svelte.ts
-import type { IGenerator, ParamSchema } from '@unipixel/core';
+import type { IGenerator, ParamSchema } from '@pixelforge/core';
 
 export class StudioStore {
   isOpen = $state(false);

@@ -1,0 +1,76 @@
+{
+  "category": "portrait",
+  "sampleCount": 1135,
+  "silhouette": {
+    "aspectRatio": {
+      "mean": 1.3437942571919468,
+      "std": 1.6918546147105005
+    },
+    "centerOfMass": {
+      "x": 0.478765771729388,
+      "y": 0.48342570578491956
+    },
+    "fillRatio": {
+      "mean": 0.7198392758810572,
+      "std": 0.3131616385050388
+    }
+  },
+  "shading": {
+    "highlightPosition": {
+      "x": 0.3926486784140969,
+      "y": 0.33466409691629956
+    },
+    "shadowDirection": "bottom-right",
+    "brightnessSteps": 0,
+    "edgeDarkenRatio": 0.7
+  },
+  "color": {
+    "dominantHues": [
+      25,
+      15,
+      5,
+      35,
+      215
+    ],
+    "saturationRange": [
+      0,
+      0.9549549549549551
+    ],
+    "contrastRatio": 10.851991754306116,
+    "paletteClusterCount": 4
+  },
+  "structure": {
+    "parts": {
+      "hair": {
+        "heightRatio": 0.9159755509717763,
+        "widthRatio": 0.8783828748890861
+      },
+      "face": {
+        "heightRatio": 0.4390922553465768,
+        "widthRatio": 0.5892535971223022
+      },
+      "neck": {
+        "heightRatio": 0.24803528064050787,
+        "widthRatio": 0.51484375
+      },
+      "shoulders": {
+        "heightRatio": 0.13935790970431094,
+        "widthRatio": 0.3774671052631579
+      }
+    }
+  },
+  "resolutions": {
+    "16": {
+      "minPartWidth": 1,
+      "outlineWidth": 0
+    },
+    "32": {
+      "minPartWidth": 2,
+      "outlineWidth": 1
+    },
+    "64": {
+      "minPartWidth": 3,
+      "outlineWidth": 1
+    }
+  }
+}

@@ -1,5 +1,5 @@
 [package]
-name = "unipixel-core"
+name = "pixelforge-core"
 version = "3.0.0"
 edition = "2021"
 

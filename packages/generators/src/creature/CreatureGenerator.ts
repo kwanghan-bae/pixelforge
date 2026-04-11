@@ -1,5 +1,5 @@
 // packages/generators/src/creature/CreatureGenerator.ts
-import type { GeneratorMeta, ParamSchema, ParamValues, IRenderContext, IRNG } from '@unipixel/core';
+import type { GeneratorMeta, ParamSchema, ParamValues, IRenderContext, IRNG } from '@pixelforge/core';
 import { BaseGenerator } from '../base/BaseGenerator.js';
 
 const ARCH_COLORS: Record<string, { body: number; accent: number; eye: number }> = {

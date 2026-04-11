@@ -1,24 +1,24 @@
 {
   "category": "character",
-  "sampleCount": 1066,
+  "sampleCount": 964,
   "silhouette": {
     "aspectRatio": {
-      "mean": 1.1798934200863926,
-      "std": 0.8922251034933131
+      "mean": 1.22239565531047,
+      "std": 0.9939305919091492
     },
     "centerOfMass": {
-      "x": 0.47849124620291084,
-      "y": 0.48478738672925376
+      "x": 0.4762606535013247,
+      "y": 0.48169166515035183
     },
     "fillRatio": {
-      "mean": 0.6361737686724915,
-      "std": 0.3234259267347751
+      "mean": 0.6602788268283195,
+      "std": 0.3168890608737512
     }
   },
   "shading": {
     "highlightPosition": {
-      "x": 0.4048759864712514,
-      "y": 0.3984639233370913
+      "x": 0.40599066390041494,
+      "y": 0.4018088692946058
     },
     "shadowDirection": "bottom-right",
     "brightnessSteps": 0,
@@ -28,34 +28,34 @@
     "dominantHues": [
       25,
       15,
-      5,
       35,
-      225
+      5,
+      215
     ],
     "saturationRange": [
       0,
       0.9549549549549551
     ],
-    "contrastRatio": 12.797513960979863,
+    "contrastRatio": 11.992411252278847,
     "paletteClusterCount": 4
   },
   "structure": {
     "parts": {
       "head": {
-        "heightRatio": 0.8873676608375922,
-        "widthRatio": 0.8180460750853242
+        "heightRatio": 0.8899511083743427,
+        "widthRatio": 0.8452240566037735
       },
       "torso": {
-        "heightRatio": 0.3767564954810044,
-        "widthRatio": 0.5414701257861635
+        "heightRatio": 0.3863167534007321,
+        "widthRatio": 0.5634952229299363
       },
       "legs": {
-        "heightRatio": 0.2227382974037322,
-        "widthRatio": 0.47638888888888886
+        "heightRatio": 0.21019687850911656,
+        "widthRatio": 0.46654040404040403
       },
       "feet": {
-        "heightRatio": 0.13439963033529342,
-        "widthRatio": 0.40406976744186046
+        "heightRatio": 0.13698846764486244,
+        "widthRatio": 0.39242788461538464
       }
     }
   },

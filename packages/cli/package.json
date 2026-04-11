@@ -1,5 +1,5 @@
 {
-  "name": "@unipixel/cli",
+  "name": "@pixelforge/cli",
   "version": "3.0.0",
   "type": "module",
   "bin": { "unipixel": "./dist/cli.js" },
@@ -8,8 +8,8 @@
     "start": "node dist/cli.js"
   },
   "dependencies": {
-    "@unipixel/core": "workspace:*",
-    "@unipixel/generators": "workspace:*",
+    "@pixelforge/core": "workspace:*",
+    "@pixelforge/generators": "workspace:*",
     "pngjs": "^7.0.0"
   },
   "devDependencies": {

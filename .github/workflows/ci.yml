@@ -20,8 +20,8 @@ jobs:
           node-version: '20'
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @unipixel/core test:coverage
-      - run: pnpm --filter @unipixel/generators test
+      - run: pnpm --filter @pixelforge/core test:coverage
+      - run: pnpm --filter @pixelforge/generators test
 
   unit-rust:
     name: Rust Tests

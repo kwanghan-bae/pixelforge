@@ -1,7 +1,7 @@
 // packages/generators/src/armor/ArmorGenerator.test.ts
 import { describe, it, expect } from 'vitest';
-import { MockRenderContext } from '@unipixel/core/testing';
-import { RNG } from '@unipixel/core';
+import { MockRenderContext } from '@pixelforge/core/testing';
+import { RNG } from '@pixelforge/core';
 import { ArmorGenerator } from './ArmorGenerator.js';
 
 const defaults = { slot: 'chest', material: 'iron', seed: 42 };

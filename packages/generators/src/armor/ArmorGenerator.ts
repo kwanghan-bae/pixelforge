@@ -1,5 +1,5 @@
 // packages/generators/src/armor/ArmorGenerator.ts
-import type { GeneratorMeta, ParamSchema, ParamValues, IRenderContext, IRNG } from '@unipixel/core';
+import type { GeneratorMeta, ParamSchema, ParamValues, IRenderContext, IRNG } from '@pixelforge/core';
 import { BaseGenerator } from '../base/BaseGenerator.js';
 
 const MATS: Record<string, { main: number; highlight: number; shadow: number }> = {

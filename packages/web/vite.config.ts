@@ -6,8 +6,8 @@ export default defineConfig({
   plugins: [sveltekit()],
   build: {
     rollupOptions: {
-      // @unipixel/rust-core is an optional WASM/NAPI peer dep — not installed in browser builds
-      external: ['@unipixel/rust-core', '@unipixel/rust-core/wasm'],
+      // @pixelforge/rust-core is an optional WASM/NAPI peer dep — not installed in browser builds
+      external: ['@pixelforge/rust-core', '@pixelforge/rust-core/wasm'],
     },
   },
 });

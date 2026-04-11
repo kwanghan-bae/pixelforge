@@ -1,4 +1,4 @@
-import type { IGenerator, GeneratorCategory } from '@unipixel/core';
+import type { IGenerator, GeneratorCategory } from '@pixelforge/core';
 
 export class GeneratorRegistry {
   private generators = new Map<string, IGenerator>();

@@ -239,6 +239,36 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
+name = "pixelforge-core"
+version = "3.0.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "pixelforge-napi"
+version = "3.0.0"
+dependencies = [
+ "image",
+ "napi",
+ "napi-build",
+ "napi-derive",
+ "pixelforge-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "pixelforge-wasm"
+version = "3.0.0"
+dependencies = [
+ "pixelforge-core",
+ "serde_json",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "png"
 version = "0.17.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -381,36 +411,6 @@ name = "unicode-segmentation"
 version = "1.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9629274872b2bfaf8d66f5f15725007f635594914870f65218920345aa11aa8c"
-
-[[package]]
-name = "unipixel-core"
-version = "3.0.0"
-dependencies = [
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "unipixel-napi"
-version = "3.0.0"
-dependencies = [
- "image",
- "napi",
- "napi-build",
- "napi-derive",
- "serde",
- "serde_json",
- "unipixel-core",
-]
-
-[[package]]
-name = "unipixel-wasm"
-version = "3.0.0"
-dependencies = [
- "serde_json",
- "unipixel-core",
- "wasm-bindgen",
-]
 
 [[package]]
 name = "wasm-bindgen"

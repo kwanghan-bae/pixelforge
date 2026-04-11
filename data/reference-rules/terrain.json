@@ -1,24 +1,24 @@
 {
   "category": "terrain",
-  "sampleCount": 1044,
+  "sampleCount": 944,
   "silhouette": {
     "aspectRatio": {
-      "mean": 1.25420637623915,
-      "std": 1.0447551375114965
+      "mean": 1.255923092033795,
+      "std": 1.044485656721933
     },
     "centerOfMass": {
-      "x": 0.477565354127387,
-      "y": 0.4836928527807467
+      "x": 0.47777877200921637,
+      "y": 0.48373723778216704
     },
     "fillRatio": {
-      "mean": 0.6798188807600636,
-      "std": 0.2918151358978793
+      "mean": 0.6800775043034958,
+      "std": 0.2915130940535305
     }
   },
   "shading": {
     "highlightPosition": {
-      "x": 0.4116128177966102,
-      "y": 0.4076734639830508
+      "x": 0.4134997351694915,
+      "y": 0.4087989936440678
     },
     "shadowDirection": "bottom-right",
     "brightnessSteps": 0,
@@ -36,26 +36,26 @@
       0,
       0.9549549549549551
     ],
-    "contrastRatio": 10.855624384359885,
+    "contrastRatio": 10.811788182316416,
     "paletteClusterCount": 4
   },
   "structure": {
     "parts": {
-      "top": {
-        "heightRatio": 0.8729046814381753,
-        "widthRatio": 0.8589105626326964
+      "surface": {
+        "heightRatio": 0.873800382075118,
+        "widthRatio": 0.8594413481953291
       },
-      "middle": {
-        "heightRatio": 0.3540174549866268,
-        "widthRatio": 0.5379971590909091
+      "subsurface": {
+        "heightRatio": 0.3556832690151218,
+        "widthRatio": 0.5394642857142857
       },
-      "bottom": {
-        "heightRatio": 0.19500798368347566,
-        "widthRatio": 0.5129310344827587
+      "bedrock": {
+        "heightRatio": 0.19588848788941896,
+        "widthRatio": 0.5114130434782609
       },
-      "base": {
-        "heightRatio": 0.13408751411313996,
-        "widthRatio": 0.3886443661971831
+      "detail": {
+        "heightRatio": 0.1355566214576134,
+        "widthRatio": 0.38973214285714286
       }
     }
   },

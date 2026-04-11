@@ -2,9 +2,9 @@ use napi::bindgen_prelude::*;
 use napi_derive::napi;
 use serde::{Deserialize, Serialize};
 
-use unipixel_core::rng::SimpleRng;
-use unipixel_core::terrain::generate_terrain_indices_core;
-use unipixel_core::processor::{process_pixels_core, get_palette_indices_core};
+use pixelforge_core::rng::SimpleRng;
+use pixelforge_core::terrain::generate_terrain_indices_core;
+use pixelforge_core::processor::{process_pixels_core, get_palette_indices_core};
 
 // ─── NAPI-exposed structs ────────────────────────────────────────────────────
 
@@ -41,7 +41,7 @@ pub struct LayerData {
 #[napi]
 pub fn get_closest_palette_index(r: u8, g: u8, b: u8, palette: Vec<Option<String>>) -> u32 {
     let parsed_palette: Vec<Option<(u8, u8, u8)>> = palette.into_iter()
-        .map(|hex_opt| hex_opt.and_then(|h| unipixel_core::utils::parse_hex_color(&h)))
+        .map(|hex_opt| hex_opt.and_then(|h| pixelforge_core::utils::parse_hex_color(&h)))
         .collect();
 
     let mut min_dist = u32::MAX;
@@ -50,7 +50,7 @@ pub fn get_closest_palette_index(r: u8, g: u8, b: u8, palette: Vec<Option<String
     for (p, color_rgb) in parsed_palette.iter().enumerate() {
         if p == 0 { continue; }
         if let Some(rgb) = color_rgb {
-            let dist = unipixel_core::utils::color_distance_squared(rgb, r, g, b);
+            let dist = pixelforge_core::utils::color_distance_squared(rgb, r, g, b);
             if dist < min_dist {
                 min_dist = dist;
                 closest_idx = p as u32;
@@ -124,11 +124,11 @@ pub fn generate_nature_asset(
 
     // 1. Ground
     if ground_y > 0 {
-        unipixel_core::nature::generate_ground_core(&mut buffer, width, height, ground_y, ground_color, rng.next_u32());
+        pixelforge_core::nature::generate_ground_core(&mut buffer, width, height, ground_y, ground_color, rng.next_u32());
     }
 
     // 2. Trunk
-    let trunk_dna = unipixel_core::nature::TrunkDna {
+    let trunk_dna = pixelforge_core::nature::TrunkDna {
         style: trunk.style,
         width: trunk.width as f32,
         height: trunk.height as f32,
@@ -142,18 +142,18 @@ pub fn generate_nature_asset(
         texture: trunk.texture,
     };
 
-    let tip = unipixel_core::nature::draw_trunk_core(
+    let tip = pixelforge_core::nature::draw_trunk_core(
         &mut buffer, width, height, root_x as f32, root_y as f32,
         &trunk_dna, trunk_mid, trunk_dark, rng.next_u32()
     );
 
     // 3. Canopy
-    let canopy_dna = unipixel_core::nature::CanopyDna {
+    let canopy_dna = pixelforge_core::nature::CanopyDna {
         style: canopy.style,
         color_style: "".to_string(),
     };
 
-    unipixel_core::nature::draw_canopy_core(
+    pixelforge_core::nature::draw_canopy_core(
         &mut buffer, width, height, tip.0, tip.1,
         &canopy_dna, leaf_mid, leaf_highlight, leaf_shadow, leaf_deep, rng.next_u32()
     );
@@ -173,7 +173,7 @@ pub fn apply_brick_native(
     orientation: String,
     mortar_color_idx: u8,
 ) -> Result<Buffer> {
-    unipixel_core::textures::apply_brick_core(&mut buffer, width, height, x, y, w, h, orientation, mortar_color_idx, None)
+    pixelforge_core::textures::apply_brick_core(&mut buffer, width, height, x, y, w, h, orientation, mortar_color_idx, None)
         .map_err(|e| Error::new(Status::InvalidArg, e))?;
     Ok(buffer)
 }
@@ -190,7 +190,7 @@ pub fn apply_wood_native(
     seed: u32,
     grain_color_idx: u8,
 ) -> Result<Buffer> {
-    unipixel_core::textures::apply_wood_core(&mut buffer, width, height, x, y, w, h, seed, grain_color_idx, None)
+    pixelforge_core::textures::apply_wood_core(&mut buffer, width, height, x, y, w, h, seed, grain_color_idx, None)
         .map_err(|e| Error::new(Status::InvalidArg, e))?;
     Ok(buffer)
 }
@@ -211,7 +211,7 @@ pub fn generate_building_asset(
     c_right: u8,
     seed: u32,
 ) -> Buffer {
-    unipixel_core::architecture::generate_building_asset_core(
+    pixelforge_core::architecture::generate_building_asset_core(
         &mut buffer, width, height,
         &b_type, &material, &view_mode,
         cx, cy, c_base, c_top, c_left, c_right, seed
@@ -227,12 +227,12 @@ pub fn render_item_part(
     part_name: String,
     color_ramp_base: u8,
 ) -> Buffer {
-    unipixel_core::item::generate_item_asset_core(&mut buffer, width, height, &part_name, color_ramp_base);
+    pixelforge_core::item::generate_item_asset_core(&mut buffer, width, height, &part_name, color_ramp_base);
     buffer
 }
 
 #[napi]
 pub fn apply_armor_remapping(mut buffer: Buffer, rule: String) -> Buffer {
-    unipixel_core::entity::apply_armor_remapping_core(&mut buffer, &rule);
+    pixelforge_core::entity::apply_armor_remapping_core(&mut buffer, &rule);
     buffer
 }

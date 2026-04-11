@@ -13,7 +13,7 @@ pub fn merge_layers(
     oy: i32,
 ) -> Vec<u8> {
     let mut buf = base.to_vec();
-    unipixel_core::drawing::merge_layers_core(&mut buf, base_w, base_h, top, top_w, top_h, ox, oy);
+    pixelforge_core::drawing::merge_layers_core(&mut buf, base_w, base_h, top, top_w, top_h, ox, oy);
     buf
 }
 
@@ -30,7 +30,7 @@ pub fn draw_line(
     val: u8,
 ) -> Vec<u8> {
     let mut buf = buffer.to_vec();
-    unipixel_core::drawing::draw_line_core(&mut buf, width, height, x0, y0, x1, y1, val);
+    pixelforge_core::drawing::draw_line_core(&mut buf, width, height, x0, y0, x1, y1, val);
     buf
 }
 
@@ -47,7 +47,7 @@ pub fn draw_circle(
     filled: bool,
 ) -> Vec<u8> {
     let mut buf = buffer.to_vec();
-    unipixel_core::drawing::draw_circle_core(&mut buf, width, height, cx, cy, radius, val, filled);
+    pixelforge_core::drawing::draw_circle_core(&mut buf, width, height, cx, cy, radius, val, filled);
     buf
 }
 
@@ -64,7 +64,7 @@ pub fn draw_rect(
     val: u8,
 ) -> Vec<u8> {
     let mut buf = buffer.to_vec();
-    unipixel_core::drawing::draw_rect_core(&mut buf, width, height, x, y, w, h, val);
+    pixelforge_core::drawing::draw_rect_core(&mut buf, width, height, x, y, w, h, val);
     buf
 }
 
@@ -78,13 +78,13 @@ pub fn apply_bleed_indices(
     bleed_color: u8,
     seed: u32,
 ) -> Vec<u8> {
-    unipixel_core::render::apply_bleed_indices_core(buffer, width, height, probability as f32, bleed_color, seed)
+    pixelforge_core::render::apply_bleed_indices_core(buffer, width, height, probability as f32, bleed_color, seed)
 }
 
 /// Generate terrain palette-index buffer.
 #[wasm_bindgen]
 pub fn generate_terrain_indices(width: u32, height: u32, seed: u32, theme: u32) -> Vec<u8> {
-    unipixel_core::terrain::generate_terrain_indices_core(width, height, seed, theme)
+    pixelforge_core::terrain::generate_terrain_indices_core(width, height, seed, theme)
 }
 
 /// Apply weather (rain/snow) effect to a palette-index buffer. Returns new buffer.
@@ -99,7 +99,7 @@ pub fn apply_weather_indices(
     weather_color: u8,
 ) -> Vec<u8> {
     let mut buf = buffer.to_vec();
-    unipixel_core::render::apply_weather_indices_core(&mut buf, width, height, weather_type, intensity as f32, seed, weather_color);
+    pixelforge_core::render::apply_weather_indices_core(&mut buf, width, height, weather_type, intensity as f32, seed, weather_color);
     buf
 }
 
@@ -115,7 +115,7 @@ pub fn apply_post_processing(
     match serde_json::from_str(effects_json) {
         Ok(effects) => {
             let mut buf = buffer.to_vec();
-            unipixel_core::render::apply_post_processing_core(&mut buf, width, height, effects, seed);
+            pixelforge_core::render::apply_post_processing_core(&mut buf, width, height, effects, seed);
             buf
         }
         Err(_) => Vec::new(),

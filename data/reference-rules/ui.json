@@ -1,24 +1,24 @@
 {
   "category": "ui",
-  "sampleCount": 1143,
+  "sampleCount": 1232,
   "silhouette": {
     "aspectRatio": {
-      "mean": 1.43528243996827,
-      "std": 1.7950310390712538
+      "mean": 1.4364941632763846,
+      "std": 1.7728137994386095
     },
     "centerOfMass": {
-      "x": 0.48066574247844385,
-      "y": 0.4832256185664455
+      "x": 0.48196252955380525,
+      "y": 0.48345282879911516
     },
     "fillRatio": {
-      "mean": 0.6891788672900262,
-      "std": 0.3180003822355036
+      "mean": 0.6925042369378307,
+      "std": 0.31358703670682786
     }
   },
   "shading": {
     "highlightPosition": {
-      "x": 0.395997375328084,
-      "y": 0.35679133858267714
+      "x": 0.39790013227513227,
+      "y": 0.35262345679012347
     },
     "shadowDirection": "bottom-right",
     "brightnessSteps": 0,
@@ -36,26 +36,26 @@
       0,
       1
     ],
-    "contrastRatio": 7.267664318834819,
+    "contrastRatio": 7.7019783618374404,
     "paletteClusterCount": 4
   },
   "structure": {
     "parts": {
-      "top": {
-        "heightRatio": 0.9174899943392856,
-        "widthRatio": 0.8844106672519754
+      "header": {
+        "heightRatio": 0.91576568489963,
+        "widthRatio": 0.8893401856763926
       },
-      "middle": {
-        "heightRatio": 0.38689820564972033,
-        "widthRatio": 0.5386029411764706
+      "content": {
+        "heightRatio": 0.38974834934590047,
+        "widthRatio": 0.5428165584415584
       },
-      "bottom": {
-        "heightRatio": 0.2402892808686684,
-        "widthRatio": 0.5308493589743589
+      "footer": {
+        "heightRatio": 0.22883040766568535,
+        "widthRatio": 0.5096726190476191
       },
-      "base": {
-        "heightRatio": 0.17874125268653254,
-        "widthRatio": 0.49198717948717946
+      "border": {
+        "heightRatio": 0.18080231371495661,
+        "widthRatio": 0.5509868421052632
       }
     }
   },

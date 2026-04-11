@@ -1,7 +1,7 @@
 // packages/generators/src/item/ItemGenerator.test.ts
 import { describe, it, expect } from 'vitest';
-import { MockRenderContext } from '@unipixel/core/testing';
-import { RNG } from '@unipixel/core';
+import { MockRenderContext } from '@pixelforge/core/testing';
+import { RNG } from '@pixelforge/core';
 import { ItemGenerator } from './ItemGenerator.js';
 
 const defaults = { itemType: 'potion', seed: 42 };

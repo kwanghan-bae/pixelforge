@@ -1,10 +1,10 @@
 {
   "category": "armor",
-  "sampleCount": 1145,
+  "sampleCount": 1045,
   "silhouette": {
     "aspectRatio": {
       "mean": 1.1590564893090163,
-      "std": 0.9682658234495297
+      "std": 0.9682658234495299
     },
     "centerOfMass": {
       "x": 0.47984453041263964,
@@ -36,24 +36,24 @@
       0,
       1
     ],
-    "contrastRatio": 12.059367401797738,
+    "contrastRatio": 12.059367401797742,
     "paletteClusterCount": 4
   },
   "structure": {
     "parts": {
-      "top": {
+      "crest": {
         "heightRatio": 0.8704347265669727,
         "widthRatio": 0.7833026960784314
       },
-      "middle": {
+      "plate": {
         "heightRatio": 0.38495267764005164,
         "widthRatio": 0.42662377450980393
       },
-      "bottom": {
+      "waist": {
         "heightRatio": 0.2928321332634157,
         "widthRatio": 0.5815677966101694
       },
-      "base": {
+      "greaves": {
         "heightRatio": 0.1382882114615466,
         "widthRatio": 0.3117732558139535
       }

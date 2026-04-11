@@ -1,8 +1,8 @@
 import type {
   IGenerator, GeneratorMeta, ParamSchema, ParamValues,
   IRenderContext, IRNG, INativeCore, IPalette, PostProcessConfig,
-} from '@unipixel/core';
-import { getNativeCore, HexCodec, PaletteManager, createDefaultPipeline, type ILayer } from '@unipixel/core';
+} from '@pixelforge/core';
+import { getNativeCore, HexCodec, PaletteManager, createDefaultPipeline, type ILayer } from '@pixelforge/core';
 
 export abstract class BaseGenerator implements IGenerator {
   abstract readonly meta: GeneratorMeta;

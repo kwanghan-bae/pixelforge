@@ -1,8 +1,8 @@
 use napi::bindgen_prelude::*;
 use napi_derive::napi;
 
-use unipixel_core::rng::SimpleRng;
-use unipixel_core::render::{apply_lighting_pass_core, apply_bleed_core};
+use pixelforge_core::rng::SimpleRng;
+use pixelforge_core::render::{apply_lighting_pass_core, apply_bleed_core};
 
 #[derive(serde::Serialize, serde::Deserialize)]
 #[napi(object)]
@@ -27,13 +27,13 @@ pub fn apply_bleed(buffer: Buffer, width: u32, height: u32, probability: f64, r:
 
 #[napi]
 pub fn apply_bleed_indices(buffer: Buffer, width: u32, height: u32, probability: f64, bleed_color: u8, seed: u32) -> Buffer {
-    let result = unipixel_core::render::apply_bleed_indices_core(&buffer, width, height, probability as f32, bleed_color, seed);
+    let result = pixelforge_core::render::apply_bleed_indices_core(&buffer, width, height, probability as f32, bleed_color, seed);
     result.into()
 }
 
 #[napi]
 pub fn apply_paper_texture_native(mut buffer: Buffer, intensity: f64, seed: u32, noise1: u8, noise2: u8) -> Buffer {
-    unipixel_core::render::apply_paper_texture_core(&mut buffer, intensity as f32, seed, noise1, noise2);
+    pixelforge_core::render::apply_paper_texture_core(&mut buffer, intensity as f32, seed, noise1, noise2);
     buffer
 }
 
@@ -63,7 +63,7 @@ pub fn apply_weather_indices(
     seed: u32,
     weather_color: u8,
 ) -> Buffer {
-    unipixel_core::render::apply_weather_indices_core(
+    pixelforge_core::render::apply_weather_indices_core(
         &mut buffer,
         width,
         height,
@@ -83,10 +83,10 @@ pub fn apply_post_processing(
     effects_json: String,
     seed: u32,
 ) -> Result<Buffer> {
-    let effects: Vec<unipixel_core::render::PostProcessEffect> = serde_json::from_str(&effects_json)
+    let effects: Vec<pixelforge_core::render::PostProcessEffect> = serde_json::from_str(&effects_json)
         .map_err(|e| Error::new(Status::InvalidArg, format!("Failed to parse effects JSON: {}", e)))?;
 
-    unipixel_core::render::apply_post_processing_core(
+    pixelforge_core::render::apply_post_processing_core(
         &mut buffer,
         width,
         height,
@@ -98,7 +98,7 @@ pub fn apply_post_processing(
 
 #[napi(js_name = "scale2xNative")]
 pub fn scale2x_native(buffer: Buffer, width: u32, height: u32) -> Result<Buffer> {
-    let result = unipixel_core::image_proc::scale2x_core(&buffer, width, height);
+    let result = pixelforge_core::image_proc::scale2x_core(&buffer, width, height);
     Ok(Buffer::from(result))
 }
 
@@ -114,13 +114,13 @@ pub fn apply_dithering_native(
         .map(|c| (c[0], c[1], c[2]))
         .collect();
 
-    let result = unipixel_core::image_proc::apply_dithering_core(&buffer, width, height, &palette);
+    let result = pixelforge_core::image_proc::apply_dithering_core(&buffer, width, height, &palette);
     Ok(Buffer::from(result))
 }
 
 #[napi(js_name = "generateNoiseBufferNative")]
 pub fn generate_noise_buffer_native(seed: u32, width: u32, height: u32, scale: f64, z: f64) -> Result<Buffer> {
-    let perlin = unipixel_core::noise::Perlin::new(seed);
+    let perlin = pixelforge_core::noise::Perlin::new(seed);
     let result = perlin.generate_buffer(width, height, scale, z);
 
     let bytes: Vec<u8> = result.into_iter()
@@ -132,12 +132,12 @@ pub fn generate_noise_buffer_native(seed: u32, width: u32, height: u32, scale: f
 
 #[napi(js_name = "calculateCrc32Native")]
 pub fn calculate_crc32_native(buffer: Buffer) -> u32 {
-    unipixel_core::utils::calculate_crc32(&buffer)
+    pixelforge_core::utils::calculate_crc32(&buffer)
 }
 
 #[napi(js_name = "detectEdgesNative")]
 pub fn detect_edges_native(buffer: Buffer, width: u32, height: u32) -> Result<Vec<EdgePoint>> {
-    let edges = unipixel_core::image_proc::detect_edges_core(&buffer, width, height);
+    let edges = pixelforge_core::image_proc::detect_edges_core(&buffer, width, height);
     Ok(edges.into_iter().map(|e| EdgePoint {
         x: e.x,
         y: e.y,

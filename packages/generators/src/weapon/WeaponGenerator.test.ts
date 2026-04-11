@@ -1,7 +1,7 @@
 // packages/generators/src/weapon/WeaponGenerator.test.ts
 import { describe, it, expect } from 'vitest';
-import { MockRenderContext } from '@unipixel/core/testing';
-import { RNG } from '@unipixel/core';
+import { MockRenderContext } from '@pixelforge/core/testing';
+import { RNG } from '@pixelforge/core';
 import { WeaponGenerator } from './WeaponGenerator.js';
 
 const defaults = { type: 'short', seed: 42 };
