@@ -373,17 +373,6 @@ pub fn render_item_part(
 }
 
 #[napi]
-pub fn merge_entity_parts(
-    base: Buffer,
-    _width: i32,
-    _height: i32,
-    _parts: Vec<Buffer>,
-) -> Buffer {
-    // merge_layers handles this per-call; entity merge is multi-step
-    base
-}
-
-#[napi]
 pub fn apply_armor_remapping(mut buffer: Buffer, rule: String) -> Buffer {
     unipixel_core::entity::apply_armor_remapping_core(&mut buffer, &rule);
     buffer
