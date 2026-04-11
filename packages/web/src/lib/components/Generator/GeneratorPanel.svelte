@@ -40,9 +40,9 @@
   <hr />
 
   <div class="seed-row">
-    <label>Seed</label>
+    <label for="seed-input">Seed</label>
     <input
-      type="number" value={store.seed}
+      id="seed-input" type="number" value={store.seed}
       oninput={(e) => { store.seed = Number(e.currentTarget.value); store.updateParam('seed', store.seed); }}
     />
     <button onclick={() => store.randomizeSeed()}>Dice</button>
