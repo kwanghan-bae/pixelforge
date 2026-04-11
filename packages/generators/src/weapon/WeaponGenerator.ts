@@ -81,6 +81,6 @@ export class WeaponGenerator extends BaseGenerator {
       layer.setPixel(cx + side * Math.ceil(bladeWidth / 2), ny, 0);
     }
 
-    ctx.commitLayer(layer);
+    ctx.commitLayer(this.postProcess(layer, { highlights: true }));
   }
 }

@@ -87,6 +87,6 @@ export class PropsGenerator extends BaseGenerator {
       layer.setPixel(cx - 2, cy - 2, potColor + 2);
     }
 
-    ctx.commitLayer(layer);
+    ctx.commitLayer(this.postProcess(layer));
   }
 }
