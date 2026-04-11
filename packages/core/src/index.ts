@@ -28,3 +28,6 @@ export {
   autoShading, selOutline, ambientOcclusion, dithering, subPixelHighlight,
 } from './pipeline/index.js';
 export type { PostProcessConfig, PipelineEffect } from './pipeline/index.js';
+
+// Templates
+export { TemplateLoader, type TemplateFetcher } from './templates/TemplateLoader.js';
