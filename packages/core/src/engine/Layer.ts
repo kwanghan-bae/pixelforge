@@ -19,7 +19,7 @@ export class Layer implements ILayer {
 
   getPixel(x: number, y: number): number {
     if (x < 0 || x >= this.width || y < 0 || y >= this.height) return PIXEL_COLORS.TRANSPARENT;
-    return this.buffer[Math.floor(y) * this.width + Math.floor(x)];
+    return this.buffer[Math.floor(y) * this.width + Math.floor(x)] ?? PIXEL_COLORS.TRANSPARENT;
   }
 
   merge(other: ILayer, offsetX = 0, offsetY = 0): this {
@@ -28,7 +28,7 @@ export class Layer implements ILayer {
         const tx = offsetX + x;
         const ty = offsetY + y;
         if (tx < 0 || tx >= this.width || ty < 0 || ty >= this.height) continue;
-        const topVal = other.buffer[y * other.width + x];
+        const topVal = other.buffer[y * other.width + x] ?? 0;
         if (topVal !== 0) this.buffer[ty * this.width + tx] = topVal;
       }
     }

@@ -5,7 +5,7 @@ export class HexCodec {
   static hexToRgb(hex: string): RGB {
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
     return result
-      ? { r: parseInt(result[1], 16), g: parseInt(result[2], 16), b: parseInt(result[3], 16) }
+      ? { r: parseInt(result[1]!, 16), g: parseInt(result[2]!, 16), b: parseInt(result[3]!, 16) }
       : { r: 0, g: 0, b: 0 };
   }
 
@@ -31,10 +31,10 @@ export class HexCodec {
     const rgbCache: (RGB | null)[] = new Array(256).fill(null);
 
     for (let i = 0; i < totalPixels; i++) {
-      const idx = indices[i];
+      const idx = indices[i]!;
       const target = i * 4;
       if (idx === 0) { data[target + 3] = 0; continue; }
-      let rgb = rgbCache[idx];
+      let rgb = rgbCache[idx] ?? null;
       if (!rgb) {
         const colorHex = palette[idx];
         if (!colorHex) { data[target + 3] = 0; continue; }
@@ -67,8 +67,8 @@ export class HexCodec {
     const paletteRgb = palette.map((c, i) => (i === 0 ? null : this.hexToRgb(c!)));
     let result = '';
     for (let i = 0; i < data.length; i += 4) {
-      if (data[i + 3] < 128) { result += '00'; continue; }
-      const closestIdx = this.getClosestPaletteIndex(data[i], data[i + 1], data[i + 2], paletteRgb);
+      if ((data[i + 3] ?? 0) < 128) { result += '00'; continue; }
+      const closestIdx = this.getClosestPaletteIndex(data[i] ?? 0, data[i + 1] ?? 0, data[i + 2] ?? 0, paletteRgb);
       result += closestIdx.toString(16).toUpperCase().padStart(2, '0');
     }
     return result;

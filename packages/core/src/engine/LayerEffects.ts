@@ -82,12 +82,13 @@ export class LayerEffects {
 
   static applyJitter(layer: ILayer, probability = 0.1): ILayer {
     for (let i = 0; i < layer.buffer.length; i++) {
-      if (layer.buffer[i] !== 0 && Math.random() < probability) {
+      const val = layer.buffer[i] ?? 0;
+      if (val !== 0 && Math.random() < probability) {
         const offsetX = Math.floor(Math.random() * 3) - 1;
         const offsetY = Math.floor(Math.random() * 3) - 1;
         const targetIdx = i + offsetY * layer.width + offsetX;
         if (targetIdx >= 0 && targetIdx < layer.buffer.length) {
-          layer.buffer[targetIdx] = layer.buffer[i];
+          layer.buffer[targetIdx] = val;
         }
       }
     }

@@ -17,6 +17,6 @@ export class RNG implements IRNG {
   }
 
   pick<T>(arr: readonly T[]): T {
-    return arr[Math.floor(this.next() * arr.length)];
+    return arr[Math.floor(this.next() * arr.length)]!;
   }
 }
