@@ -31,3 +31,4 @@ export type { PostProcessConfig, PipelineEffect } from './pipeline/index.js';
 
 // Templates
 export { TemplateLoader, type TemplateFetcher } from './templates/TemplateLoader.js';
+export { VariationEngine } from './templates/VariationEngine.js';
