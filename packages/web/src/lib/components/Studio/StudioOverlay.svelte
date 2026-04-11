@@ -67,8 +67,27 @@
           style="width: 256px; height: 256px; image-rendering: pixelated; border-radius: var(--radius-md); background: var(--bg-deep);"></canvas>
 
         <div class="variations">
-          {#each studio.variations as thumb}
-            <img src={thumb} alt="variation" style="image-rendering: pixelated;" class="var-thumb" />
+          {#each studio.variations as thumb, i}
+            <img src={thumb} alt="variation {i}"
+              style="image-rendering: pixelated; cursor: pointer;"
+              class="var-thumb"
+              onclick={() => {
+                if (canvasEl) {
+                  const img = new Image();
+                  img.onload = () => {
+                    const ctx2d = canvasEl.getContext('2d');
+                    if (ctx2d) {
+                      ctx2d.clearRect(0, 0, canvasEl.width, canvasEl.height);
+                      ctx2d.drawImage(img, 0, 0, canvasEl.width, canvasEl.height);
+                    }
+                  };
+                  img.src = thumb;
+                }
+              }}
+              onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') e.currentTarget.click(); }}
+              role="button"
+              tabindex="0"
+            />
           {/each}
           <button class="var-thumb add" onclick={generateVariations}>↻</button>
         </div>
