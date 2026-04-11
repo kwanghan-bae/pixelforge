@@ -8,6 +8,8 @@
     "preview": "pnpm --filter @unipixel/web preview",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
+    "test:integration": "vitest run --config vitest.config.ts",
+    "test:all": "pnpm test && pnpm test:integration",
     "test:coverage": "pnpm -r test:coverage",
     "lint": "eslint 'packages/*/src/**/*.ts'",
     "lint:fix": "eslint 'packages/*/src/**/*.ts' --fix",
