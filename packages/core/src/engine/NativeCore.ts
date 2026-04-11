@@ -27,9 +27,9 @@ export async function initWasmCore(): Promise<INativeCore | null> {
   // If not in a browser-like environment (no document), fall back to native
   if (!('document' in globalThis)) return getNativeCore();
   try {
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-expect-error -- optional peer dependency, may not be installed
-    const wasm = await import('@unipixel/rust-core/wasm');
+    const wasmPath = '@unipixel/rust-core/wasm';
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const wasm = await (import(/* @vite-ignore */ wasmPath) as Promise<any>);
     instance = wasm as unknown as INativeCore;
     loaded = true;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
