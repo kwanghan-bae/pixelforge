@@ -49,18 +49,21 @@
     border-radius: var(--radius-md);
     overflow: hidden;
     cursor: pointer;
-    background: var(--glass-bg);
+    background: #0d0d1a;
+    border: 1px solid rgba(255, 255, 255, 0.04);
     transition: transform var(--transition-fast), box-shadow var(--transition-fast);
   }
   .card:hover {
     transform: scale(1.03);
-    box-shadow: 0 0 24px rgba(233, 69, 96, 0.12);
+    box-shadow: 0 0 20px rgba(233, 69, 96, 0.15);
+    border-color: rgba(233, 69, 96, 0.2);
   }
   .card img {
     width: 100%;
     height: 100%;
     object-fit: contain;
     display: block;
+    padding: 8px;
   }
   .overlay {
     position: absolute;

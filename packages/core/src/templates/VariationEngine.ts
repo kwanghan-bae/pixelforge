@@ -80,30 +80,26 @@ export class VariationEngine {
   }
 
   /**
-   * Apply a random combination of variations.
+   * Apply a random combination of subtle variations.
+   * Keeps original palette harmony — avoids garish color shifts.
    */
   static randomVariation(pixels: Uint8Array<ArrayBuffer>, width: number, height: number, rng: IRNG): Uint8Array<ArrayBuffer> {
     let result: Uint8Array<ArrayBuffer> = Uint8Array.from(pixels);
 
-    // 50% chance: mirror
+    // 50% chance: mirror horizontally (safe, no color change)
     if (rng.next() > 0.5) {
       result = VariationEngine.mirror(result, width, height);
     }
 
-    // Always: color shift (random offset 10-80)
-    const colorOffset = rng.range(10, 80);
-    result = VariationEngine.colorShift(result, width * height, colorOffset);
+    // 40% chance: keep original colors (best quality — no color change)
+    if (rng.next() < 0.4) return result;
 
-    // 33% chance: hue rotate
-    if (rng.next() < 0.33) {
-      result = VariationEngine.hueRotate(result, rng.range(1, 2));
+    // 50% of remaining: subtle brightness shift only (±1)
+    if (rng.next() < 0.5) {
+      return VariationEngine.brightnessShift(result, rng.pick([-1, 1]));
     }
 
-    // 25% chance: brightness shift
-    if (rng.next() < 0.25) {
-      result = VariationEngine.brightnessShift(result, rng.range(-1, 1));
-    }
-
-    return result;
+    // Otherwise: small color shift (1-4 indices — subtle palette neighbor)
+    return VariationEngine.colorShift(result, width * height, rng.range(1, 4));
   }
 }
