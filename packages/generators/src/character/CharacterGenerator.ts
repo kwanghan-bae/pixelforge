@@ -1,5 +1,5 @@
 // packages/generators/src/character/CharacterGenerator.ts
-import type { GeneratorMeta, ParamSchema, ParamValues, IRenderContext, IRNG, ILayer } from '@unipixel/core';
+import type { GeneratorMeta, ParamSchema, ParamValues, IRenderContext, IRNG } from '@unipixel/core';
 import { BaseGenerator } from '../base/BaseGenerator.js';
 
 const SKIN_TONES = [52, 53, 54, 55, 56];
