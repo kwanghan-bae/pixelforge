@@ -59,7 +59,7 @@ export class BuildingGenerator extends BaseGenerator {
       this.drawSide(layer, w, h, type, mat, rng);
     }
 
-    ctx.commitLayer(layer);
+    ctx.commitLayer(this.postProcess(layer));
   }
 
   private drawSide(

@@ -87,6 +87,6 @@ export class CreatureGenerator extends BaseGenerator {
       }
     }
 
-    ctx.commitLayer(layer);
+    ctx.commitLayer(this.postProcess(layer));
   }
 }
