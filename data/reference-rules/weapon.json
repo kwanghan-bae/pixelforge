@@ -1,0 +1,76 @@
+{
+  "category": "weapon",
+  "sampleCount": 1041,
+  "silhouette": {
+    "aspectRatio": {
+      "mean": 1.1893990271587205,
+      "std": 0.9224146474019006
+    },
+    "centerOfMass": {
+      "x": 0.47956510030968774,
+      "y": 0.48437877608202246
+    },
+    "fillRatio": {
+      "mean": 0.6187672610470701,
+      "std": 0.36797490309919434
+    }
+  },
+  "shading": {
+    "highlightPosition": {
+      "x": 0.4001560999039385,
+      "y": 0.34609149855907784
+    },
+    "shadowDirection": "bottom-right",
+    "brightnessSteps": 0,
+    "edgeDarkenRatio": 0.7
+  },
+  "color": {
+    "dominantHues": [
+      25,
+      15,
+      5,
+      35,
+      215
+    ],
+    "saturationRange": [
+      0,
+      0.9549549549549551
+    ],
+    "contrastRatio": 7.121104839111674,
+    "paletteClusterCount": 4
+  },
+  "structure": {
+    "parts": {
+      "blade": {
+        "heightRatio": 0.839010506573431,
+        "widthRatio": 0.7815222652468539
+      },
+      "guard": {
+        "heightRatio": 0.3716587341235613,
+        "widthRatio": 0.4591439688715953
+      },
+      "hilt": {
+        "heightRatio": 0.25239736745143027,
+        "widthRatio": 0.4323601973684211
+      },
+      "pommel": {
+        "heightRatio": 0.19951379019662385,
+        "widthRatio": 0.37129934210526316
+      }
+    }
+  },
+  "resolutions": {
+    "16": {
+      "minPartWidth": 1,
+      "outlineWidth": 0
+    },
+    "32": {
+      "minPartWidth": 2,
+      "outlineWidth": 1
+    },
+    "64": {
+      "minPartWidth": 3,
+      "outlineWidth": 1
+    }
+  }
+}

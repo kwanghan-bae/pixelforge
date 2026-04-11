@@ -1,0 +1,76 @@
+{
+  "category": "nature",
+  "sampleCount": 1077,
+  "silhouette": {
+    "aspectRatio": {
+      "mean": 1.2831993733753289,
+      "std": 1.3714143536137262
+    },
+    "centerOfMass": {
+      "x": 0.47477090272065353,
+      "y": 0.47774171290420414
+    },
+    "fillRatio": {
+      "mean": 0.650587536783521,
+      "std": 0.3211124065508641
+    }
+  },
+  "shading": {
+    "highlightPosition": {
+      "x": 0.40874488229273287,
+      "y": 0.37071392016376664
+    },
+    "shadowDirection": "bottom-right",
+    "brightnessSteps": 0,
+    "edgeDarkenRatio": 0.7
+  },
+  "color": {
+    "dominantHues": [
+      25,
+      15,
+      35,
+      5,
+      215
+    ],
+    "saturationRange": [
+      0,
+      1
+    ],
+    "contrastRatio": 8.263126962082552,
+    "paletteClusterCount": 4
+  },
+  "structure": {
+    "parts": {
+      "top": {
+        "heightRatio": 0.855633169297964,
+        "widthRatio": 0.8343197190426639
+      },
+      "middle": {
+        "heightRatio": 0.39503477670608117,
+        "widthRatio": 0.49660966981132076
+      },
+      "bottom": {
+        "heightRatio": 0.20700862540604298,
+        "widthRatio": 0.45359848484848486
+      },
+      "base": {
+        "heightRatio": 0.12058613601140881,
+        "widthRatio": 0.31810897435897434
+      }
+    }
+  },
+  "resolutions": {
+    "16": {
+      "minPartWidth": 1,
+      "outlineWidth": 0
+    },
+    "32": {
+      "minPartWidth": 2,
+      "outlineWidth": 1
+    },
+    "64": {
+      "minPartWidth": 3,
+      "outlineWidth": 1
+    }
+  }
+}

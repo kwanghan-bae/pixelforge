@@ -1,0 +1,76 @@
+{
+  "category": "armor",
+  "sampleCount": 1145,
+  "silhouette": {
+    "aspectRatio": {
+      "mean": 1.1590564893090163,
+      "std": 0.9682658234495297
+    },
+    "centerOfMass": {
+      "x": 0.47984453041263964,
+      "y": 0.4989570690423867
+    },
+    "fillRatio": {
+      "mean": 0.6052790445574162,
+      "std": 0.35647158943975193
+    }
+  },
+  "shading": {
+    "highlightPosition": {
+      "x": 0.40194377990430624,
+      "y": 0.36818181818181817
+    },
+    "shadowDirection": "bottom-right",
+    "brightnessSteps": 0,
+    "edgeDarkenRatio": 0.7
+  },
+  "color": {
+    "dominantHues": [
+      25,
+      15,
+      5,
+      225,
+      215
+    ],
+    "saturationRange": [
+      0,
+      1
+    ],
+    "contrastRatio": 12.059367401797738,
+    "paletteClusterCount": 4
+  },
+  "structure": {
+    "parts": {
+      "top": {
+        "heightRatio": 0.8704347265669727,
+        "widthRatio": 0.7833026960784314
+      },
+      "middle": {
+        "heightRatio": 0.38495267764005164,
+        "widthRatio": 0.42662377450980393
+      },
+      "bottom": {
+        "heightRatio": 0.2928321332634157,
+        "widthRatio": 0.5815677966101694
+      },
+      "base": {
+        "heightRatio": 0.1382882114615466,
+        "widthRatio": 0.3117732558139535
+      }
+    }
+  },
+  "resolutions": {
+    "16": {
+      "minPartWidth": 1,
+      "outlineWidth": 0
+    },
+    "32": {
+      "minPartWidth": 2,
+      "outlineWidth": 1
+    },
+    "64": {
+      "minPartWidth": 3,
+      "outlineWidth": 1
+    }
+  }
+}
