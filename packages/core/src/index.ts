@@ -19,6 +19,9 @@ export { BinaryCodec } from './data/BinaryCodec.js';
 export { MaskLoader } from './mask/MaskLoader.js';
 export type { MaskFetcher, MaskLoaderConfig } from './mask/MaskLoader.js';
 
+// Rules
+export { RulesLoader, type CategoryRules } from './rules/RulesLoader.js';
+
 // Pipeline
 export {
   PostProcessPipeline, createDefaultPipeline,
