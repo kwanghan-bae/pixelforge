@@ -106,3 +106,4 @@ screenshots/
 .playwright-mcp/
 .superpowers/
 screenshots/
+packages/web/static/assets/**/*.png

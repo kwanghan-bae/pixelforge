@@ -2,29 +2,73 @@
 <script lang="ts">
   import { getContext } from 'svelte';
   import type { CommandStore } from '$lib/stores/command.svelte.js';
-  import type { ExploreStore } from '$lib/stores/explore.svelte.js';
-  import type { GeneratorStore } from '$lib/stores/generator.svelte.js';
+  import type { AssetStore } from '$lib/stores/assets.svelte.js';
+  import { ASSET_TYPES, type AssetType } from '$lib/stores/assets.svelte.js';
 
   const command = getContext<CommandStore>('commandStore');
-  const explore = getContext<ExploreStore>('exploreStore');
-  const genStore = getContext<GeneratorStore>('generatorStore');
+  const assetStore = getContext<AssetStore>('assetStore');
 
   let inputEl = $state<HTMLInputElement>(null!);
 
-  const categories = $derived(genStore.registry.getCategories().map(c => c.toLowerCase()));
+  const TYPE_LABELS: Record<AssetType, string> = {
+    characters: 'Characters',
+    tilesets: 'Tilesets',
+    objects: 'Objects',
+    ui: 'UI',
+    icons: 'Icons',
+    backgrounds: 'Backgrounds',
+    effects: 'Effects',
+    fonts: 'Fonts',
+  };
+
+  type Result = { type: 'category' | 'asset' | 'tag'; label: string; action: () => void };
+
   const results = $derived(() => {
-    const q = command.query.toLowerCase();
-    if (!q) return categories.map(c => ({ type: 'category' as const, label: c, action: () => explore.setCategory(c) }));
-    return categories
-      .filter(c => c.includes(q))
-      .map(c => ({ type: 'category' as const, label: c, action: () => explore.setCategory(c) }));
+    const q = command.query.toLowerCase().trim();
+    const out: Result[] = [];
+
+    if (!q) {
+      // Show all type tabs as navigation shortcuts
+      for (const t of ASSET_TYPES) {
+        out.push({ type: 'category', label: TYPE_LABELS[t], action: () => { assetStore.setType(t); command.close(); } });
+      }
+      return out;
+    }
+
+    // Match type tabs
+    for (const t of ASSET_TYPES) {
+      if (TYPE_LABELS[t].toLowerCase().includes(q)) {
+        out.push({ type: 'category', label: TYPE_LABELS[t], action: () => { assetStore.setType(t); command.close(); } });
+      }
+    }
+
+    // Match tags in current type
+    for (const tag of assetStore.allTags) {
+      if (tag.includes(q)) {
+        out.push({ type: 'tag', label: tag, action: () => { assetStore.toggleTag(tag); command.close(); } });
+      }
+    }
+
+    // Asset search
+    assetStore.setSearch(q);
+    if (assetStore.filtered.length > 0) {
+      out.push({
+        type: 'asset',
+        label: `Search "${q}" — ${assetStore.filtered.length} results`,
+        action: () => { command.close(); },
+      });
+    }
+
+    return out;
   });
 
   function handleKeydown(e: KeyboardEvent) {
-    if (e.key === 'Escape') command.close();
+    if (e.key === 'Escape') {
+      assetStore.setSearch('');
+      command.close();
+    }
     if (e.key === 'Enter' && results().length > 0) {
       results()[0]!.action();
-      command.close();
     }
   }
 
@@ -32,19 +76,19 @@
 </script>
 
 {#if command.isOpen}
-  <div class="backdrop" onclick={() => command.close()} role="presentation"></div>
+  <div class="backdrop" onclick={() => { assetStore.setSearch(''); command.close(); }} role="presentation"></div>
   <div class="palette glass" role="dialog">
     <input
       bind:this={inputEl}
       type="text"
-      placeholder="Search categories, assets..."
+      placeholder="Search assets, types, tags..."
       value={command.query}
       oninput={(e) => command.setQuery(e.currentTarget.value)}
       onkeydown={handleKeydown}
     />
     <div class="results">
       {#each results() as item}
-        <button class="result-item" onclick={() => { item.action(); command.close(); }}>
+        <button class="result-item" onclick={item.action}>
           <span class="result-type">{item.type}</span>
           <span>{item.label}</span>
         </button>
@@ -57,6 +101,12 @@
 {/if}
 
 <style>
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0, 0, 0, 0.4);
+  }
   .palette {
     position: fixed;
     top: 20%;
@@ -83,6 +133,7 @@
     background: transparent;
     color: var(--text-primary);
     outline: none;
+    box-sizing: border-box;
   }
   .results { max-height: 300px; overflow-y: auto; }
   .result-item {
@@ -97,6 +148,7 @@
     font-size: 13px;
     text-align: left;
     border-radius: 0;
+    cursor: pointer;
   }
   .result-item:hover { background: var(--glass-bg-hover); }
   .result-type {
@@ -105,6 +157,7 @@
     background: var(--accent-soft);
     padding: 1px 6px;
     border-radius: var(--radius-sm);
+    flex-shrink: 0;
   }
   .empty { padding: 16px; text-align: center; color: var(--text-muted); font-size: 13px; }
 </style>
