@@ -6,6 +6,8 @@
   import CommandPalette from '$lib/components/CommandPalette/CommandPalette.svelte';
   import PackDetail from '$lib/components/Explore/PackDetail.svelte';
   import Footer from '$lib/components/Layout/Footer.svelte';
+  import AdSlot from '$lib/components/Shared/AdSlot.svelte';
+  import DonateButton from '$lib/components/Shared/DonateButton.svelte';
 
   const assetStore = new AssetStore();
   const commandStore = new CommandStore();
@@ -28,6 +30,8 @@
 <svelte:window onkeydown={handleKeydown} />
 <div style="background: var(--bg-gradient); min-height: 100vh;">
   {@render children()}
+  <DonateButton />
+  <AdSlot position="footer" />
   <Footer />
 </div>
 <CommandPalette />

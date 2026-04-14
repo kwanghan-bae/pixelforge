@@ -59,6 +59,9 @@ const ko: Record<TranslationKeys, string> = {
   'packs.comingSoon': '큐레이션된 팩이 곧 제공될 예정입니다. 메인 페이지에서 개별 에셋을 탐색하세요.',
   'packs.backToGallery': '← 갤러리로 돌아가기',
 
+  // Donate
+  'donate.support': 'PixelForge 후원하기',
+
   // Footer
   'footer.brand': 'PixelForge',
   'footer.tagline': '인디 게임 개발자를 위한 무료 2D 게임 에셋',

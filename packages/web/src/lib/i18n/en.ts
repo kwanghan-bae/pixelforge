@@ -57,6 +57,9 @@ const en: Record<string, string> = {
   'packs.comingSoon': 'Curated packs coming soon. Browse individual assets on the main page.',
   'packs.backToGallery': '← Back to Gallery',
 
+  // Donate
+  'donate.support': 'Support PixelForge',
+
   // Footer
   'footer.brand': 'PixelForge',
   'footer.tagline': 'Free 2D Game Assets for Indie Developers',
