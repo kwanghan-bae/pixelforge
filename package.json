@@ -11,13 +11,15 @@
     "lint": "eslint 'packages/*/src/**/*.ts'",
     "lint:fix": "eslint 'packages/*/src/**/*.ts' --fix",
     "format": "prettier --write 'packages/*/src/**/*.ts'",
-    "clean": "pnpm -r exec rm -rf dist"
+    "clean": "pnpm -r exec rm -rf dist",
+    "r2-sync": "tsx tools/r2-sync.ts"
   },
   "devDependencies": {
     "prettier": "^3.4.0",
-    "typescript": "^5.7.0",
+    "sharp": "^0.34.5",
     "tsx": "^4.19.2",
-    "sharp": "^0.34.5"
+    "typescript": "^5.7.0",
+    "wrangler": "^4.82.2"
   },
   "engines": {
     "node": ">=18.0.0",
