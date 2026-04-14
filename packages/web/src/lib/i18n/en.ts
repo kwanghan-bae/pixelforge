@@ -1,5 +1,5 @@
 // packages/web/src/lib/i18n/en.ts
-const en = {
+const en: Record<string, string> = {
   // Navigation
   'nav.explore': 'Explore',
   'nav.packs': 'Packs',
@@ -56,7 +56,7 @@ const en = {
   'packs.title': 'Asset Packs',
   'packs.comingSoon': 'Curated packs coming soon. Browse individual assets on the main page.',
   'packs.backToGallery': '← Back to Gallery',
-} as const;
+};
 
 export type TranslationKeys = keyof typeof en;
 export default en;

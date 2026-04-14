@@ -5,7 +5,7 @@ import ko from './ko.js';
 
 export type Locale = 'ko' | 'en';
 
-const translations: Record<Locale, typeof en> = { en, ko };
+const translations: Record<Locale, Record<string, string>> = { en, ko };
 
 function detectLocale(): Locale {
   if (!browser) return 'ko';
