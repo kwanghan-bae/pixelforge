@@ -26,8 +26,15 @@ function findPngs(dir: string): string[] {
   try {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) results.push(...findPngs(full));
-      else if (entry.name.endsWith('.png') && !entry.name.startsWith('.')) results.push(full);
+      // Skip Tilemap/Tiled folders (contain spritesheets, not individual sprites)
+      if (entry.isDirectory() && !['Tilemap', 'Tiled', 'tilemap', 'tiled'].includes(entry.name)) {
+        results.push(...findPngs(full));
+      } else if (entry.name.endsWith('.png') && !entry.name.startsWith('.')
+        && !entry.name.toLowerCase().includes('preview')
+        && !entry.name.toLowerCase().includes('sample')
+        && !entry.name.toLowerCase().includes('tilemap')) {
+        results.push(full);
+      }
     }
   } catch { /* skip */ }
   return results;
