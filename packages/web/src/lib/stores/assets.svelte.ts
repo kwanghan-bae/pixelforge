@@ -1,52 +1,60 @@
 // packages/web/src/lib/stores/assets.svelte.ts
 
 export type AssetType = 'characters' | 'tilesets' | 'objects' | 'ui' | 'icons' | 'backgrounds' | 'effects' | 'fonts';
-
 export const ASSET_TYPES: AssetType[] = ['characters', 'tilesets', 'objects', 'ui', 'icons', 'backgrounds', 'effects', 'fonts'];
 
-export interface AssetEntry {
-  id: string;
-  file: string;
-  license: string;
-  author: string;
-  source: string;
-  sourceUrl: string;
-  tags: string[];
+export interface PackFile {
+  name: string;
   w: number;
   h: number;
-  type: AssetType; // added at load time
+}
+
+export interface PackEntry {
+  id: string;
+  title: string;
+  author: string;
+  license: string;
+  sourceUrl: string;
+  sourceName: string;
+  collectedAt: string;
+  preview: string;
+  files: PackFile[];
+  fileCount: number;
+  tags: string[];
+  type: string;
 }
 
 export class AssetStore {
-  // All loaded assets by type
-  private allAssets = $state<Record<string, AssetEntry[]>>({});
+  private allPacks = $state<Record<string, PackEntry[]>>({});
 
-  // UI state
   activeType = $state<AssetType>('characters');
   activeTags = $state<string[]>([]);
   searchQuery = $state('');
-  visibleCount = $state(40); // how many to show
+  visibleCount = $state(30);
   loading = $state(false);
   ready = $state(false);
 
-  // Filtered view
-  get filtered(): AssetEntry[] {
-    const pool = this.allAssets[this.activeType] ?? [];
-    let result = pool;
+  // Selected pack for detail overlay
+  selectedPack = $state<PackEntry | null>(null);
 
+  get filtered(): PackEntry[] {
+    const pool = this.allPacks[this.activeType] ?? [];
+    let result = pool;
     if (this.activeTags.length > 0) {
-      result = result.filter(a => this.activeTags.every(t => a.tags.includes(t)));
+      result = result.filter(p => this.activeTags.every(t => p.tags.includes(t)));
     }
     if (this.searchQuery) {
       const q = this.searchQuery.toLowerCase();
-      result = result.filter(a =>
-        a.tags.some(t => t.includes(q)) || a.id.includes(q) || a.author.toLowerCase().includes(q)
+      result = result.filter(p =>
+        p.title.toLowerCase().includes(q) ||
+        p.author.toLowerCase().includes(q) ||
+        p.tags.some(t => t.includes(q))
       );
     }
     return result;
   }
 
-  get visible(): AssetEntry[] {
+  get visible(): PackEntry[] {
     return this.filtered.slice(0, this.visibleCount);
   }
 
@@ -55,66 +63,44 @@ export class AssetStore {
   }
 
   get allTags(): string[] {
-    const pool = this.allAssets[this.activeType] ?? [];
+    const pool = this.allPacks[this.activeType] ?? [];
     const tagSet = new Set<string>();
-    for (const a of pool) {
-      for (const t of a.tags) tagSet.add(t);
-    }
+    for (const p of pool) for (const t of p.tags) tagSet.add(t);
     return [...tagSet].sort();
   }
 
   countForType(type: AssetType): number {
-    return (this.allAssets[type] ?? []).length;
+    return (this.allPacks[type] ?? []).length;
   }
 
-  setType(type: AssetType) {
-    this.activeType = type;
-    this.visibleCount = 40;
-    this.activeTags = [];
-  }
-
+  setType(type: AssetType) { this.activeType = type; this.visibleCount = 30; this.activeTags = []; }
   toggleTag(tag: string) {
-    if (this.activeTags.includes(tag)) {
-      this.activeTags = this.activeTags.filter(t => t !== tag);
-    } else {
-      this.activeTags = [...this.activeTags, tag];
-    }
-    this.visibleCount = 40;
+    this.activeTags = this.activeTags.includes(tag)
+      ? this.activeTags.filter(t => t !== tag)
+      : [...this.activeTags, tag];
+    this.visibleCount = 30;
   }
+  setSearch(q: string) { this.searchQuery = q; this.visibleCount = 30; }
+  loadMore() { this.visibleCount += 30; }
+  selectPack(pack: PackEntry) { this.selectedPack = pack; }
+  closePack() { this.selectedPack = null; }
 
-  setSearch(q: string) {
-    this.searchQuery = q;
-    this.visibleCount = 40;
-  }
-
-  loadMore() {
-    this.visibleCount += 60;
-  }
-
-  // Progressive loading
   async init() {
     this.loading = true;
-    // Load active type first (fast)
     await this.loadType(this.activeType);
     this.ready = true;
     this.loading = false;
-    // Background: load all other types
     for (const type of ASSET_TYPES) {
-      if (type !== this.activeType) {
-        this.loadType(type); // no await — background
-      }
+      if (type !== this.activeType) this.loadType(type);
     }
   }
 
   private async loadType(type: AssetType) {
     try {
-      const res = await fetch(`/assets/${type}/index.json`);
+      const res = await fetch(`/assets/index/${type}.json`);
       if (!res.ok) return;
-      const entries = (await res.json()) as Omit<AssetEntry, 'type'>[];
-      this.allAssets = {
-        ...this.allAssets,
-        [type]: entries.map(e => ({ ...e, type })),
-      };
-    } catch { /* category not collected yet */ }
+      const packs = (await res.json()) as PackEntry[];
+      this.allPacks = { ...this.allPacks, [type]: packs };
+    } catch { /* not collected yet */ }
   }
 }
