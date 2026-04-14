@@ -1,4 +1,5 @@
 // tools/asset-collector/pack-collector.ts
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import sharp from 'sharp';
@@ -36,16 +37,24 @@ function extractArtLinks(html: string): string[] {
   return links;
 }
 
-function extractPngUrls(html: string): string[] {
+function extractFileUrls(html: string): string[] {
   const urls: string[] = [];
-  const pattern = /href="(https:\/\/opengameart\.org\/sites\/default\/files\/[^"]+\.png)"/gi;
+
+  // OGA wraps actual download files in: <div class="field-name-field-art-files">
+  // Each file has href to /sites/default/files/... with download attribute
+  const fileSection = html.match(/field-name-field-art-files[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/);
+  if (!fileSection) return urls;
+
+  const section = fileSection[0];
+  const linkPattern = /href="(https:\/\/opengameart\.org\/sites\/default\/files\/[^"]+)"/gi;
   let m: RegExpExecArray | null;
-  while ((m = pattern.exec(html)) !== null) {
+  while ((m = linkPattern.exec(section)) !== null) {
     const url = m[1]!;
-    if (!url.includes('license') && !url.includes('styles/') && !urls.includes(url)) {
+    if (/\.(png|jpg|jpeg|gif|zip)$/i.test(url) && !urls.includes(url)) {
       urls.push(url);
     }
   }
+
   return urls;
 }
 
@@ -90,6 +99,11 @@ function extractTags(html: string): string[] {
   return tags;
 }
 
+function extractOgImage(html: string): string | null {
+  const match = html.match(/property="og:image"\s+content="([^"]+)"/);
+  return match ? match[1]! : null;
+}
+
 // --- Pack saving ---
 
 interface PackMeta {
@@ -111,12 +125,15 @@ interface PackMeta {
 async function savePack(
   packId: string, title: string, author: string, license: string,
   sourceUrl: string, pngBuffers: Array<{ buffer: Buffer; filename: string }>,
-  searchCategory: string, ogaTags: string[],
+  searchCategory: string, ogaTags: string[], ogPreviewUrl: string | null,
 ): Promise<PackMeta | null> {
   if (pngBuffers.length === 0) return null;
   if (license === 'unknown') return null;
 
   const packDir = path.join(PACKS_DIR, packId);
+  if (fs.existsSync(packDir)) {
+    fs.rmSync(packDir, { recursive: true });
+  }
   fs.mkdirSync(packDir, { recursive: true });
 
   const files: Array<{ name: string; w: number; h: number }> = [];
@@ -133,10 +150,19 @@ async function savePack(
 
   if (files.length === 0) return null;
 
-  // Generate preview thumbnail from first image
+  // Generate preview: prefer OGA's og:image, fall back to first file
   try {
-    const firstFile = path.join(packDir, files[0]!.name);
-    await sharp(firstFile)
+    let previewBuffer: Buffer | null = null;
+    if (ogPreviewUrl) {
+      try {
+        const res = await fetch(ogPreviewUrl);
+        if (res.ok) previewBuffer = Buffer.from(await res.arrayBuffer());
+      } catch { /* fall back */ }
+    }
+    if (!previewBuffer) {
+      previewBuffer = fs.readFileSync(path.join(packDir, files[0]!.name));
+    }
+    await sharp(previewBuffer)
       .resize(280, 280, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
       .png()
       .toFile(path.join(packDir, 'preview.png'));
@@ -188,7 +214,6 @@ async function collectPacks(searchCategories: string[], limit: number) {
 
   const dedup = new Deduplicator(HASH_FILE);
   const allPacks: PackMeta[] = [];
-  let packCount = 0;
 
   console.log(`\nPixelForge Pack Collector v4`);
   console.log(`  Search: ${searchCategories.join(', ')}`);
@@ -235,31 +260,32 @@ async function collectPacks(searchCategories: string[], limit: number) {
           const title = extractTitle(artHtml, artPath);
           const author = extractAuthor(artHtml);
           const ogaTags = extractTags(artHtml);
-          const pngUrls = extractPngUrls(artHtml);
+          const fileUrls = extractFileUrls(artHtml);
 
-          if (pngUrls.length === 0) continue;
+          if (fileUrls.length === 0) continue;
 
-          // Download all PNGs from this art page
+          // Download all files from this art page
           const pngBuffers: Array<{ buffer: Buffer; filename: string }> = [];
-          for (const pngUrl of pngUrls) {
+          for (const fileUrl of fileUrls) {
             try {
-              const res = await fetch(pngUrl);
+              const res = await fetch(fileUrl);
               if (!res.ok) continue;
               const buffer = Buffer.from(await res.arrayBuffer());
               if (buffer.length < 100 || buffer.length > 10 * 1024 * 1024) continue;
               if (!dedup.isNew(buffer)) continue;
-              const filename = pngUrl.split('/').pop() ?? 'image.png';
+              const filename = decodeURIComponent(fileUrl.split('/').pop() ?? 'image.png');
               pngBuffers.push({ buffer, filename });
             } catch { /* skip */ }
           }
 
           if (pngBuffers.length === 0) continue;
 
-          const packId = `pack_oga_${packCount}`;
-          const pack = await savePack(packId, title, author, license, artUrl, pngBuffers, searchCat, ogaTags);
+          const ogPreviewUrl = extractOgImage(artHtml);
+          // Stable pack ID from OGA art path — survives re-runs
+          const packId = `pack_oga_${crypto.createHash('md5').update(artPath).digest('hex').slice(0, 8)}`;
+          const pack = await savePack(packId, title, author, license, artUrl, pngBuffers, searchCat, ogaTags, ogPreviewUrl);
           if (pack) {
             allPacks.push(pack);
-            packCount++;
             catPacks++;
             process.stdout.write(`  [${catPacks}] ${title.slice(0, 40)} (${pack.fileCount} files)\n`);
           }
@@ -300,7 +326,7 @@ async function collectPacks(searchCategories: string[], limit: number) {
     console.log(`  Index ${type}: ${unique.length} packs`);
   }
 
-  console.log(`\n=== Total: ${packCount} new packs ===`);
+  console.log(`\n=== Total: ${allPacks.length} new packs ===`);
 }
 
 // CLI
