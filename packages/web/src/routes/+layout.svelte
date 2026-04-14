@@ -4,6 +4,7 @@
   import { AssetStore } from '$lib/stores/assets.svelte.js';
   import { CommandStore } from '$lib/stores/command.svelte.js';
   import CommandPalette from '$lib/components/CommandPalette/CommandPalette.svelte';
+  import PackDetail from '$lib/components/Explore/PackDetail.svelte';
 
   const assetStore = new AssetStore();
   const commandStore = new CommandStore();
@@ -28,3 +29,4 @@
   {@render children()}
 </div>
 <CommandPalette />
+<PackDetail />
