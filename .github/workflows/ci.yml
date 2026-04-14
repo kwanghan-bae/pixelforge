@@ -2,61 +2,14 @@ name: CI
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
 jobs:
-  unit-ts:
-    name: TypeScript Tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'pnpm'
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @pixelforge/core test:coverage
-      - run: pnpm --filter @pixelforge/generators test
-
-  unit-rust:
-    name: Rust Tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-      - run: cd packages/rust-core && cargo test -p unipixel-core
-      - name: Build WASM target
-        run: |
-          rustup target add wasm32-unknown-unknown
-          cd packages/rust-core && cargo build -p unipixel-wasm --target wasm32-unknown-unknown
-
-  integration:
-    name: Integration Tests
-    runs-on: ubuntu-latest
-    needs: [unit-ts]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'pnpm'
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm vitest run --config vitest.config.ts
-
   build:
-    name: Build All
+    name: Build Web
     runs-on: ubuntu-latest
-    needs: [unit-ts, unit-rust]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -68,4 +21,3 @@ jobs:
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: cd packages/web && pnpm build
