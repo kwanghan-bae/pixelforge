@@ -50,7 +50,7 @@ function extractFileUrls(html: string): string[] {
   let m: RegExpExecArray | null;
   while ((m = linkPattern.exec(section)) !== null) {
     const url = m[1]!;
-    if (/\.(png|jpg|jpeg|gif|zip)$/i.test(url) && !urls.includes(url)) {
+    if (/\.(png|jpg|jpeg|gif)$/i.test(url) && !urls.includes(url)) {
       urls.push(url);
     }
   }
