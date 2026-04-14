@@ -3,6 +3,7 @@
   import { getContext } from 'svelte';
   import type { AssetStore } from '$lib/stores/assets.svelte.js';
   import { t } from '$lib/i18n/index.js';
+  import { assetUrl } from '$lib/config.js';
 
   const store = getContext<AssetStore>('assetStore');
 
@@ -33,13 +34,13 @@
 
   function downloadFile(packId: string, filename: string) {
     const a = document.createElement('a');
-    a.href = `/assets/packs/${packId}/${filename}`;
+    a.href = assetUrl(`packs/${packId}/${filename}`);
     a.download = filename;
     a.click();
   }
 
   function openFile(packId: string, filename: string) {
-    window.open(`/assets/packs/${packId}/${filename}`, '_blank');
+    window.open(assetUrl(`packs/${packId}/${filename}`), '_blank');
   }
 
   function formatDate(iso: string): string {
@@ -93,7 +94,7 @@
           <div class="file-card">
             <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_noninteractive_element_interactions -->
             <img
-              src="/assets/packs/{pack.id}/{file.name}"
+              src={assetUrl(`packs/${pack.id}/${file.name}`)}
               alt={file.name}
               loading="lazy"
               style="image-rendering: pixelated;"
@@ -123,7 +124,7 @@
               const zip = new (await import('https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm')).default();
               for (const sprite of pack.sprites) {
                 try {
-                  const res = await fetch(`/assets/packs/${pack.id}/sprites/${sprite.filename}`);
+                  const res = await fetch(assetUrl(`packs/${pack.id}/sprites/${sprite.filename}`));
                   if (res.ok) zip.file(sprite.filename, await res.blob());
                 } catch {}
               }
@@ -140,14 +141,14 @@
           {#each pack.sprites as sprite}
             <div class="sprite-card">
               <img
-                src="/assets/packs/{pack.id}/sprites/{sprite.filename}"
+                src={assetUrl(`packs/${pack.id}/sprites/${sprite.filename}`)}
                 alt={sprite.filename}
                 loading="lazy"
                 style="image-rendering: pixelated;"
               />
               <div class="sprite-info">{sprite.w}×{sprite.h}</div>
               <a
-                href="/assets/packs/{pack.id}/sprites/{sprite.filename}"
+                href={assetUrl(`packs/${pack.id}/sprites/${sprite.filename}`)}
                 download={sprite.filename}
                 class="sprite-download"
               >↓</a>

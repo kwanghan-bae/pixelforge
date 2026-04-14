@@ -1,5 +1,7 @@
 // packages/web/src/lib/stores/assets.svelte.ts
 
+import { assetUrl } from '$lib/config.js';
+
 export type AssetType = 'characters' | 'tilesets' | 'objects' | 'ui' | 'icons' | 'backgrounds' | 'effects' | 'fonts';
 export const ASSET_TYPES: AssetType[] = ['characters', 'tilesets', 'objects', 'ui', 'icons', 'backgrounds', 'effects', 'fonts'];
 
@@ -98,10 +100,14 @@ export class AssetStore {
 
   private async loadType(type: AssetType) {
     try {
-      const res = await fetch(`/assets/index/${type}.json`);
+      const res = await fetch(assetUrl(`index/${type}.json`));
       if (!res.ok) return;
       const raw = (await res.json()) as PackEntry[];
-      const packs = raw.map(p => ({ ...p, sprites: p.sprites ?? [] }));
+      const packs = raw.map(p => ({
+        ...p,
+        preview: p.preview.startsWith('/assets/') ? assetUrl(p.preview.slice('/assets/'.length)) : p.preview,
+        sprites: p.sprites ?? []
+      }));
       this.allPacks = { ...this.allPacks, [type]: packs };
     } catch { /* not collected yet */ }
   }
