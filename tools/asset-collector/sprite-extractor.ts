@@ -25,7 +25,12 @@ export async function extractSprites(
 ): Promise<ExtractedSprite[]> {
   // Skip mockup/screenshot/preview images by filename
   const filename = path.basename(inputPath).toLowerCase();
-  const SKIP_PATTERNS = ['sample', 'preview', 'mockup', 'screenshot', 'example', 'demo', 'mockup', 'scene', 'bump', 'bum.', 'grayscale', 'heightmap', 'normal_map'];
+  const SKIP_PATTERNS = [
+    'sample', 'preview', 'mockup', 'screenshot', 'example', 'demo',
+    'scene', 'bump', 'grayscale', 'heightmap', 'normal_map',
+    'cover', 'banner', 'logo', 'icon_preview', 'thumb',
+    'labeled', 'watermark', 'credit', 'licence', 'license',
+  ];
   if (SKIP_PATTERNS.some(p => filename.includes(p))) return [];
 
   const meta = await sharp(inputPath).metadata();
