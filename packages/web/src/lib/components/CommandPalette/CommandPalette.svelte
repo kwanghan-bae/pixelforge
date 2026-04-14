@@ -4,21 +4,22 @@
   import type { CommandStore } from '$lib/stores/command.svelte.js';
   import type { AssetStore } from '$lib/stores/assets.svelte.js';
   import { ASSET_TYPES, type AssetType } from '$lib/stores/assets.svelte.js';
+  import { t } from '$lib/i18n/index.js';
 
   const command = getContext<CommandStore>('commandStore');
   const assetStore = getContext<AssetStore>('assetStore');
 
   let inputEl = $state<HTMLInputElement>(null!);
 
-  const TYPE_LABELS: Record<AssetType, string> = {
-    characters: 'Characters',
-    tilesets: 'Tilesets',
-    objects: 'Objects',
-    ui: 'UI',
-    icons: 'Icons',
-    backgrounds: 'Backgrounds',
-    effects: 'Effects',
-    fonts: 'Fonts',
+  const TYPE_KEY_MAP: Record<AssetType, string> = {
+    characters: 'filter.characters',
+    tilesets: 'filter.tilesets',
+    objects: 'filter.objects',
+    ui: 'filter.ui',
+    icons: 'filter.icons',
+    backgrounds: 'filter.backgrounds',
+    effects: 'filter.effects',
+    fonts: 'filter.fonts',
   };
 
   type Result = { type: 'category' | 'asset' | 'tag'; label: string; action: () => void };
@@ -29,16 +30,18 @@
 
     if (!q) {
       // Show all type tabs as navigation shortcuts
-      for (const t of ASSET_TYPES) {
-        out.push({ type: 'category', label: TYPE_LABELS[t], action: () => { assetStore.setType(t); command.close(); } });
+      for (const type of ASSET_TYPES) {
+        const label = t(TYPE_KEY_MAP[type]);
+        out.push({ type: 'category', label, action: () => { assetStore.setType(type); command.close(); } });
       }
       return out;
     }
 
     // Match type tabs
-    for (const t of ASSET_TYPES) {
-      if (TYPE_LABELS[t].toLowerCase().includes(q)) {
-        out.push({ type: 'category', label: TYPE_LABELS[t], action: () => { assetStore.setType(t); command.close(); } });
+    for (const type of ASSET_TYPES) {
+      const label = t(TYPE_KEY_MAP[type]);
+      if (label.toLowerCase().includes(q)) {
+        out.push({ type: 'category', label, action: () => { assetStore.setType(type); command.close(); } });
       }
     }
 
@@ -54,7 +57,7 @@
     if (assetStore.filtered.length > 0) {
       out.push({
         type: 'asset',
-        label: `Search "${q}" — ${assetStore.filtered.length} results`,
+        label: t('cmd.results', q, assetStore.filtered.length),
         action: () => { command.close(); },
       });
     }
@@ -81,7 +84,7 @@
     <input
       bind:this={inputEl}
       type="text"
-      placeholder="Search assets, types, tags..."
+      placeholder={t('cmd.placeholder')}
       value={command.query}
       oninput={(e) => command.setQuery(e.currentTarget.value)}
       onkeydown={handleKeydown}
@@ -94,7 +97,7 @@
         </button>
       {/each}
       {#if results().length === 0}
-        <div class="empty">No results for "{command.query}"</div>
+        <div class="empty">{t('cmd.noResults', command.query)}</div>
       {/if}
     </div>
   </div>

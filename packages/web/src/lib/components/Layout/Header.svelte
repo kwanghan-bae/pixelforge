@@ -2,19 +2,24 @@
 <script lang="ts">
   import { getContext } from 'svelte';
   import type { CommandStore } from '$lib/stores/command.svelte.js';
+  import { t } from '$lib/i18n/index.js';
+  import LanguageSwitcher from '$lib/components/Shared/LanguageSwitcher.svelte';
   const command = getContext<CommandStore>('commandStore');
 </script>
 
 <header>
   <div class="logo">PIXELFORGE</div>
   <nav>
-    <a href="/" class="nav-link active">Explore</a>
-    <a href="/packs" class="nav-link">Packs</a>
-    <a href="/about" class="nav-link">About</a>
+    <a href="/" class="nav-link active">{t('nav.explore')}</a>
+    <a href="/packs" class="nav-link">{t('nav.packs')}</a>
+    <a href="/about" class="nav-link">{t('nav.about')}</a>
   </nav>
-  <button class="cmd-trigger" onclick={() => command.open()}>
-    <span class="kbd">⌘K</span>
-  </button>
+  <div class="header-actions">
+    <LanguageSwitcher />
+    <button class="cmd-trigger" onclick={() => command.open()}>
+      <span class="kbd">⌘K</span>
+    </button>
+  </div>
 </header>
 
 <style>
@@ -44,6 +49,11 @@
     transition: color var(--transition-fast);
   }
   .nav-link:hover, .nav-link.active { color: var(--accent); }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
   .cmd-trigger {
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);

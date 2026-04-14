@@ -2,6 +2,7 @@
 <script lang="ts">
   import { getContext } from 'svelte';
   import type { AssetStore, PackEntry } from '$lib/stores/assets.svelte.js';
+  import { t } from '$lib/i18n/index.js';
 
   let { pack }: { pack: PackEntry } = $props();
 
@@ -33,7 +34,7 @@
       <span class="sep">·</span>
       <span class="author">{pack.author}</span>
       <span class="sep">·</span>
-      <span class="count">{pack.fileCount} files</span>
+      <span class="count">{t('card.files', pack.fileCount)}</span>
     </div>
   </div>
 </div>

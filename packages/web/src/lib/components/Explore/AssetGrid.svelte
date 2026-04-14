@@ -3,18 +3,19 @@
   import { getContext } from 'svelte';
   import type { AssetStore } from '$lib/stores/assets.svelte.js';
   import AssetCard from './AssetCard.svelte';
+  import { t } from '$lib/i18n/index.js';
 
   const store = getContext<AssetStore>('assetStore');
 </script>
 
 <div class="count">
   {#if store.ready}
-    Showing {store.visible.length} of {store.totalForType} packs
+    {t('grid.showing', store.visible.length, store.totalForType)}
     {#if store.totalForType === 0}
-      <span class="empty-hint">— no packs collected yet. Run <code>pnpm collect-assets</code></span>
+      <span class="empty-hint">— {t('grid.empty')} <code>pnpm collect-assets</code></span>
     {/if}
   {:else}
-    Loading...
+    {t('grid.loading')}
   {/if}
 </div>
 
@@ -27,7 +28,7 @@
 {#if store.visible.length < store.totalForType}
   <div class="load-more">
     <button class="btn-accent" onclick={() => store.loadMore()}>
-      Load More (+30)
+      {t('grid.loadMore')}
     </button>
   </div>
 {/if}

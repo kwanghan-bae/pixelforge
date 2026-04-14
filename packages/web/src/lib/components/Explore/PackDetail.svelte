@@ -2,6 +2,7 @@
 <script lang="ts">
   import { getContext } from 'svelte';
   import type { AssetStore } from '$lib/stores/assets.svelte.js';
+  import { t } from '$lib/i18n/index.js';
 
   const store = getContext<AssetStore>('assetStore');
 
@@ -65,17 +66,17 @@
           </div>
           <div class="header-details">
             <a href={pack.sourceUrl} target="_blank" rel="noopener noreferrer" class="source-link">
-              View source ↗
+              {t('pack.viewSource')} ↗
             </a>
-            <span class="collected">Collected {formatDate(pack.collectedAt)}</span>
-            <span class="file-count">{pack.fileCount} files</span>
+            <span class="collected">{t('pack.collected', formatDate(pack.collectedAt))}</span>
+            <span class="file-count">{t('pack.files', pack.fileCount)}</span>
           </div>
         </div>
         <div class="header-actions">
           <button class="btn-secondary" onclick={copyAttribution}>
-            {copied ? 'Copied!' : 'Copy Attribution'}
+            {copied ? t('pack.copied') : t('pack.copyAttribution')}
           </button>
-          <button class="btn-close" onclick={close} aria-label="Close">✕</button>
+          <button class="btn-close" onclick={close} aria-label={t('pack.close')}>✕</button>
         </div>
       </div>
 
@@ -97,7 +98,7 @@
               loading="lazy"
               style="image-rendering: pixelated;"
               onclick={() => openFile(pack.id, file.name)}
-              title="Click to open full size"
+              title={t('pack.clickFullSize')}
             />
             <div class="file-info">
               <span class="file-name" title={file.name}>{file.name}</span>
@@ -114,8 +115,8 @@
         <div class="section-divider">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <div>
-              <h3>Extracted Sprites ({pack.sprites.length})</h3>
-              <p class="hint">Individual sprites auto-extracted with transparent backgrounds. Ready to use.</p>
+              <h3>{t('pack.extractedSprites', pack.sprites.length)}</h3>
+              <p class="hint">{t('pack.spritesHint')}</p>
             </div>
             <button class="btn-accent" style="font-size: 12px; padding: 6px 14px; white-space: nowrap;" onclick={async () => {
               if (!pack) return;
@@ -132,7 +133,7 @@
               a.download = `${pack.id}_sprites.zip`;
               a.click();
               URL.revokeObjectURL(a.href);
-            }}>↓ Download All as ZIP</button>
+            }}>↓ {t('pack.downloadZip')}</button>
           </div>
         </div>
         <div class="sprites-grid">

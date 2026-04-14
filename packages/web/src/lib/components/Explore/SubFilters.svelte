@@ -2,13 +2,14 @@
 <script lang="ts">
   import { getContext } from 'svelte';
   import type { AssetStore } from '$lib/stores/assets.svelte.js';
+  import { t } from '$lib/i18n/index.js';
 
   const store = getContext<AssetStore>('assetStore');
 </script>
 
 {#if store.allTags.length > 0}
   <div class="sub-filters">
-    <span class="label">Tags:</span>
+    <span class="label">{t('subfilter.tags')}</span>
     {#each store.allTags as tag}
       <button
         class="chip"
