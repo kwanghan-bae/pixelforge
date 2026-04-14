@@ -1,22 +1,31 @@
 <!-- packages/web/src/lib/components/Explore/FilterBar.svelte -->
 <script lang="ts">
   import { getContext } from 'svelte';
-  import type { ExploreStore } from '$lib/stores/explore.svelte.js';
-  import type { GeneratorStore } from '$lib/stores/generator.svelte.js';
+  import type { AssetStore } from '$lib/stores/assets.svelte.js';
+  import { ASSET_TYPES, type AssetType } from '$lib/stores/assets.svelte.js';
   import PillButton from '$lib/components/Shared/PillButton.svelte';
 
-  const explore = getContext<ExploreStore>('exploreStore');
-  const genStore = getContext<GeneratorStore>('generatorStore');
-  const categories = $derived(['all', ...genStore.registry.getCategories().map(c => c.toLowerCase())]);
+  const store = getContext<AssetStore>('assetStore');
+
+  const TYPE_LABELS: Record<AssetType, string> = {
+    characters: 'Characters',
+    tilesets: 'Tilesets',
+    objects: 'Objects',
+    ui: 'UI',
+    icons: 'Icons',
+    backgrounds: 'Backgrounds',
+    effects: 'Effects',
+    fonts: 'Fonts',
+  };
 </script>
 
 <div class="filter-bar">
-  {#each categories as cat}
+  {#each ASSET_TYPES as type}
+    {@const count = store.countForType(type)}
     <PillButton
-      label={cat === 'all' ? 'All' : cat}
-      icon={cat === 'all' ? '' : ''}
-      active={explore.activeCategory === cat}
-      onclick={() => explore.setCategory(cat)}
+      label={count > 0 ? `${TYPE_LABELS[type]} (${count})` : TYPE_LABELS[type]}
+      active={store.activeType === type}
+      onclick={() => store.setType(type)}
     />
   {/each}
 </div>

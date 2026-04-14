@@ -10,6 +10,7 @@
   <nav>
     <a href="/" class="nav-link active">Explore</a>
     <a href="/packs" class="nav-link">Packs</a>
+    <a href="/about" class="nav-link">About</a>
   </nav>
   <button class="cmd-trigger" onclick={() => command.open()}>
     <span class="kbd">⌘K</span>
