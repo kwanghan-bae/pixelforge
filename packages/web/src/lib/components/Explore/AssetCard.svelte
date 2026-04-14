@@ -1,100 +1,112 @@
 <!-- packages/web/src/lib/components/Explore/AssetCard.svelte -->
 <script lang="ts">
-  import type { AssetEntry } from '$lib/stores/assets.svelte.js';
+  import { getContext } from 'svelte';
+  import type { AssetStore, PackEntry } from '$lib/stores/assets.svelte.js';
 
-  let { asset }: { asset: AssetEntry } = $props();
+  let { pack }: { pack: PackEntry } = $props();
 
-  function downloadPng(e: MouseEvent) {
-    e.stopPropagation();
-    const a = document.createElement('a');
-    a.href = `/assets/${asset.type}/${asset.file}`;
-    a.download = asset.file;
-    a.click();
-  }
+  const store = getContext<AssetStore>('assetStore');
 
-  function handleCardClick() {
-    const a = document.createElement('a');
-    a.href = `/assets/${asset.type}/${asset.file}`;
-    a.download = asset.file;
-    a.click();
+  function handleClick() {
+    store.selectPack(pack);
   }
 </script>
 
 <div
   class="card"
-  onclick={handleCardClick}
+  onclick={handleClick}
   role="button"
   tabindex="0"
-  onkeydown={(e) => e.key === 'Enter' && handleCardClick()}
-  title="{asset.id} · by {asset.author}"
+  onkeydown={(e) => e.key === 'Enter' && handleClick()}
+  title="{pack.title} · by {pack.author}"
 >
   <img
-    src="/assets/{asset.type}/{asset.file}"
-    alt="{asset.id}"
+    src={pack.preview}
+    alt={pack.title}
     loading="lazy"
-    style="image-rendering: pixelated;"
+    style="image-rendering: pixelated; object-fit: contain;"
   />
-  <div class="badge">
-    <span class="license">{asset.license === 'CC0' ? 'CC0' : 'CC-BY'}</span>
-  </div>
-  <div class="overlay">
-    <div class="actions">
-      <button class="btn-accent" style="font-size:11px;padding:4px 10px;" onclick={downloadPng}>↓ PNG</button>
+  <div class="info">
+    <div class="title">{pack.title}</div>
+    <div class="meta">
+      <span class="license">{pack.license}</span>
+      <span class="sep">·</span>
+      <span class="author">{pack.author}</span>
+      <span class="sep">·</span>
+      <span class="count">{pack.fileCount} files</span>
     </div>
-    <div class="meta">{asset.author}</div>
   </div>
 </div>
 
 <style>
   .card {
     position: relative;
-    aspect-ratio: 1;
     border-radius: var(--radius-md);
     overflow: hidden;
     cursor: pointer;
     background: #0d0d1a;
-    border: 1px solid rgba(255, 255, 255, 0.04);
-    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    display: flex;
+    flex-direction: column;
   }
   .card:hover {
-    transform: scale(1.03);
+    transform: scale(1.02);
     box-shadow: 0 0 20px rgba(233, 69, 96, 0.15);
-    border-color: rgba(233, 69, 96, 0.2);
+    border-color: rgba(233, 69, 96, 0.3);
   }
   .card img {
     width: 100%;
-    height: 100%;
-    object-fit: contain;
+    aspect-ratio: 1;
     display: block;
     padding: 8px;
+    background: #0d0d1a;
   }
-  .overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(4px);
+  .info {
+    padding: 6px 8px 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    opacity: 0;
-    transition: opacity var(--transition-fast);
+    gap: 3px;
   }
-  .card:hover .overlay { opacity: 1; }
-  .actions { display: flex; gap: 6px; }
-  .meta { font-size: 10px; color: var(--text-muted); }
-  .badge {
-    position: absolute;
-    bottom: 4px;
-    right: 4px;
-    z-index: 2;
+  .title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .meta {
+    font-size: 9px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-wrap: nowrap;
+    overflow: hidden;
   }
   .license {
-    font-size: 8px;
+    background: rgba(233, 69, 96, 0.15);
+    color: #e94560;
     padding: 1px 4px;
     border-radius: 3px;
-    background: rgba(0,0,0,0.7);
-    color: #aaa;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .author {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .count {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    opacity: 0.7;
+  }
+  .sep {
+    flex-shrink: 0;
+    opacity: 0.4;
   }
 </style>

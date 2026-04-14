@@ -9,9 +9,9 @@
 
 <div class="count">
   {#if store.ready}
-    Showing {store.visible.length} of {store.totalForType}
+    Showing {store.visible.length} of {store.totalForType} packs
     {#if store.totalForType === 0}
-      <span class="empty-hint">— no assets collected yet. Run <code>pnpm collect-assets</code></span>
+      <span class="empty-hint">— no packs collected yet. Run <code>pnpm collect-assets</code></span>
     {/if}
   {:else}
     Loading...
@@ -19,15 +19,15 @@
 </div>
 
 <div class="grid">
-  {#each store.visible as asset (asset.id)}
-    <AssetCard {asset} />
+  {#each store.visible as pack (pack.id)}
+    <AssetCard {pack} />
   {/each}
 </div>
 
 {#if store.visible.length < store.totalForType}
   <div class="load-more">
     <button class="btn-accent" onclick={() => store.loadMore()}>
-      Load More (+60)
+      Load More (+30)
     </button>
   </div>
 {/if}
@@ -48,12 +48,12 @@
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 8px;
     padding: 8px 24px 24px;
   }
   @media (min-width: 768px) {
-    .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; padding: 8px 32px 32px; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; padding: 8px 32px 32px; }
   }
   .load-more { text-align: center; padding: 16px 0 32px; }
 </style>

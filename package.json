@@ -7,7 +7,7 @@
     "dev": "pnpm --filter @pixelforge/web dev",
     "preview": "pnpm --filter @pixelforge/web preview",
     "build": "pnpm --filter @pixelforge/web build",
-    "collect-assets": "tsx tools/asset-collector/png-collector.ts",
+    "collect-assets": "tsx tools/asset-collector/pack-collector.ts",
     "lint": "eslint 'packages/*/src/**/*.ts'",
     "lint:fix": "eslint 'packages/*/src/**/*.ts' --fix",
     "format": "prettier --write 'packages/*/src/**/*.ts'",
