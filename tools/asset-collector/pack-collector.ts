@@ -4,6 +4,7 @@ import path from 'path';
 import sharp from 'sharp';
 import { Deduplicator } from './dedup.js';
 import { CATEGORY_SEARCH_TERMS } from './sources/types.js';
+import { extractSprites, type ExtractedSprite } from './sprite-extractor.js';
 
 const PACKS_DIR = path.resolve('packages/web/static/assets/packs');
 const INDEX_DIR = path.resolve('packages/web/static/assets/index');
@@ -104,6 +105,7 @@ interface PackMeta {
   fileCount: number;
   tags: string[];
   type: string;
+  sprites: Array<{ filename: string; w: number; h: number }>;
 }
 
 async function savePack(
@@ -142,6 +144,19 @@ async function savePack(
     // If preview fails, still save the pack
   }
 
+  // Extract sprites from images large enough to be spritesheets
+  const sprites: ExtractedSprite[] = [];
+  const spritesDir = path.join(packDir, 'sprites');
+  for (const file of files) {
+    const filePath = path.join(packDir, file.name);
+    if (file.w > 128 || file.h > 128) {
+      try {
+        const extracted = await extractSprites(filePath, spritesDir, 100);
+        sprites.push(...extracted);
+      } catch { /* skip failed extractions */ }
+    }
+  }
+
   const type = classifyType(title, ogaTags.join(' '), searchCategory);
 
   const meta: PackMeta = {
@@ -157,6 +172,7 @@ async function savePack(
     fileCount: files.length,
     tags: [...ogaTags, searchCategory].filter((v, i, a) => a.indexOf(v) === i).slice(0, 10),
     type,
+    sprites,
   };
 
   fs.writeFileSync(path.join(packDir, 'meta.json'), JSON.stringify(meta, null, 2));

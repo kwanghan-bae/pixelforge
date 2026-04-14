@@ -1,0 +1,155 @@
+// tools/asset-collector/sprite-extractor.ts
+import sharp from 'sharp';
+import fs from 'fs';
+import path from 'path';
+
+export interface ExtractedSprite {
+  filename: string;
+  w: number;
+  h: number;
+}
+
+/**
+ * Extract individual sprites from a spritesheet image.
+ * Uses connected component analysis with automatic background detection.
+ *
+ * @param inputPath - Path to source PNG
+ * @param outputDir - Directory to save extracted sprite PNGs
+ * @param maxSprites - Maximum sprites to extract (default 200)
+ * @returns Array of extracted sprite info
+ */
+export async function extractSprites(
+  inputPath: string,
+  outputDir: string,
+  maxSprites = 200,
+): Promise<ExtractedSprite[]> {
+  const meta = await sharp(inputPath).metadata();
+  const w = meta.width ?? 0;
+  const h = meta.height ?? 0;
+  if (w < 32 || h < 32) return []; // Too small to be a spritesheet
+
+  const raw = await sharp(inputPath).ensureAlpha().raw().toBuffer();
+
+  // Step 1: Detect background — most common color (quantized to 8-level buckets)
+  const colorCounts = new Map<string, number>();
+  for (let i = 0; i < raw.length; i += 4) {
+    if (raw[i + 3]! < 30) continue; // Skip transparent
+    const key = `${Math.round(raw[i]! / 8) * 8},${Math.round(raw[i + 1]! / 8) * 8},${Math.round(raw[i + 2]! / 8) * 8}`;
+    colorCounts.set(key, (colorCounts.get(key) ?? 0) + 1);
+  }
+
+  const sorted = [...colorCounts.entries()].sort((a, b) => b[1] - a[1]);
+  // Use top 1-2 colors as background (handles checkerboard patterns)
+  const bgColors = sorted
+    .slice(0, 2)
+    .filter(([_, n]) => n > w * h * 0.05)
+    .map(([c]) => c.split(',').map(Number));
+
+  if (bgColors.length === 0) return []; // Can't detect background
+
+  // Step 2: Build foreground mask
+  const TOLERANCE = 15;
+  const mask = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      const r = raw[i]!, g = raw[i + 1]!, b = raw[i + 2]!, a = raw[i + 3]!;
+      if (a < 30) continue;
+      let isBg = false;
+      for (const bg of bgColors) {
+        if (Math.abs(r - bg[0]!) < TOLERANCE && Math.abs(g - bg[1]!) < TOLERANCE && Math.abs(b - bg[2]!) < TOLERANCE) {
+          isBg = true;
+          break;
+        }
+      }
+      if (!isBg) mask[y * w + x] = 1;
+    }
+  }
+
+  // Step 3: Connected component labeling (8-connectivity flood fill)
+  const labels = new Int32Array(w * h);
+  let nextLabel = 1;
+
+  function floodFill(sx: number, sy: number, label: number): number {
+    const stack = [sx, sy];
+    let count = 0;
+    while (stack.length > 0) {
+      const cy = stack.pop()!;
+      const cx = stack.pop()!;
+      if (cx < 0 || cx >= w || cy < 0 || cy >= h) continue;
+      const idx = cy * w + cx;
+      if (mask[idx] === 0 || labels[idx] !== 0) continue;
+      labels[idx] = label;
+      count++;
+      stack.push(cx + 1, cy, cx - 1, cy, cx, cy + 1, cx, cy - 1);
+      stack.push(cx + 1, cy + 1, cx - 1, cy - 1, cx + 1, cy - 1, cx - 1, cy + 1);
+    }
+    return count;
+  }
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (mask[y * w + x] === 1 && labels[y * w + x] === 0) {
+        floodFill(x, y, nextLabel++);
+      }
+    }
+  }
+
+  // Step 4: Extract bounding boxes
+  const boxes = new Map<number, { minX: number; minY: number; maxX: number; maxY: number; pixels: number }>();
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const label = labels[y * w + x];
+      if (label === 0) continue;
+      const b = boxes.get(label) ?? { minX: w, minY: h, maxX: 0, maxY: 0, pixels: 0 };
+      if (x < b.minX) b.minX = x;
+      if (x > b.maxX) b.maxX = x;
+      if (y < b.minY) b.minY = y;
+      if (y > b.maxY) b.maxY = y;
+      b.pixels++;
+      boxes.set(label, b);
+    }
+  }
+
+  // Step 5: Filter and save valid sprites
+  fs.mkdirSync(outputDir, { recursive: true });
+  const results: ExtractedSprite[] = [];
+
+  for (const [label, box] of boxes) {
+    if (results.length >= maxSprites) break;
+    const bw = box.maxX - box.minX + 1;
+    const bh = box.maxY - box.minY + 1;
+
+    // Filter out noise, text labels, and oversized components
+    if (bw < 6 || bh < 6) continue;
+    if (box.pixels < 16) continue;
+    if (bw / bh > 6 || bh / bw > 6) continue; // Extreme aspect = text
+    if (bw > w * 0.8 && bh > h * 0.8) continue; // Too large
+
+    // Create sprite with transparent background
+    const spriteData = Buffer.alloc(bw * bh * 4);
+    for (let sy = 0; sy < bh; sy++) {
+      for (let sx = 0; sx < bw; sx++) {
+        const srcX = box.minX + sx;
+        const srcY = box.minY + sy;
+        const srcIdx = (srcY * w + srcX) * 4;
+        const dstIdx = (sy * bw + sx) * 4;
+        if (labels[srcY * w + srcX] === label) {
+          spriteData[dstIdx] = raw[srcIdx]!;
+          spriteData[dstIdx + 1] = raw[srcIdx + 1]!;
+          spriteData[dstIdx + 2] = raw[srcIdx + 2]!;
+          spriteData[dstIdx + 3] = 255;
+        }
+      }
+    }
+
+    const filename = `sprite_${results.length}_${bw}x${bh}.png`;
+    await sharp(spriteData, { raw: { width: bw, height: bh, channels: 4 } })
+      .png()
+      .toFile(path.join(outputDir, filename));
+
+    results.push({ filename, w: bw, h: bh });
+  }
+
+  return results;
+}
