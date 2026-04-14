@@ -126,8 +126,8 @@ export async function extractSprites(
     const bh = box.maxY - box.minY + 1;
 
     // Filter out noise, text labels, and oversized components
-    if (bw < 10 || bh < 10) continue;        // Increased from 6 to 10 — reduce noise
-    if (box.pixels < 30) continue;             // Increased from 16 — reduce tiny fragments
+    if (bw < 8 || bh < 8) continue;          // 8x8 is a common legitimate size
+    if (box.pixels < 20) continue;             // Min pixel count
     if (bw / bh > 5 || bh / bw > 5) continue; // Extreme aspect = text/border
     if (bw > w * 0.7 && bh > h * 0.7) continue; // Too large (whole image)
     // Fill ratio: sprite pixels / bounding box area. Very low = noise/border
@@ -157,6 +157,70 @@ export async function extractSprites(
       .toFile(path.join(outputDir, filename));
 
     results.push({ filename, w: bw, h: bh });
+  }
+
+  // Fallback: if connected component found very few sprites, try grid-based splitting
+  if (results.length < 5 && w >= 64 && h >= 64) {
+    // Try common grid sizes
+    for (const gridSize of [8, 16, 32]) {
+      if (w % gridSize !== 0 || h % gridSize !== 0) continue;
+      const cols = w / gridSize;
+      const rows = h / gridSize;
+      if (cols * rows < 4) continue;
+
+      // Clean up previous results
+      for (const s of results) {
+        const fp = path.join(outputDir, s.filename);
+        if (fs.existsSync(fp)) fs.unlinkSync(fp);
+      }
+      results.length = 0;
+
+      for (let r = 0; r < rows && results.length < maxSprites; r++) {
+        for (let c = 0; c < cols && results.length < maxSprites; c++) {
+          const tileData = Buffer.alloc(gridSize * gridSize * 4);
+          let hasContent = false;
+          let uniqueColors = new Set<string>();
+
+          for (let ty = 0; ty < gridSize; ty++) {
+            for (let tx = 0; tx < gridSize; tx++) {
+              const srcX = c * gridSize + tx;
+              const srcY = r * gridSize + ty;
+              const srcIdx = (srcY * w + srcX) * 4;
+              const dstIdx = (ty * gridSize + tx) * 4;
+              const ra = raw[srcIdx]!, ga = raw[srcIdx+1]!, ba = raw[srcIdx+2]!, aa = raw[srcIdx+3]!;
+
+              // Check if this pixel is background
+              let isBg = aa < 30;
+              if (!isBg) {
+                for (const bg of bgColors) {
+                  if (Math.abs(ra - bg[0]!) < TOLERANCE && Math.abs(ga - bg[1]!) < TOLERANCE && Math.abs(ba - bg[2]!) < TOLERANCE) {
+                    isBg = true; break;
+                  }
+                }
+              }
+
+              if (!isBg) {
+                tileData[dstIdx] = ra;
+                tileData[dstIdx+1] = ga;
+                tileData[dstIdx+2] = ba;
+                tileData[dstIdx+3] = 255;
+                hasContent = true;
+                uniqueColors.add(`${Math.round(ra/32)},${Math.round(ga/32)},${Math.round(ba/32)}`);
+              }
+            }
+          }
+
+          if (!hasContent || uniqueColors.size < 2) continue;
+
+          const filename = `tile_${results.length}_${gridSize}x${gridSize}.png`;
+          await sharp(tileData, { raw: { width: gridSize, height: gridSize, channels: 4 } })
+            .png().toFile(path.join(outputDir, filename));
+          results.push({ filename, w: gridSize, h: gridSize });
+        }
+      }
+
+      if (results.length >= 5) break; // Grid worked, stop trying
+    }
   }
 
   // Post-filter: if >60% of sprites are the same size, it's likely a repetitive tilemap (bricks etc.)
