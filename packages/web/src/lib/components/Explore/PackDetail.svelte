@@ -109,6 +109,31 @@
           </div>
         {/each}
       </div>
+
+      {#if pack.sprites && pack.sprites.length > 0}
+        <div class="section-divider">
+          <h3>Extracted Sprites ({pack.sprites.length})</h3>
+          <p class="hint">Individual sprites auto-extracted with transparent backgrounds. Ready to use.</p>
+        </div>
+        <div class="sprites-grid">
+          {#each pack.sprites as sprite}
+            <div class="sprite-card">
+              <img
+                src="/assets/packs/{pack.id}/sprites/{sprite.filename}"
+                alt={sprite.filename}
+                loading="lazy"
+                style="image-rendering: pixelated;"
+              />
+              <div class="sprite-info">{sprite.w}×{sprite.h}</div>
+              <a
+                href="/assets/packs/{pack.id}/sprites/{sprite.filename}"
+                download={sprite.filename}
+                class="sprite-download"
+              >↓</a>
+            </div>
+          {/each}
+        </div>
+      {/if}
     </div>
   </div>
 {/if}
@@ -343,5 +368,77 @@
   }
   .btn-dl:hover {
     background: rgba(233, 69, 96, 0.22);
+  }
+
+  .section-divider {
+    margin-top: 0;
+    padding: 12px 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .section-divider h3 {
+    color: var(--accent, #e94560);
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    margin-bottom: 0;
+  }
+
+  .sprites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 6px;
+    padding: 12px 20px 20px;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+
+  .sprite-card {
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--bg-deep, #0a0a14);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-sm, 6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+  }
+
+  .sprite-card img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .sprite-info {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    font-size: 7px;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .sprite-download {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    font-size: 10px;
+    color: var(--accent, #e94560);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity var(--transition-fast, 0.15s ease);
+    line-height: 1;
+  }
+
+  .sprite-card:hover .sprite-download {
+    opacity: 1;
   }
 </style>

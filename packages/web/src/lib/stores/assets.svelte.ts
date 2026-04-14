@@ -22,6 +22,7 @@ export interface PackEntry {
   fileCount: number;
   tags: string[];
   type: string;
+  sprites: Array<{ filename: string; w: number; h: number }>;
 }
 
 export class AssetStore {
@@ -99,7 +100,8 @@ export class AssetStore {
     try {
       const res = await fetch(`/assets/index/${type}.json`);
       if (!res.ok) return;
-      const packs = (await res.json()) as PackEntry[];
+      const raw = (await res.json()) as PackEntry[];
+      const packs = raw.map(p => ({ ...p, sprites: p.sprites ?? [] }));
       this.allPacks = { ...this.allPacks, [type]: packs };
     } catch { /* not collected yet */ }
   }
