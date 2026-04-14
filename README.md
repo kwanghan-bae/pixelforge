@@ -1,8 +1,22 @@
 # PixelForge
 
-인디 게임 개발자를 위한 무료 프로시저럴 픽셀 아트 에셋 생성기.
+인디 게임 개발자를 위한 무료 2D 게임 에셋 허브.
 
-무기, 캐릭터, 건물, 몬스터 등 게임에 필요한 픽셀 아트를 탐색하고, 커스터마이즈하고, 다운로드하세요. 모든 에셋은 프로시저럴로 생성되어 고유하며, 상업적 사용이 자유롭습니다.
+인터넷에 흩어진 무료 게임 에셋(CC0/CC-BY)을 자동으로 수집하고, 스프라이트시트에서 개별 스프라이트를 자동 추출하여, 한곳에서 편하게 탐색하고 다운로드할 수 있는 서비스입니다.
+
+---
+
+## 주요 기능
+
+- **자동 에셋 수집** — OpenGameArt, Kenney, game-icons.net에서 CC0/CC-BY 에셋 자동 크롤링
+- **자동 스프라이트 추출** — 스프라이트시트에서 개별 스프라이트를 자동 분리 (배경 제거 + Connected Component Analysis)
+- **팩 기반 구조** — OGA 아트 페이지 1개 = 팩 1개. 원본 파일 보존 + 추출된 개별 스프라이트 함께 제공
+- **완전한 저작권 표시** — 모든 팩에 작성자, 라이선스, 출처 URL, 수집 일시 명시
+- **Copy Attribution** — 클릭 한 번으로 저작권 표기 텍스트 복사
+- **ZIP 다운로드** — 추출된 스프라이트를 ZIP으로 일괄 다운로드
+- **카테고리 분류** — Characters, Tilesets, Objects, UI, Icons, Backgrounds, Effects, Fonts
+- **태그 필터** — 콘텐츠, 스타일, 장르별 세부 필터
+- **글라스모피즘 UI** — 다크 테마, ⌘K 검색, 반응형 레이아웃
 
 ---
 
@@ -10,153 +24,92 @@
 
 ### 사전 요구사항
 
-| 도구 | 버전 | 설치 방법 |
-|------|------|----------|
-| **Node.js** | 18 이상 | [nodejs.org](https://nodejs.org) 또는 `nvm install 18` |
-| **pnpm** | 9 이상 | `corepack enable pnpm` 또는 `npm i -g pnpm` |
-| **Rust** (선택) | stable | [rustup.rs](https://rustup.rs) — CLI 네이티브 가속에만 필요 |
+| 도구 | 버전 | 설치 |
+|------|------|------|
+| **Node.js** | 18 이상 | [nodejs.org](https://nodejs.org) |
+| **pnpm** | 9 이상 | `corepack enable pnpm` |
+| **sharp** | (자동 설치) | 이미지 처리용 |
 
 ### 1단계: 설치
 
 ```bash
 git clone <repository-url>
 cd asset-generator
-
-# 의존성 설치 (모든 패키지 자동 링크)
 pnpm install
 ```
 
-### 2단계: 빌드
+### 2단계: 에셋 수집
 
 ```bash
-# TypeScript 패키지 전체 빌드 (core → generators → cli → web)
-pnpm build
+# 전체 카테고리 수집 (카테고리당 20팩, 약 30-60분 소요)
+pnpm collect-assets --search weapon,character,creature,building,terrain,nature,item,armor --limit 20
+
+# 특정 카테고리만 소규모 수집 (테스트용)
+pnpm collect-assets --search weapon --limit 5
 ```
 
-빌드 순서는 pnpm이 워크스페이스 의존성을 자동으로 해석합니다.
-첫 빌드는 약 10-15초 소요됩니다.
+수집 과정:
+1. OGA 아트 페이지 크롤링 (CC0/CC-BY 필터)
+2. 모든 PNG 파일 원본 다운로드
+3. 스프라이트시트 자동 추출 (배경 제거 + 개별 분리)
+4. 프리뷰 썸네일 생성
+5. 메타데이터 저장 (작성자, 라이선스, 출처, 수집일)
+6. 카테고리 인덱스 생성
 
-### 3단계: 개발 서버 실행
+### 3단계: 빌드 & 실행
 
 ```bash
-pnpm dev
+pnpm build    # SvelteKit 정적 빌드
+pnpm dev      # 개발 서버 → http://localhost:5173
 ```
-
-브라우저에서 **http://localhost:5173** 을 열면 됩니다.
-
-첫 로딩 시 48개 에셋이 자동 생성됩니다 (2-3초 소요). 이후 "Load More"로 추가 생성 가능.
-
-### 4단계: 사용하기
-
-| 동작 | 방법 |
-|------|------|
-| **카테고리 필터** | 상단 필 버튼 (Weapon, Character, Building, ...) 클릭 |
-| **사이즈 변경** | Size: 16 / 32 / 64 칩 클릭 |
-| **에셋 다운로드** | 카드 호버 → "↓ PNG" 클릭 |
-| **에셋 커스터마이즈** | 카드 호버 → "✦ Edit" 또는 카드 클릭 → Studio 오버레이 |
-| **파라미터 조정** | Studio 우측 인스펙터에서 Type, Seed 등 변경 (실시간 반영) |
-| **시드 랜덤** | Studio에서 🎲 버튼 |
-| **변형 생성** | Studio 하단 "Generate Pack (4 variations)" |
-| **빠른 검색** | ⌘K (Mac) / Ctrl+K (Windows) → 카테고리명 입력 |
-| **Studio 닫기** | ESC 또는 배경 클릭 |
 
 ### 문제 해결
 
 ```bash
-# 빌드 에러 시: 클린 빌드
-pnpm clean && pnpm build
-
 # pnpm이 없을 때
 corepack enable pnpm
 
-# 포트 충돌 시
-pnpm dev -- --port 3000
+# 빌드 에러
+pnpm clean && pnpm build
 
-# 의존성 꼬였을 때
-rm -rf node_modules packages/*/node_modules
-pnpm install
+# 수집 데이터 초기화
+rm -rf packages/web/static/assets/packs/*
+rm -rf packages/web/static/assets/index/*
+rm -rf data/reference-rules/.visited/packs_*
 ```
-
----
-
-## 주요 기능
-
-- **20개 에셋 카테고리** — 무기, 캐릭터, 몬스터, 건물, 지형, 자연, 갑옷, 아이템, 이펙트, UI, 장비, 소품 외 8종
-- **몰입형 갤러리** — 48개 이상 사전 생성 에셋을 카테고리/사이즈 필터로 탐색
-- **스튜디오 오버레이** — 에셋 클릭 시 파라미터 조정, 변형 생성, PNG 내보내기
-- **커맨드 팔레트** — ⌘K로 즉시 검색/필터
-- **3가지 해상도** — 16×16, 32×32, 64×64
-- **후처리 파이프라인** — 자동 셰이딩, 색상 아웃라인, 앰비언트 오클루전, 디더링, 하이라이트
-- **결정론적 시드** — 같은 시드는 항상 같은 에셋 생성
-- **CLI 배치 생성** — 명령줄에서 수백 개 에셋 일괄 생성
-- **Rust 네이티브 가속** — WASM(브라우저) + NAPI(CLI) 듀얼 타겟
-
----
-
-## CLI 사용법
-
-웹 UI 없이 명령줄에서 에셋을 대량 생성할 수 있습니다.
-
-```bash
-# CLI 빌드 (최초 1회)
-pnpm build
-
-# 기본 사용법: [카테고리] [개수] [출력 폴더]
-node packages/cli/dist/cli.js weapon 10 ./output
-node packages/cli/dist/cli.js building 50 ./output
-node packages/cli/dist/cli.js character 100 ./my-game/assets
-```
-
-사용 가능한 카테고리:
-`weapon` `building` `terrain` `nature` `character` `creature` `armor` `item` `vfx` `ui` `equipment` `props`
-
-출력 폴더에 `{카테고리}_{시드}.png` 파일이 생성됩니다.
-
----
-
-## 참조 에셋 수집 파이프라인
-
-프로시저럴 생성 품질을 높이기 위해, 인터넷의 무료 픽셀 아트를 분석하여 통계 규칙을 추출합니다. **원본 이미지는 저장하지 않고 패턴만 보존합니다.**
-
-```bash
-# 전체 카테고리 수집 (OGA + Kenney + game-icons, 카테고리당 500개 제한)
-pnpm collect-and-analyze
-
-# 특정 카테고리만
-pnpm collect-and-analyze --categories weapon,character
-
-# 특정 소스만
-pnpm collect-and-analyze --sources opengameart,kenney
-
-# 개수 제한
-pnpm collect-and-analyze --limit 100
-```
-
-수집 소스:
-
-- **OpenGameArt.org** — HTML 스크래핑, CC0/CC-BY 필터, 다중 검색어 + 페이지네이션
-- **Kenney.nl** — ZIP 팩 다운로드 (전체 CC0)
-- **game-icons.net** — GitHub SVG 아카이브 → PNG 래스터화 (CC-BY-3.0)
-
-중복 방지: SHA-256 해시 기반. 재실행 시 이미 수집한 에셋은 스킵.
 
 ---
 
 ## 아키텍처
 
-```ini
-packages/
-├── core/          # TypeScript 엔진 (Layer, RNG, HexCodec, PaletteManager, Pipeline)
-├── generators/    # 12개 프로시저럴 생성기
-├── web/           # SvelteKit 5 프론트엔드 (Explore 갤러리 + Studio 오버레이)
-├── cli/           # CLI 배치 생성 도구
-└── rust-core/     # Cargo 워크스페이스 (순수 코어 + NAPI + WASM)
+```
+packages/web/               # SvelteKit 5 프론트엔드
+  ├── src/
+  │   ├── lib/
+  │   │   ├── components/   # Svelte 컴포넌트
+  │   │   │   ├── Explore/  # 갤러리 (AssetCard, AssetGrid, FilterBar, PackDetail)
+  │   │   │   ├── CommandPalette/
+  │   │   │   ├── Layout/
+  │   │   │   └── Shared/
+  │   │   └── stores/       # Svelte 5 runes 스토어 (assets, command)
+  │   └── routes/           # 페이지 (/, /packs, /about)
+  └── static/assets/        # 수집된 에셋 (gitignored)
+      ├── packs/{pack_id}/  # 팩별 디렉토리
+      │   ├── meta.json     # 메타데이터 (제목, 작성자, 라이선스, 출처...)
+      │   ├── preview.png   # 프리뷰 썸네일
+      │   ├── *.png         # 원본 파일
+      │   └── sprites/      # 자동 추출된 개별 스프라이트
+      └── index/{type}.json # 카테고리별 인덱스
 
-tools/
-└── asset-collector/  # 참조 데이터 수집 파이프라인
-
-data/
-└── reference-rules/  # 12,000+ 참조 스프라이트에서 추출한 통계 규칙
+tools/asset-collector/      # 수집 파이프라인
+  ├── pack-collector.ts     # 메인 수집기 (OGA 크롤링)
+  ├── sprite-extractor.ts   # 스프라이트 자동 추출 (Connected Component Analysis)
+  ├── dedup.ts              # SHA-256 중복 제거
+  ├── sprite-parser.ts      # sharp 기반 이미지 파싱
+  └── sources/              # 수집 소스별 커넥터
+      ├── opengameart.ts    # OGA HTML 스크래핑
+      ├── kenney.ts         # Kenney ZIP 다운로드
+      └── gameicons.ts      # game-icons SVG→PNG
 ```
 
 ### 기술 스택
@@ -164,74 +117,107 @@ data/
 | 레이어 | 기술 |
 |--------|------|
 | 프론트엔드 | SvelteKit 5, Svelte 5 runes, 글라스모피즘 CSS |
-| 엔진 | TypeScript (strict), Layer 픽셀 버퍼, 256색 팔레트 |
-| 생성기 | 12개 프로시저럴 알고리즘, PostProcessPipeline (5개 이펙트) |
-| 네이티브 | Rust, napi-rs (CLI), wasm-bindgen (브라우저) |
-| 테스트 | Vitest (207개), cargo test (28개) |
-| CI | GitHub Actions (TS + Rust + 통합 + 빌드) |
+| 수집 | TypeScript, sharp, HTML 스크래핑 |
+| 추출 | Connected Component Analysis, 자동 배경 감지 |
+| 중복제거 | SHA-256 해싱 |
+| 배포 | 정적 빌드 (Cloudflare Pages / Netlify / Vercel) |
 
 ---
 
-## 후처리 파이프라인
+## 에셋 수집 파이프라인 상세
 
-모든 생성 에셋은 5가지 픽셀 아트 이펙트를 거칩니다:
+### 수집 소스
 
-| 이펙트 | 설명 |
-|--------|------|
-| **AutoShading** | Top-Left 광원 기반 하이라이트/섀도 자동 적용 |
-| **SelOutline** | 실루엣에 색상 아웃라인 (50% 어두운 색) |
-| **AmbientOcclusion** | 오목한 부분 (이웃 6개 이상) 자동 어둡게 |
-| **Dithering** | 색상 경계에 체커보드 블렌딩 |
-| **SubPixelHighlight** | 볼록한 표면에 반사 하이라이트 |
+| 소스 | 방법 | 라이선스 |
+|------|------|---------|
+| **OpenGameArt.org** | HTML 스크래핑 + PNG 다운로드 | CC0, CC-BY, CC-BY-SA |
+| **Kenney.nl** | ZIP 팩 다운로드 | CC0 (전체) |
+| **game-icons.net** | GitHub SVG → PNG 래스터화 | CC-BY-3.0 |
 
-생성기별 커스터마이즈:
+### 자동 스프라이트 추출
 
-- 무기/갑옷: 전체 + 하이라이트
-- 지형: 전체 + 디더링
-- VFX: 셰이딩/아웃라인 없음
-- UI: AO 없음
+수집된 스프라이트시트에서 개별 스프라이트를 자동 분리합니다:
+
+1. **배경색 자동 감지** — 가장 빈번한 색상 탐지 (체크무늬 배경 포함)
+2. **Connected Component Analysis** — 8방향 연결 요소 탐지로 개별 오브젝트 분리
+3. **바운딩 박스 추출** — 각 요소의 최소 사각형으로 크롭
+4. **노이즈 필터링** — 너무 작은 조각(< 8x8), 텍스트 라벨, 빈 영역 제거
+5. **그리드 폴백** — 밀착 타일셋은 8/16/32px 그리드로 자동 분할
+6. **반복 타일 감지** — 같은 크기 타일이 60%+ 이면 타일맵 장면으로 판단하여 스킵
+
+### 중복 방지
+
+- SHA-256 해시 기반 중복 감지
+- 방문한 OGA 페이지 캐시 (재실행 시 스킵)
+- 재수집 시 기존 데이터와 자동 병합
 
 ---
 
-## 테스트
+## 카테고리 체계
 
-```bash
-# TypeScript 전체 (207개)
-pnpm test
+### 1차 분류 (탭)
 
-# 크로스 패키지 통합 테스트
-pnpm test:integration
+| 탭 | 설명 |
+|----|------|
+| **Characters** | 캐릭터, NPC, 적, 워크 사이클, 공격 애니메이션 |
+| **Tilesets** | 지형, 벽, 바닥, 플랫폼 타일 |
+| **Objects** | 무기, 방어구, 아이템, 소품, 가구 |
+| **UI** | 버튼, 프레임, 체력바, 인벤토리, 메뉴 |
+| **Icons** | 아이템 아이콘, 스킬 아이콘, 상태 아이콘 |
+| **Backgrounds** | 배경, 하늘, 패럴랙스 레이어 |
+| **Effects** | 불, 얼음, 번개, 연기, 폭발 |
+| **Fonts** | 픽셀 폰트, 비트맵 폰트 |
 
-# 전부 한번에
-pnpm test:all
+### 2차 필터 (태그)
 
-# Rust 테스트 (28개)
-cd packages/rust-core && cargo test
+콘텐츠, 스타일, 크기, 시점, 장르, 라이선스별 세부 필터 지원.
 
-# 커버리지 리포트
-pnpm test:coverage
+---
+
+## 팩 메타데이터
+
+각 팩에 포함되는 정보:
+
+```json
+{
+  "id": "pack_oga_42",
+  "title": "Fantasy Character Sprites",
+  "author": "ArtistName",
+  "license": "CC0",
+  "sourceUrl": "https://opengameart.org/content/...",
+  "sourceName": "OpenGameArt.org",
+  "collectedAt": "2026-04-14T12:30:00Z",
+  "files": [{"name": "spritesheet.png", "w": 480, "h": 320}],
+  "sprites": [{"filename": "sprite_0_24x32.png", "w": 24, "h": 32}, ...],
+  "tags": ["character", "pixel-art", "rpg", "fantasy"]
+}
 ```
 
 ---
 
-## 개발 참여
+## 배포
+
+정적 빌드로 CDN에 배포 가능:
 
 ```bash
-# 새 Generator 추가하기
-# 1. packages/generators/src/{name}/ 폴더 생성
-# 2. BaseGenerator 상속, IGenerator 인터페이스 구현
-# 3. 5가지 표준 테스트 패턴 작성 (non-empty, deterministic, bounds, params, seeds)
-# 4. packages/generators/src/index.ts에 export 추가
-# 5. pnpm test && pnpm build
+pnpm build    # → packages/web/build/
 
-# 새 PostProcess 이펙트 추가하기
-# 1. packages/core/src/pipeline/{Name}.ts 생성
-# 2. PipelineEffect 인터페이스 구현: { name, process(layer, palette, config) }
-# 3. packages/core/src/pipeline/index.ts에 등록
+# Cloudflare Pages
+npx wrangler pages deploy packages/web/build
+
+# Netlify
+netlify deploy --dir=packages/web/build --prod
+
+# Vercel
+vercel --cwd packages/web
 ```
 
 ---
 
 ## 라이선스
 
-생성된 에셋은 프로시저럴로 만들어져 상업용 게임 포함 모든 프로젝트에서 자유롭게 사용할 수 있습니다.
+수집된 에셋은 각 원작자의 라이선스(CC0/CC-BY/CC-BY-SA)를 따릅니다. 모든 에셋에 원작자와 라이선스가 명시되어 있으며, "Copy Attribution" 기능으로 저작권 표기를 쉽게 복사할 수 있습니다.
+
+- **CC0**: 자유 사용, 저작권 표기 불필요
+- **CC-BY**: 자유 사용, 원작자 표기 필요
+- **CC-BY-SA**: 자유 사용, 원작자 표기 + 동일 라이선스 적용 필요
