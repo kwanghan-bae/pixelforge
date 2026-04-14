@@ -23,6 +23,11 @@ export async function extractSprites(
   outputDir: string,
   maxSprites = 200,
 ): Promise<ExtractedSprite[]> {
+  // Skip mockup/screenshot/preview images by filename
+  const filename = path.basename(inputPath).toLowerCase();
+  const SKIP_PATTERNS = ['sample', 'preview', 'mockup', 'screenshot', 'example', 'demo', 'mockup', 'scene', 'bump', 'bum.', 'grayscale', 'heightmap', 'normal_map'];
+  if (SKIP_PATTERNS.some(p => filename.includes(p))) return [];
+
   const meta = await sharp(inputPath).metadata();
   const w = meta.width ?? 0;
   const h = meta.height ?? 0;
@@ -121,10 +126,13 @@ export async function extractSprites(
     const bh = box.maxY - box.minY + 1;
 
     // Filter out noise, text labels, and oversized components
-    if (bw < 6 || bh < 6) continue;
-    if (box.pixels < 16) continue;
-    if (bw / bh > 6 || bh / bw > 6) continue; // Extreme aspect = text
-    if (bw > w * 0.8 && bh > h * 0.8) continue; // Too large
+    if (bw < 10 || bh < 10) continue;        // Increased from 6 to 10 — reduce noise
+    if (box.pixels < 30) continue;             // Increased from 16 — reduce tiny fragments
+    if (bw / bh > 5 || bh / bw > 5) continue; // Extreme aspect = text/border
+    if (bw > w * 0.7 && bh > h * 0.7) continue; // Too large (whole image)
+    // Fill ratio: sprite pixels / bounding box area. Very low = noise/border
+    const fillRatio = box.pixels / (bw * bh);
+    if (fillRatio < 0.08) continue;            // <8% fill = noise
 
     // Create sprite with transparent background
     const spriteData = Buffer.alloc(bw * bh * 4);
@@ -149,6 +157,25 @@ export async function extractSprites(
       .toFile(path.join(outputDir, filename));
 
     results.push({ filename, w: bw, h: bh });
+  }
+
+  // Post-filter: if >60% of sprites are the same size, it's likely a repetitive tilemap (bricks etc.)
+  if (results.length > 10) {
+    const sizeCounts = new Map<string, number>();
+    for (const s of results) {
+      const key = `${s.w}x${s.h}`;
+      sizeCounts.set(key, (sizeCounts.get(key) ?? 0) + 1);
+    }
+    const maxSameSize = Math.max(...sizeCounts.values());
+    if (maxSameSize / results.length > 0.6) {
+      // Repetitive tiles — likely a tilemap scene, not a spritesheet
+      // Clean up saved files
+      for (const s of results) {
+        const filePath = path.join(outputDir, s.filename);
+        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+      }
+      return [];
+    }
   }
 
   return results;

@@ -112,8 +112,28 @@
 
       {#if pack.sprites && pack.sprites.length > 0}
         <div class="section-divider">
-          <h3>Extracted Sprites ({pack.sprites.length})</h3>
-          <p class="hint">Individual sprites auto-extracted with transparent backgrounds. Ready to use.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <h3>Extracted Sprites ({pack.sprites.length})</h3>
+              <p class="hint">Individual sprites auto-extracted with transparent backgrounds. Ready to use.</p>
+            </div>
+            <button class="btn-accent" style="font-size: 12px; padding: 6px 14px; white-space: nowrap;" onclick={async () => {
+              if (!pack) return;
+              const zip = new (await import('https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm')).default();
+              for (const sprite of pack.sprites) {
+                try {
+                  const res = await fetch(`/assets/packs/${pack.id}/sprites/${sprite.filename}`);
+                  if (res.ok) zip.file(sprite.filename, await res.blob());
+                } catch {}
+              }
+              const blob = await zip.generateAsync({ type: 'blob' });
+              const a = document.createElement('a');
+              a.href = URL.createObjectURL(blob);
+              a.download = `${pack.id}_sprites.zip`;
+              a.click();
+              URL.revokeObjectURL(a.href);
+            }}>↓ Download All as ZIP</button>
+          </div>
         </div>
         <div class="sprites-grid">
           {#each pack.sprites as sprite}
