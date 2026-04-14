@@ -8,10 +8,7 @@
     "build": "vite build",
     "preview": "vite preview"
   },
-  "dependencies": {
-    "@pixelforge/core": "workspace:*",
-    "@pixelforge/generators": "workspace:*"
-  },
+  "dependencies": {},
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.0",
     "@sveltejs/kit": "^2.15.0",
