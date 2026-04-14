@@ -1,6 +1,6 @@
 <!-- packages/web/src/lib/components/Shared/LanguageSwitcher.svelte -->
 <script lang="ts">
-  import { locale } from '$lib/i18n/index.js';
+  import { locale } from '$lib/i18n/index.svelte.js';
 </script>
 
 <button class="lang-toggle" onclick={() => locale.toggle()} aria-label="Toggle language">

@@ -4,7 +4,7 @@
   import type { CommandStore } from '$lib/stores/command.svelte.js';
   import type { AssetStore } from '$lib/stores/assets.svelte.js';
   import { ASSET_TYPES, type AssetType } from '$lib/stores/assets.svelte.js';
-  import { t } from '$lib/i18n/index.js';
+  import { t } from '$lib/i18n/index.svelte.js';
 
   const command = getContext<CommandStore>('commandStore');
   const assetStore = getContext<AssetStore>('assetStore');

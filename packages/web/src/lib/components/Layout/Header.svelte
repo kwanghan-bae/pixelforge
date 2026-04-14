@@ -2,7 +2,7 @@
 <script lang="ts">
   import { getContext } from 'svelte';
   import type { CommandStore } from '$lib/stores/command.svelte.js';
-  import { t } from '$lib/i18n/index.js';
+  import { t } from '$lib/i18n/index.svelte.js';
   import LanguageSwitcher from '$lib/components/Shared/LanguageSwitcher.svelte';
   const command = getContext<CommandStore>('commandStore');
 </script>

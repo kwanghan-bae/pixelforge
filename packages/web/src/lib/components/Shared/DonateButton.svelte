@@ -1,6 +1,6 @@
 <!-- packages/web/src/lib/components/Shared/DonateButton.svelte -->
 <script lang="ts">
-  import { t } from '$lib/i18n/index.js';
+  import { t } from '$lib/i18n/index.svelte.js';
 
   let { kofiUsername = '' }: { kofiUsername?: string } = $props();
 </script>

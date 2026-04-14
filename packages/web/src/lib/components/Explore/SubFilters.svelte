@@ -2,7 +2,7 @@
 <script lang="ts">
   import { getContext } from 'svelte';
   import type { AssetStore } from '$lib/stores/assets.svelte.js';
-  import { t } from '$lib/i18n/index.js';
+  import { t } from '$lib/i18n/index.svelte.js';
 
   const store = getContext<AssetStore>('assetStore');
 </script>

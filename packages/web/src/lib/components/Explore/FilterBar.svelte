@@ -4,7 +4,7 @@
   import type { AssetStore } from '$lib/stores/assets.svelte.js';
   import { ASSET_TYPES, type AssetType } from '$lib/stores/assets.svelte.js';
   import PillButton from '$lib/components/Shared/PillButton.svelte';
-  import { t } from '$lib/i18n/index.js';
+  import { t } from '$lib/i18n/index.svelte.js';
 
   const store = getContext<AssetStore>('assetStore');
 

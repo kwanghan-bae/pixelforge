@@ -49,6 +49,7 @@ pnpm collect-assets --search weapon --limit 5
 ```
 
 수집 과정:
+
 1. OGA 아트 페이지 크롤링 (CC0/CC-BY 필터)
 2. 모든 PNG 파일 원본 다운로드
 3. 스프라이트시트 자동 추출 (배경 제거 + 개별 분리)
@@ -82,7 +83,7 @@ rm -rf data/reference-rules/.visited/packs_*
 
 ## 아키텍처
 
-```
+```ini
 packages/web/               # SvelteKit 5 프론트엔드
   ├── src/
   │   ├── lib/

@@ -1,7 +1,7 @@
 <!-- packages/web/src/routes/packs/+page.svelte -->
 <script>
   import Header from '$lib/components/Layout/Header.svelte';
-  import { t } from '$lib/i18n/index.js';
+  import { t } from '$lib/i18n/index.svelte.js';
 </script>
 
 <Header />

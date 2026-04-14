@@ -1,6 +1,6 @@
 <!-- packages/web/src/routes/terms/+page.svelte -->
 <script lang="ts">
-  import { t } from '$lib/i18n/index.js';
+  import { t } from '$lib/i18n/index.svelte.js';
 </script>
 
 <div class="legal-page">
