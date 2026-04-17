@@ -104,6 +104,15 @@ function extractOgImage(html: string): string | null {
   return match ? match[1]! : null;
 }
 
+function pickPreviewSource(files: Array<{ name: string; w: number; h: number }>): string | null {
+  // Prefer the largest raw image that isn't obviously a font/text-only sheet.
+  // Fonts: wide and short (aspect > 4) AND name contains 'font'.
+  const ranked = [...files]
+    .filter(f => !(f.name.toLowerCase().includes('font') && f.w / Math.max(f.h, 1) > 4))
+    .sort((a, b) => (b.w * b.h) - (a.w * a.h));
+  return ranked[0]?.name ?? files[0]?.name ?? null;
+}
+
 // --- Pack saving ---
 
 interface PackMeta {
@@ -150,22 +159,32 @@ async function savePack(
 
   if (files.length === 0) return null;
 
-  // Generate preview: prefer OGA's og:image, fall back to first file
+  // Generate preview.
+  //
+  // Previously we preferred OGA's og:image, but that's often a usage mockup
+  // the author made — it doesn't represent what the pack actually contains
+  // (R7). Now: prefer the largest real file; use og:image only as a last
+  // resort when no file is large enough to look like a preview.
   try {
     let previewBuffer: Buffer | null = null;
-    if (ogPreviewUrl) {
+    const previewFile = pickPreviewSource(files);
+    if (previewFile) {
+      try {
+        previewBuffer = fs.readFileSync(path.join(packDir, previewFile));
+      } catch { /* fall through to og:image */ }
+    }
+    if (!previewBuffer && ogPreviewUrl) {
       try {
         const res = await fetch(ogPreviewUrl);
         if (res.ok) previewBuffer = Buffer.from(await res.arrayBuffer());
-      } catch { /* fall back */ }
+      } catch { /* no preview */ }
     }
-    if (!previewBuffer) {
-      previewBuffer = fs.readFileSync(path.join(packDir, files[0]!.name));
+    if (previewBuffer) {
+      await sharp(previewBuffer)
+        .resize(280, 280, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+        .png()
+        .toFile(path.join(packDir, 'preview.png'));
     }
-    await sharp(previewBuffer)
-      .resize(280, 280, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-      .png()
-      .toFile(path.join(packDir, 'preview.png'));
   } catch {
     // If preview fails, still save the pack
   }
