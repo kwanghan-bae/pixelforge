@@ -22,6 +22,7 @@ export async function extractSprites(
   inputPath: string,
   outputDir: string,
   maxSprites = 200,
+  filePrefix = '',
 ): Promise<ExtractedSprite[]> {
   // Skip mockup/screenshot/preview images by filename
   const filename = path.basename(inputPath).toLowerCase();
@@ -197,7 +198,7 @@ export async function extractSprites(
       }
     }
 
-    const filename = `sprite_${results.length}_${bw}x${bh}.png`;
+    const filename = `${filePrefix}sprite_${results.length}_${bw}x${bh}.png`;
     await sharp(spriteData, { raw: { width: bw, height: bh, channels: 4 } })
       .png()
       .toFile(path.join(outputDir, filename));
@@ -258,7 +259,7 @@ export async function extractSprites(
 
           if (!hasContent || uniqueColors.size < 2) continue;
 
-          const filename = `tile_${results.length}_${gridSize}x${gridSize}.png`;
+          const filename = `${filePrefix}tile_${results.length}_${gridSize}x${gridSize}.png`;
           await sharp(tileData, { raw: { width: gridSize, height: gridSize, channels: 4 } })
             .png().toFile(path.join(outputDir, filename));
           results.push({ filename, w: gridSize, h: gridSize });

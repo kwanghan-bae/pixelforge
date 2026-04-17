@@ -196,7 +196,8 @@ async function savePack(
   for (const file of files) {
     const filePath = path.join(packDir, file.name);
     try {
-      const extracted = await extractSprites(filePath, spritesDir, 100);
+      const prefix = `${path.parse(file.name).name.replace(/[^a-zA-Z0-9_-]/g, '_')}_`;
+      const extracted = await extractSprites(filePath, spritesDir, 100, prefix);
       sprites.push(...extracted);
     } catch { /* skip failed extractions */ }
   }

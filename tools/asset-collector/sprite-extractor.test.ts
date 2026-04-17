@@ -82,4 +82,24 @@ describe('sprite-extractor regression (R1–R5)', () => {
     const r = await extractSprites(path.join(FIX, 'tiny16_characters.png'), tmpOut, 500);
     expect(r.length).toBeGreaterThanOrEqual(20);
   });
+
+  it('C1: multi-file extraction does not collide when filePrefix is used', async () => {
+    // Simulate a pack with two source images: both would produce a "sprite_0_*.png"
+    // without a prefix. With prefixes "a_" and "b_" they should all survive to disk.
+    const rA = await extractSprites(path.join(FIX, 'icons_equipment.png'), tmpOut, 50, 'a_');
+    const rB = await extractSprites(path.join(FIX, 'icons_symbols.png'), tmpOut, 50, 'b_');
+
+    const allNames = [...rA.map(s => s.filename), ...rB.map(s => s.filename)];
+    const unique = new Set(allNames);
+    expect(unique.size).toBe(allNames.length); // no name duplication
+
+    // Every listed filename should exist on disk (no overwrites)
+    for (const name of allNames) {
+      expect(fs.existsSync(path.join(tmpOut, name))).toBe(true);
+    }
+
+    // Prefixes are applied
+    expect(rA.every(s => s.filename.startsWith('a_'))).toBe(true);
+    expect(rB.every(s => s.filename.startsWith('b_'))).toBe(true);
+  });
 });
