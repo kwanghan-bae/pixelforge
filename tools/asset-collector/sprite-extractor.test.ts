@@ -110,4 +110,13 @@ describe('sprite-extractor regression (R1–R5)', () => {
       extractSprites(path.join(FIX, 'tiny16_font.png'), tmpOut, 500),
     ).resolves.not.toThrow();
   });
+
+  it('maxSprites cap is respected', async () => {
+    // tiny16_characters naturally yields ~56 diverse-sized sprites; cap at 35
+    // must stop at 35. Cap chosen above the 29-item wall-range so the tilemap
+    // post-filter never fires. Protects against the caller accidentally
+    // reintroducing a tight limit that crops big atlases.
+    const r = await extractSprites(path.join(FIX, 'tiny16_characters.png'), tmpOut, 35);
+    expect(r.length).toBe(35);
+  });
 });

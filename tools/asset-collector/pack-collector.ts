@@ -197,7 +197,9 @@ async function savePack(
     const filePath = path.join(packDir, file.name);
     try {
       const prefix = `${path.parse(file.name).name.replace(/[^a-zA-Z0-9_-]/g, '_')}_`;
-      const extracted = await extractSprites(filePath, spritesDir, 100, prefix);
+      // Large sprite atlases (dungeon-crawl style, 2048×3000+) hold thousands
+      // of distinct sprites. 2000 per file is generous without being unlimited.
+      const extracted = await extractSprites(filePath, spritesDir, 2000, prefix);
       sprites.push(...extracted);
     } catch { /* skip failed extractions */ }
   }

@@ -51,7 +51,8 @@ async function reExtractPack(packId: string): Promise<{ id: string; before: numb
     if (!fs.existsSync(filePath)) continue;
     try {
       const prefix = `${path.parse(file.name).name.replace(/[^a-zA-Z0-9_-]/g, '_')}_`;
-      const extracted = await extractSprites(filePath, spritesDir, 100, prefix);
+      // See pack-collector.ts for rationale on 2000.
+      const extracted = await extractSprites(filePath, spritesDir, 2000, prefix);
       sprites.push(...extracted);
     } catch { /* skip */ }
   }
