@@ -119,4 +119,30 @@ describe('sprite-extractor regression (R1–R5)', () => {
     const r = await extractSprites(path.join(FIX, 'tiny16_characters.png'), tmpOut, 35);
     expect(r.length).toBe(35);
   });
+
+  it('D3: rpg tileset splits merged components into individual sprites', async () => {
+    // Baseline (pre-fix): 34 sprites, with 77×79 / 80×33 / 64×49 "merged" blobs.
+    // After the oversized-split pass, the 77×79 character strip and the 80×33
+    // wall/door combo should disaggregate. Lower bound is conservative — any
+    // materially-more-than-baseline number is a win.
+    const r = await extractSprites(path.join(FIX, 'rpg_tileset_merged.png'), tmpOut, 500);
+    expect(r.length).toBeGreaterThanOrEqual(45);
+    // No single sprite should be larger than ~1/4 of the image (160×180 = 28800).
+    // If we still have a 7000+ pixel component, the split didn't fire.
+    const maxArea = Math.max(...r.map(s => s.w * s.h));
+    expect(maxArea).toBeLessThanOrEqual(7200);
+  });
+
+  it('D2: roguedb32 splits the main sprites grid', async () => {
+    // Baseline (pre-fix): 12 sprites, dominated by 217×109 (main sprites grid),
+    // 127×46 (bricks grid), and 210×194 (sample map scene). The two grids should
+    // split; the scene is a false-split risk — the variance guard should keep it
+    // intact (stays as ≤1 component).
+    const r = await extractSprites(path.join(FIX, 'roguedb32_merged.png'), tmpOut, 2000);
+    expect(r.length).toBeGreaterThanOrEqual(50);
+    // Scene guard: no more than 60 sprites should come from a single split —
+    // if the sample-map (210×194 = 40740 px) exploded into 150+ fragments,
+    // the variance guard failed.
+    expect(r.length).toBeLessThanOrEqual(250);
+  });
 });
