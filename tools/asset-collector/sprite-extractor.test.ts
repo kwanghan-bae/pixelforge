@@ -1,0 +1,85 @@
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { extractSprites } from './sprite-extractor.js';
+
+const FIX = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'fixtures');
+let tmpOut: string;
+
+beforeEach(() => {
+  tmpOut = fs.mkdtempSync(path.join(os.tmpdir(), 'spr-test-'));
+});
+afterEach(() => {
+  fs.rmSync(tmpOut, { recursive: true, force: true });
+});
+
+describe('sprite-extractor regression (R1–R5)', () => {
+  it('R1: landscape without dominant bg color still extracts sprites', async () => {
+    const r = await extractSprites(path.join(FIX, 'landscape_512.png'), tmpOut, 500);
+    // 32x32 tileset with trees/rocks/fire/grass → expect at least a handful.
+    expect(r.length).toBeGreaterThanOrEqual(10);
+  });
+
+  it('R2a: 8x8 icon grid is preserved, not killed as a tilemap', async () => {
+    const r = await extractSprites(path.join(FIX, 'icons_equipment.png'), tmpOut, 500);
+    // ~30+ distinct equipment icons on the page.
+    expect(r.length).toBeGreaterThanOrEqual(20);
+  });
+
+  it('R2b: 8x8 symbols grid is preserved', async () => {
+    const r = await extractSprites(path.join(FIX, 'icons_symbols.png'), tmpOut, 500);
+    expect(r.length).toBeGreaterThanOrEqual(20);
+  });
+
+  it('R3: 16x16 minimum accepts small tiles', async () => {
+    // Synthesize a 24x24 image with one 10x10 sprite — exercises min-size path.
+    const sharp = (await import('sharp')).default;
+    const raw = Buffer.alloc(24 * 24 * 4, 0);
+    // Fill bg (white) everywhere
+    for (let i = 0; i < raw.length; i += 4) { raw[i]=255; raw[i+1]=255; raw[i+2]=255; raw[i+3]=255; }
+    // Draw a 10x10 red block at (7,7)
+    for (let y = 7; y < 17; y++) for (let x = 7; x < 17; x++) {
+      const o = (y * 24 + x) * 4;
+      raw[o]=200; raw[o+1]=40; raw[o+2]=40; raw[o+3]=255;
+    }
+    const small = path.join(tmpOut, 'small.png');
+    await sharp(raw, { raw: { width: 24, height: 24, channels: 4 } }).png().toFile(small);
+    const r = await extractSprites(small, tmpOut, 50);
+    expect(r.length).toBe(1);
+    expect(r[0]!.w).toBe(10);
+    expect(r[0]!.h).toBe(10);
+  });
+
+  it('R4: filename containing "sample" is NOT skipped by default', async () => {
+    // Re-use equipment fixture but rename on copy.
+    const sampled = path.join(tmpOut, 'my-sampler-pack.png');
+    fs.copyFileSync(path.join(FIX, 'icons_equipment.png'), sampled);
+    const r = await extractSprites(sampled, tmpOut, 500);
+    expect(r.length).toBeGreaterThanOrEqual(10);
+  });
+
+  it('R4: filename containing "preview" IS still skipped', async () => {
+    const preview = path.join(tmpOut, 'thing-preview.png');
+    fs.copyFileSync(path.join(FIX, 'icons_equipment.png'), preview);
+    const r = await extractSprites(preview, tmpOut, 500);
+    expect(r.length).toBe(0);
+  });
+
+  it('R5: low-contrast silhouette tileset yields multiple sprites', async () => {
+    const r = await extractSprites(path.join(FIX, 'silhouette_tileset.png'), tmpOut, 500);
+    // Visible objects: gate, arches, lamp, moon, platforms = at least 4 distinct shapes.
+    expect(r.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('negative control: gradient background returns no sprites', async () => {
+    const r = await extractSprites(path.join(FIX, 'gradient_bg.png'), tmpOut, 500);
+    expect(r.length).toBe(0);
+  });
+
+  it('happy path: tiny16 character sheet still extracts many sprites', async () => {
+    const r = await extractSprites(path.join(FIX, 'tiny16_characters.png'), tmpOut, 500);
+    expect(r.length).toBeGreaterThanOrEqual(20);
+  });
+});
