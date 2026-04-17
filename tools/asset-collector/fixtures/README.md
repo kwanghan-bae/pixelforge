@@ -11,5 +11,7 @@ Real PNGs from previously collected OGA packs. Used as regression inputs for `sp
 | `gradient_bg.png` | pack_oga_4f69e055 | R5 (negative control — truly no sprites) |
 | `tiny16_characters.png` | pack_oga_1b44676c | happy-path regression |
 | `tiny16_font.png` | pack_oga_1b44676c | happy-path: font rows should not crash |
+| `rpg_tileset_merged.png` | pack_oga_090baf4b (rpg tileset by Raagan) | D3: multiple sprites merged into 77×79 / 80×33 / 64×49 components; tests the oversized-component split |
+| `roguedb32_merged.png` | pack_oga_3026ac8c (roguedb32 plus add on tiles) | D2: entire 217×109 sprite grid collapses to one component under flood fill; tests split on a large grid |
 
 All files are CC0 or CC-BY per their pack `meta.json`.
