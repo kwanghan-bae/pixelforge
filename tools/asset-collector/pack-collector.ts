@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import sharp from 'sharp';
 import { Deduplicator } from './dedup.js';
-import { CATEGORY_SEARCH_TERMS } from './sources/types.js';
+import { CATEGORY_SEARCH_TERMS, ALL_CATEGORIES } from './sources/types.js';
 import { extractSprites, type ExtractedSprite } from './sprite-extractor.js';
 import { classifyType } from './classify.js';
 
@@ -369,7 +369,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const idx = args.indexOf(`--${name}`);
     return idx >= 0 && args[idx + 1] ? args[idx + 1]! : def;
   };
-  const search = getArg('search', 'weapon,character,creature,building,terrain,nature,item,armor').split(',');
+  // Default: every category defined in CATEGORY_SEARCH_TERMS. Override with
+  // --search weapon,creature,... for a narrower run.
+  const search = getArg('search', ALL_CATEGORIES.join(',')).split(',');
   const limit = parseInt(getArg('limit', '50'), 10);
   collectPacks(search, limit).catch(console.error);
 }
