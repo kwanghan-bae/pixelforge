@@ -8,6 +8,8 @@
     "preview": "pnpm --filter @pixelforge/web preview",
     "build": "pnpm --filter @pixelforge/web build",
     "collect-assets": "tsx tools/asset-collector/pack-collector.ts",
+    "re-extract": "tsx tools/asset-collector/re-extract.ts",
+    "test": "vitest run",
     "lint": "eslint 'packages/*/src/**/*.ts'",
     "lint:fix": "eslint 'packages/*/src/**/*.ts' --fix",
     "format": "prettier --write 'packages/*/src/**/*.ts'",
@@ -19,6 +21,7 @@
     "sharp": "^0.34.5",
     "tsx": "^4.19.2",
     "typescript": "^5.7.0",
+    "vitest": "^4.1.4",
     "wrangler": "^4.82.2"
   },
   "engines": {
