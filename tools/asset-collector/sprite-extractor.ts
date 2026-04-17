@@ -25,8 +25,11 @@ export async function extractSprites(
 ): Promise<ExtractedSprite[]> {
   // Skip mockup/screenshot/preview images by filename
   const filename = path.basename(inputPath).toLowerCase();
+  // Filenames that almost always indicate usage shots, not raw spritesheets.
+  // `sample` was removed (false-positives on "sampler" packs — R4).
+  // `example` and `demo` kept — they consistently indicate mockups on OGA.
   const SKIP_PATTERNS = [
-    'sample', 'preview', 'mockup', 'screenshot', 'example', 'demo',
+    'preview', 'mockup', 'screenshot', 'example', 'demo',
     'scene', 'bump', 'grayscale', 'heightmap', 'normal_map',
     'cover', 'banner', 'logo', 'icon_preview', 'thumb',
     'labeled', 'watermark', 'credit', 'licence', 'license',
