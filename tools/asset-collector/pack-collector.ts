@@ -94,6 +94,14 @@ function extractOgImage(html: string): string | null {
   return match ? match[1]! : null;
 }
 
+export function packIdForArtPath(artPath: string): string {
+  return `pack_oga_${crypto.createHash('md5').update(artPath).digest('hex').slice(0, 8)}`;
+}
+
+export function isPackAlreadyCollected(packsDir: string, packId: string): boolean {
+  return fs.existsSync(path.join(packsDir, packId, 'meta.json'));
+}
+
 function pickPreviewSource(files: Array<{ name: string; w: number; h: number }>): string | null {
   // Prefer the largest raw image that isn't obviously a font/text-only sheet.
   // Fonts: wide and short (aspect > 4) AND name contains 'font'.
@@ -242,6 +250,7 @@ async function collectPacks(searchCategories: string[], limit: number) {
     const newVisited = new Set<string>();
 
     const terms = CATEGORY_SEARCH_TERMS[searchCat] ?? [searchCat];
+    let skippedExisting = 0;
 
     for (const term of terms) {
       if (catPacks >= limit) break;
@@ -260,6 +269,16 @@ async function collectPacks(searchCategories: string[], limit: number) {
           if (catPacks >= limit) break;
           if (visited.has(artPath) || newVisited.has(artPath)) continue;
           newVisited.add(artPath);
+
+          // Pack-dir fast path: if we've already collected this art page in a
+          // previous run (possibly under a different search category), skip
+          // every network call. `packId` is stable per-artPath so the on-disk
+          // directory identifies prior completion.
+          const packId = packIdForArtPath(artPath);
+          if (isPackAlreadyCollected(PACKS_DIR, packId)) {
+            skippedExisting++;
+            continue;
+          }
 
           const artUrl = `${BASE}${artPath}`;
           const artHtml = await fetchText(artUrl);
@@ -292,8 +311,6 @@ async function collectPacks(searchCategories: string[], limit: number) {
           if (pngBuffers.length === 0) continue;
 
           const ogPreviewUrl = extractOgImage(artHtml);
-          // Stable pack ID from OGA art path — survives re-runs
-          const packId = `pack_oga_${crypto.createHash('md5').update(artPath).digest('hex').slice(0, 8)}`;
           const pack = await savePack(packId, title, author, license, artUrl, pngBuffers, searchCat, ogaTags, ogPreviewUrl);
           if (pack) {
             allPacks.push(pack);
@@ -340,13 +357,14 @@ async function collectPacks(searchCategories: string[], limit: number) {
   console.log(`\n=== Total: ${allPacks.length} new packs ===`);
 }
 
-// CLI
-const args = process.argv.slice(2);
-const getArg = (name: string, def: string) => {
-  const idx = args.indexOf(`--${name}`);
-  return idx >= 0 && args[idx + 1] ? args[idx + 1]! : def;
-};
-const search = getArg('search', 'weapon,character,creature,building,terrain,nature,item,armor').split(',');
-const limit = parseInt(getArg('limit', '50'), 10);
-
-collectPacks(search, limit).catch(console.error);
+// CLI — only run when invoked directly, not when imported as a module
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const args = process.argv.slice(2);
+  const getArg = (name: string, def: string) => {
+    const idx = args.indexOf(`--${name}`);
+    return idx >= 0 && args[idx + 1] ? args[idx + 1]! : def;
+  };
+  const search = getArg('search', 'weapon,character,creature,building,terrain,nature,item,armor').split(',');
+  const limit = parseInt(getArg('limit', '50'), 10);
+  collectPacks(search, limit).catch(console.error);
+}
