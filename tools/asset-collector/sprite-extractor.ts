@@ -166,8 +166,8 @@ export async function extractSprites(
   // Step 5: Filter and save valid sprites
   fs.mkdirSync(outputDir, { recursive: true });
   // Internal per-sprite record carries the bbox so the oversized-split pass
-  // can re-scan the original pixels. _bbox is stripped before return.
-  type InternalSprite = ExtractedSprite & { _bbox: { minX: number; minY: number; maxX: number; maxY: number } };
+  // can re-scan the original pixels. _bbox and _pixels are stripped before return.
+  type InternalSprite = ExtractedSprite & { _bbox: { minX: number; minY: number; maxX: number; maxY: number }; _pixels: number };
   const results: InternalSprite[] = [];
 
   for (const [label, box] of boxes) {
@@ -206,7 +206,134 @@ export async function extractSprites(
       .png()
       .toFile(path.join(outputDir, filename));
 
-    results.push({ filename, w: bw, h: bh, _bbox: { minX: box.minX, minY: box.minY, maxX: box.maxX, maxY: box.maxY } });
+    results.push({ filename, w: bw, h: bh, _bbox: { minX: box.minX, minY: box.minY, maxX: box.maxX, maxY: box.maxY }, _pixels: box.pixels });
+  }
+
+  // Oversized-component split (D2, D3).
+  //
+  // Motivation: flood fill sometimes leaks across the gutter between grid
+  // cells (e.g. rpg tileset's 77×79 character block, roguedb32's 217×109
+  // sprite strip), producing one giant "sprite" where there should have
+  // been many. Detect outsized components post-hoc and try a grid-based
+  // sub-division. Reject the split when sub-cell content variance is high
+  // (= it's probably a scene, not a grid) so we don't fragment previews.
+  //
+  // Guard: skip when the image has a transparent background (bgColors=[]).
+  // Without a bg color reference, every opaque pixel counts as foreground,
+  // making dense landscape/scene images appear as uniformly-filled grids
+  // with low CV → false splits that turn a 16-sprite result into 500+ cells.
+  if (results.length >= 4 && bgColors.length > 0) {
+    const areas = results.map(s => s.w * s.h).sort((a, b) => a - b);
+    const medianArea = areas[Math.floor(areas.length / 2)]!;
+    const medianDim = Math.max(12, Math.round(Math.sqrt(medianArea)));
+
+    const replaced: InternalSprite[] = [];
+    for (const sprite of results) {
+      const area = sprite.w * sprite.h;
+      if (area < medianArea * 4) { replaced.push(sprite); continue; }
+
+      // Dense-scene guard: components where >70% of the bounding box is
+      // covered by fg pixels are likely scene segments (tilemaps, scenes),
+      // not merged sprite grids. Skip the split to avoid fragmentation.
+      const compFillRatio = sprite._pixels / area;
+      if (compFillRatio > 0.70) { replaced.push(sprite); continue; }
+
+      // Try candidate grid sizes in order of specificity.
+      const candidates = Array.from(new Set([medianDim, 16, 24, 32, 48])).filter(g => g >= 8 && g <= 96);
+
+      let bestCells: Array<{ minX: number; minY: number; maxX: number; maxY: number; pixels: number }> = [];
+      let bestVariance = Infinity;
+
+      for (const gs of candidates) {
+        if (sprite.w < gs * 2 || sprite.h < gs * 2) continue; // must fit at least a 2×2 grid
+
+        const cols = Math.floor(sprite.w / gs);
+        const rows = Math.floor(sprite.h / gs);
+        if (cols * rows < 2) continue;
+
+        const fgCounts: number[] = [];
+        const cells: typeof bestCells = [];
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const cMinX = sprite._bbox.minX + c * gs;
+            const cMinY = sprite._bbox.minY + r * gs;
+            // Count foreground pixels in this cell (reuses outer bgColors + TOLERANCE).
+            let fg = 0;
+            for (let y = cMinY; y < cMinY + gs; y++) {
+              for (let x = cMinX; x < cMinX + gs; x++) {
+                const i = (y * w + x) * 4;
+                const rr = raw[i]!, gg = raw[i + 1]!, bb = raw[i + 2]!, aa = raw[i + 3]!;
+                if (aa < 30) continue;
+                let isBg = false;
+                for (const bg of bgColors) {
+                  if (Math.abs(rr - bg[0]!) < TOLERANCE && Math.abs(gg - bg[1]!) < TOLERANCE && Math.abs(bb - bg[2]!) < TOLERANCE) { isBg = true; break; }
+                }
+                if (!isBg) fg++;
+              }
+            }
+            fgCounts.push(fg);
+            if (fg >= Math.max(20, gs * gs * 0.1)) {
+              cells.push({ minX: cMinX, minY: cMinY, maxX: cMinX + gs - 1, maxY: cMinY + gs - 1, pixels: fg });
+            }
+          }
+        }
+
+        if (cells.length < 2) continue;
+
+        // Variance guard: scene detection. Compute coefficient of variation
+        // (stddev / mean) over NON-ZERO cell fg counts. A true grid of
+        // similar sprites has CV ≤ ~0.7; a dungeon scene mixes empty-sky
+        // cells with fully-tiled ground and has CV > 1.0.
+        const nonZero = fgCounts.filter(v => v > 0);
+        if (nonZero.length === 0) continue;
+        const mean = nonZero.reduce((a, b) => a + b, 0) / nonZero.length;
+        const variance = nonZero.reduce((a, v) => a + (v - mean) * (v - mean), 0) / nonZero.length;
+        const cv = Math.sqrt(variance) / (mean || 1);
+        if (cv > 1.0) continue; // likely a scene — don't split
+
+        if (cells.length > bestCells.length || (cells.length === bestCells.length && cv < bestVariance)) {
+          bestCells = cells;
+          bestVariance = cv;
+        }
+      }
+
+      if (bestCells.length >= 2) {
+        // Discard the merged PNG; write one PNG per sub-cell.
+        const originalPath = path.join(outputDir, sprite.filename);
+        if (fs.existsSync(originalPath)) fs.unlinkSync(originalPath);
+        for (const cell of bestCells) {
+          const bw = cell.maxX - cell.minX + 1;
+          const bh = cell.maxY - cell.minY + 1;
+          const spriteData = Buffer.alloc(bw * bh * 4);
+          for (let sy = 0; sy < bh; sy++) {
+            for (let sx = 0; sx < bw; sx++) {
+              const srcX = cell.minX + sx;
+              const srcY = cell.minY + sy;
+              const srcIdx = (srcY * w + srcX) * 4;
+              const dstIdx = (sy * bw + sx) * 4;
+              const rr = raw[srcIdx]!, gg = raw[srcIdx + 1]!, bbb = raw[srcIdx + 2]!, aa = raw[srcIdx + 3]!;
+              if (aa < 30) continue;
+              let isBg = false;
+              for (const bg of bgColors) {
+                if (Math.abs(rr - bg[0]!) < TOLERANCE && Math.abs(gg - bg[1]!) < TOLERANCE && Math.abs(bbb - bg[2]!) < TOLERANCE) { isBg = true; break; }
+              }
+              if (isBg) continue;
+              spriteData[dstIdx] = rr;
+              spriteData[dstIdx + 1] = gg;
+              spriteData[dstIdx + 2] = bbb;
+              spriteData[dstIdx + 3] = 255;
+            }
+          }
+          const filename = `${filePrefix}split_${replaced.length}_${bw}x${bh}.png`;
+          await sharp(spriteData, { raw: { width: bw, height: bh, channels: 4 } }).png().toFile(path.join(outputDir, filename));
+          replaced.push({ filename, w: bw, h: bh, _bbox: { minX: cell.minX, minY: cell.minY, maxX: cell.maxX, maxY: cell.maxY }, _pixels: cell.pixels });
+        }
+      } else {
+        replaced.push(sprite);
+      }
+    }
+    results.length = 0;
+    results.push(...replaced);
   }
 
   // Fallback: if connected component found very few sprites, try grid-based splitting
@@ -267,7 +394,7 @@ export async function extractSprites(
             .png().toFile(path.join(outputDir, filename));
           const cellMinX = c * gridSize;
           const cellMinY = r * gridSize;
-          results.push({ filename, w: gridSize, h: gridSize, _bbox: { minX: cellMinX, minY: cellMinY, maxX: cellMinX + gridSize - 1, maxY: cellMinY + gridSize - 1 } });
+          results.push({ filename, w: gridSize, h: gridSize, _bbox: { minX: cellMinX, minY: cellMinY, maxX: cellMinX + gridSize - 1, maxY: cellMinY + gridSize - 1 }, _pixels: 0 });
         }
       }
 
