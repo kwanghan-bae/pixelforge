@@ -89,7 +89,17 @@ export async function extractSprites(
   }
 
   // Step 2: Build foreground mask
-  const TOLERANCE = 15;
+  let TOLERANCE = 15;
+  // R5: when top-2 bg colors are close (dark-on-dark silhouettes), collapse to
+  // one bg color and tighten tolerance so we don't absorb near-black foreground.
+  if (bgColors.length === 2) {
+    const [a, b] = bgColors;
+    const dist = Math.max(Math.abs(a![0]! - b![0]!), Math.abs(a![1]! - b![1]!), Math.abs(a![2]! - b![2]!));
+    if (dist <= 24) {
+      bgColors = [a!];
+      TOLERANCE = 8;
+    }
+  }
   const mask = new Uint8Array(w * h);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
