@@ -170,17 +170,16 @@ async function savePack(
     // If preview fails, still save the pack
   }
 
-  // Extract sprites from images large enough to be spritesheets
+  // Attempt extraction on every file. sprite-extractor.ts itself decides what
+  // is too small or skippable (R3, R4). The 128px gate here was over-filtering.
   const sprites: ExtractedSprite[] = [];
   const spritesDir = path.join(packDir, 'sprites');
   for (const file of files) {
     const filePath = path.join(packDir, file.name);
-    if (file.w > 128 || file.h > 128) {
-      try {
-        const extracted = await extractSprites(filePath, spritesDir, 100);
-        sprites.push(...extracted);
-      } catch { /* skip failed extractions */ }
-    }
+    try {
+      const extracted = await extractSprites(filePath, spritesDir, 100);
+      sprites.push(...extracted);
+    } catch { /* skip failed extractions */ }
   }
 
   const type = classifyType(title, ogaTags.join(' '), searchCategory);
