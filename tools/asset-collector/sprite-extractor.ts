@@ -49,13 +49,26 @@ export async function extractSprites(
   }
 
   const sorted = [...colorCounts.entries()].sort((a, b) => b[1] - a[1]);
-  // Use top 1-2 colors as background (handles checkerboard patterns)
-  const bgColors = sorted
+  // Use top 1-2 colors as background (handles checkerboard patterns).
+  // Threshold scales: prefer ≥5%, but fall back to top color if nothing is that dominant
+  // so that high-variety landscapes (R1) still get a usable bg anchor.
+  let bgColors = sorted
     .slice(0, 2)
     .filter(([_, n]) => n > w * h * 0.05)
     .map(([c]) => c.split(',').map(Number));
 
-  if (bgColors.length === 0) return []; // Can't detect background
+  if (bgColors.length === 0 && sorted.length > 0) {
+    // Check if the image has meaningful transparency — if so, transparent IS the bg
+    // and we don't need a color-based background at all.
+    let alphaPixels = 0;
+    for (let i = 3; i < raw.length; i += 4) if (raw[i]! < 30) alphaPixels++;
+    const hasTransparentBg = alphaPixels > w * h * 0.1;
+    if (hasTransparentBg) {
+      bgColors = []; // proceed with alpha-only segmentation below
+    } else {
+      bgColors = [sorted[0]![0].split(',').map(Number)]; // single top color
+    }
+  }
 
   // Step 2: Build foreground mask
   const TOLERANCE = 15;
