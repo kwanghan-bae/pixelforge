@@ -241,17 +241,30 @@ export async function extractSprites(
     }
   }
 
-  // Post-filter: if >60% of sprites are the same size, it's likely a repetitive tilemap (bricks etc.)
-  if (results.length > 10) {
+  // Post-filter: repetitive-tilemap heuristic.
+  //
+  // Intent: reject brick-wall / checkerboard scenes where most components are
+  // the same-sized ~16px filler block.
+  //
+  // Regression (R2): icon grids are also "same size" (8×8, 16×16) but have many
+  // components, often >30. Those are legitimate — the more components we see,
+  // the more confidence the page is actually an icon sheet, not a wall.
+  //
+  // Rule: only discard when same-size dominance exceeds 60% AND the total count
+  // is in the "wall" range (10–29). 30+ same-sized items = icon pack, keep —
+  // UNLESS dominance is near-perfect (>95%), which signals noise/gradient fragments
+  // rather than a real icon collection.
+  if (results.length >= 10) {
     const sizeCounts = new Map<string, number>();
     for (const s of results) {
       const key = `${s.w}x${s.h}`;
       sizeCounts.set(key, (sizeCounts.get(key) ?? 0) + 1);
     }
     const maxSameSize = Math.max(...sizeCounts.values());
-    if (maxSameSize / results.length > 0.6) {
-      // Repetitive tiles — likely a tilemap scene, not a spritesheet
-      // Clean up saved files
+    const dominance = maxSameSize / results.length;
+    const isWallRange = results.length < 30;
+    const isNearPerfect = dominance > 0.95; // gradient noise: all fragments identical
+    if ((isWallRange && dominance > 0.6) || (!isWallRange && isNearPerfect)) {
       for (const s of results) {
         const filePath = path.join(outputDir, s.filename);
         if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
