@@ -251,6 +251,7 @@ async function collectPacks(searchCategories: string[], limit: number) {
 
     const terms = CATEGORY_SEARCH_TERMS[searchCat] ?? [searchCat];
     let skippedExisting = 0;
+    let skippedVisited = 0;
 
     for (const term of terms) {
       if (catPacks >= limit) break;
@@ -267,7 +268,10 @@ async function collectPacks(searchCategories: string[], limit: number) {
 
         for (const artPath of artLinks) {
           if (catPacks >= limit) break;
-          if (visited.has(artPath) || newVisited.has(artPath)) continue;
+          if (visited.has(artPath) || newVisited.has(artPath)) {
+            skippedVisited++;
+            continue;
+          }
           newVisited.add(artPath);
 
           // Pack-dir fast path: if we've already collected this art page in a
@@ -327,7 +331,7 @@ async function collectPacks(searchCategories: string[], limit: number) {
     for (const v of newVisited) visited.add(v);
     fs.writeFileSync(visitedPath, JSON.stringify([...visited]));
 
-    console.log(`  → ${catPacks} packs for "${searchCat}"`);
+    console.log(`  → "${searchCat}": ${catPacks} new, ${skippedExisting} existing-skip, ${skippedVisited} visited-skip`);
   }
 
   dedup.save();
@@ -354,7 +358,8 @@ async function collectPacks(searchCategories: string[], limit: number) {
     console.log(`  Index ${type}: ${unique.length} packs`);
   }
 
-  console.log(`\n=== Total: ${allPacks.length} new packs ===`);
+  const totalOnDisk = fs.readdirSync(PACKS_DIR).filter(n => fs.existsSync(path.join(PACKS_DIR, n, 'meta.json'))).length;
+  console.log(`\n=== Run: ${allPacks.length} new packs  |  On disk total: ${totalOnDisk} ===`);
 }
 
 // CLI — only run when invoked directly, not when imported as a module
