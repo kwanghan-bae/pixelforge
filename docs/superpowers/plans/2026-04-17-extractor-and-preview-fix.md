@@ -609,7 +609,7 @@ Replace with:
   if (bgColors.length === 2) {
     const [a, b] = bgColors;
     const dist = Math.max(Math.abs(a![0]! - b![0]!), Math.abs(a![1]! - b![1]!), Math.abs(a![2]! - b![2]!));
-    if (dist < 24) {
+    if (dist <= 24) {
       bgColors = [a!];
       TOLERANCE = 8;
     }
@@ -1106,3 +1106,25 @@ Close the dev server. No commit here unless something visibly regressed.
 - **YAGNI:** no new abstractions beyond the migration script. `pickPreviewSource` duplication is fine for a one-shot migration; if we later need it in a third place, factor then, not now.
 - **TDD:** every behavioural fix (R1–R5) has a failing test first. R6/R7 are plumbing visible through the extractor tests already + the migration spot-check.
 - **Frequent commits:** one commit per task. 12 commits total.
+
+---
+
+## Deviations applied during execution
+
+These are principled deviations from the literal plan above, each documented in the commit body that made the change.
+
+**R2 (commit `09ab25b`):** The plan's simple `results.length < 30` upper bound was not sufficient because `gradient_bg.png` now produces 311 tiny components all at 100% same-size dominance (R1's bg fallback path admits them). The literal plan would let all 311 through, breaking the "negative control" test. Adopted an OR condition: `(isWallRange && dominance > 0.6) || (!isWallRange && dominance > 0.95)`. Near-perfect dominance at 30+ items flags noise fragments; icon packs top out around 87%, so legitimate packs are unaffected.
+
+**R3 (commit `3545686`):** In addition to the 32→16 floor change, two supporting fixes were needed to make the R3 test pass:
+1. Clamp quantized RGB values to [0, 255]. `Math.round(255/8)*8 = 256` was producing out-of-range color keys — a latent bug.
+2. Only include the 2nd bg color when the top color's share is <80%. In high-dominance single-sprite-on-flat-bg images (R3 synthetic: 82.6% white + 17.4% red), the old code absorbed the sole sprite as "2nd background". R1 (2.1% top) hits the fallback path before this check; R2 (75–77%) and R5 (23%) stay under 80%, so unaffected.
+
+**R5 (commit `63f8975`):** Threshold is `dist <= 24` (not strict `<`) because the fixture's two bg colors are at Chebyshev distance exactly 24 (`[48,48,56]` vs `[64,72,72]`). The code above reflects the corrected threshold.
+
+---
+
+## Follow-up discovered during final code review
+
+**C1 — sprite filename collisions (commit `ae03b05`):** `extractSprites` named its output files using a per-call counter (`sprite_0`, `sprite_1`, …). Packs with multiple source images had later calls overwrite earlier calls' outputs on disk while the caller accumulated both arrays into `meta.sprites`. Added an optional `filePrefix` parameter to `extractSprites`; both callers now pass the sanitised source-file stem as prefix. Regression test `C1: multi-file extraction does not collide when filePrefix is used` locks the fix in. Second migration run (after the fix) rebuilds `meta.sprites` cleanly.
+
+**I2 — font fixture coverage (commit `c513524`):** Added a happy-path test that `tiny16_font.png` extraction does not throw, so the fixture is no longer orphaned from the test suite.
