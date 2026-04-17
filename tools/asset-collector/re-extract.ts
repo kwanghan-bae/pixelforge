@@ -5,6 +5,7 @@ import fs from 'fs';
 import path from 'path';
 import sharp from 'sharp';
 import { extractSprites, type ExtractedSprite } from './sprite-extractor.js';
+import { classifyType } from './classify.js';
 
 const PACKS_DIR = path.resolve('packages/web/static/assets/packs');
 const INDEX_DIR = path.resolve('packages/web/static/assets/index');
@@ -79,8 +80,11 @@ async function reExtractPack(packId: string): Promise<{ id: string; before: numb
     }
   } catch { /* keep old preview if anything went wrong */ }
 
-  // Persist updated meta
+  // Persist updated meta — re-run classification in case the rules changed
+  // since this pack was first collected. `searchCategory` is already baked
+  // into `tags` at collection time, so we pass '' here.
   meta.sprites = sprites;
+  meta.type = classifyType(meta.title, meta.tags.join(' '), '');
   fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2));
 
   return { id: packId, before, after: sprites.length };

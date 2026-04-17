@@ -6,6 +6,7 @@ import sharp from 'sharp';
 import { Deduplicator } from './dedup.js';
 import { CATEGORY_SEARCH_TERMS } from './sources/types.js';
 import { extractSprites, type ExtractedSprite } from './sprite-extractor.js';
+import { classifyType } from './classify.js';
 
 const PACKS_DIR = path.resolve('packages/web/static/assets/packs');
 const INDEX_DIR = path.resolve('packages/web/static/assets/index');
@@ -77,17 +78,6 @@ function extractAuthor(html: string): string {
   return match ? match[1]!.trim() : 'unknown';
 }
 
-function classifyType(title: string, tags: string, searchCategory: string): string {
-  const text = `${title} ${tags} ${searchCategory}`.toLowerCase();
-  if (/character|hero|player|npc|walk|idle|attack|sprite/i.test(text)) return 'characters';
-  if (/tile|tileset|tilemap|ground|platform/i.test(text)) return 'tilesets';
-  if (/icon|skill|ability|item icon/i.test(text)) return 'icons';
-  if (/ui|gui|button|frame|menu|hud/i.test(text)) return 'ui';
-  if (/background|bg|sky|parallax/i.test(text)) return 'backgrounds';
-  if (/effect|fx|particle|explo|fire|magic/i.test(text)) return 'effects';
-  if (/font|typeface/i.test(text)) return 'fonts';
-  return 'objects';
-}
 
 function extractTags(html: string): string[] {
   const tags: string[] = [];
