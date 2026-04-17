@@ -102,6 +102,18 @@ async function rebuildIndices(): Promise<void> {
   for (const p of allPacks) {
     (byType[p.type] ??= []).push(p);
   }
+  // Wipe stale type indices: any existing index file whose type has no packs
+  // in this run must be emptied, not left with yesterday's data. Overwrite
+  // with an empty array so the web UI's fetch still resolves (vs deleting,
+  // which would 404).
+  for (const f of fs.readdirSync(INDEX_DIR)) {
+    if (!f.endsWith('.json')) continue;
+    const type = f.slice(0, -'.json'.length);
+    if (!byType[type]) {
+      fs.writeFileSync(path.join(INDEX_DIR, f), JSON.stringify([]));
+      console.log(`  Index ${type}: 0 packs (cleared)`);
+    }
+  }
   for (const [type, packs] of Object.entries(byType)) {
     fs.writeFileSync(path.join(INDEX_DIR, `${type}.json`), JSON.stringify(packs));
     console.log(`  Index ${type}: ${packs.length} packs`);
