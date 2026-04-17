@@ -102,4 +102,12 @@ describe('sprite-extractor regression (R1–R5)', () => {
     expect(rA.every(s => s.filename.startsWith('a_'))).toBe(true);
     expect(rB.every(s => s.filename.startsWith('b_'))).toBe(true);
   });
+
+  it('happy path: font sheet extracts without throwing', async () => {
+    // Fonts are wide-and-short; the extractor may return zero sprites (fine),
+    // but it must never throw on legitimate font images.
+    await expect(
+      extractSprites(path.join(FIX, 'tiny16_font.png'), tmpOut, 500),
+    ).resolves.not.toThrow();
+  });
 });
