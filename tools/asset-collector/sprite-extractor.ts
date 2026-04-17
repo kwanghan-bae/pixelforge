@@ -36,7 +36,9 @@ export async function extractSprites(
   const meta = await sharp(inputPath).metadata();
   const w = meta.width ?? 0;
   const h = meta.height ?? 0;
-  if (w < 32 || h < 32) return []; // Too small to be a spritesheet
+  // 16×16 is a legitimate pixel-art sprite size (single items, tile samples).
+  // Smaller than 16 is almost always a UI badge we don't want.
+  if (w < 16 || h < 16) return [];
 
   const raw = await sharp(inputPath).ensureAlpha().raw().toBuffer();
 
@@ -44,7 +46,11 @@ export async function extractSprites(
   const colorCounts = new Map<string, number>();
   for (let i = 0; i < raw.length; i += 4) {
     if (raw[i + 3]! < 30) continue; // Skip transparent
-    const key = `${Math.round(raw[i]! / 8) * 8},${Math.round(raw[i + 1]! / 8) * 8},${Math.round(raw[i + 2]! / 8) * 8}`;
+    // Quantize to 8-level buckets, but clamp to 0-255
+    const qr = Math.max(0, Math.min(255, Math.round(raw[i]! / 8) * 8));
+    const qg = Math.max(0, Math.min(255, Math.round(raw[i + 1]! / 8) * 8));
+    const qb = Math.max(0, Math.min(255, Math.round(raw[i + 2]! / 8) * 8));
+    const key = `${qr},${qg},${qb}`;
     colorCounts.set(key, (colorCounts.get(key) ?? 0) + 1);
   }
 
@@ -52,9 +58,18 @@ export async function extractSprites(
   // Use top 1-2 colors as background (handles checkerboard patterns).
   // Threshold scales: prefer ≥5%, but fall back to top color if nothing is that dominant
   // so that high-variety landscapes (R1) still get a usable bg anchor.
+  // For the 2nd color, only include if the top color is <80% of image
+  // to avoid treating sprites as background when one color dominates significantly.
+  const topCount = sorted[0]?.[1] ?? 0;
   let bgColors = sorted
     .slice(0, 2)
-    .filter(([_, n]) => n > w * h * 0.05)
+    .filter(([_, n], idx) => {
+      if (n <= w * h * 0.05) return false; // Must be ≥5%
+      if (idx === 0) return true; // Always include top color
+      // For 2nd color, only include if the top color is <80% of image.
+      // Above 80%, the 2nd color is very likely to be content (sprites), not background.
+      return topCount < w * h * 0.8;
+    })
     .map(([c]) => c.split(',').map(Number));
 
   if (bgColors.length === 0 && sorted.length > 0) {
