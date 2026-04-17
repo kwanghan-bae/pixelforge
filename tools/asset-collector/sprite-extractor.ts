@@ -165,7 +165,10 @@ export async function extractSprites(
 
   // Step 5: Filter and save valid sprites
   fs.mkdirSync(outputDir, { recursive: true });
-  const results: ExtractedSprite[] = [];
+  // Internal per-sprite record carries the bbox so the oversized-split pass
+  // can re-scan the original pixels. _bbox is stripped before return.
+  type InternalSprite = ExtractedSprite & { _bbox: { minX: number; minY: number; maxX: number; maxY: number } };
+  const results: InternalSprite[] = [];
 
   for (const [label, box] of boxes) {
     if (results.length >= maxSprites) break;
@@ -203,7 +206,7 @@ export async function extractSprites(
       .png()
       .toFile(path.join(outputDir, filename));
 
-    results.push({ filename, w: bw, h: bh });
+    results.push({ filename, w: bw, h: bh, _bbox: { minX: box.minX, minY: box.minY, maxX: box.maxX, maxY: box.maxY } });
   }
 
   // Fallback: if connected component found very few sprites, try grid-based splitting
@@ -262,7 +265,9 @@ export async function extractSprites(
           const filename = `${filePrefix}tile_${results.length}_${gridSize}x${gridSize}.png`;
           await sharp(tileData, { raw: { width: gridSize, height: gridSize, channels: 4 } })
             .png().toFile(path.join(outputDir, filename));
-          results.push({ filename, w: gridSize, h: gridSize });
+          const cellMinX = c * gridSize;
+          const cellMinY = r * gridSize;
+          results.push({ filename, w: gridSize, h: gridSize, _bbox: { minX: cellMinX, minY: cellMinY, maxX: cellMinX + gridSize - 1, maxY: cellMinY + gridSize - 1 } });
         }
       }
 
@@ -302,5 +307,5 @@ export async function extractSprites(
     }
   }
 
-  return results;
+  return results.map(s => ({ filename: s.filename, w: s.w, h: s.h }));
 }
