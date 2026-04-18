@@ -28,6 +28,8 @@ Thumbs.db
 # Project specific
 # Generated artifacts
 assets/
+/data/packs/
+/data/.dedup.json
 reports/
 final_all_assets/
 
