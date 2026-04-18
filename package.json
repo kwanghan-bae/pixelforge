@@ -8,6 +8,7 @@
     "preview": "pnpm --filter @pixelforge/web preview",
     "build": "pnpm --filter @pixelforge/web build",
     "collect-assets": "tsx tools/asset-collector/pack-collector.ts",
+    "collect-kenney": "tsx tools/asset-collector/kenney-collector.ts",
     "re-extract": "tsx tools/asset-collector/re-extract.ts",
     "test": "vitest run",
     "lint": "eslint 'packages/*/src/**/*.ts'",
@@ -17,6 +18,8 @@
     "r2-sync": "tsx tools/r2-sync.ts"
   },
   "devDependencies": {
+    "@types/adm-zip": "^0.5.8",
+    "adm-zip": "^0.5.17",
     "prettier": "^3.4.0",
     "sharp": "^0.34.5",
     "tsx": "^4.19.2",
