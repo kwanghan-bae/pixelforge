@@ -7,11 +7,7 @@ import { Deduplicator } from './dedup.js';
 import { CATEGORY_SEARCH_TERMS, ALL_CATEGORIES } from './sources/types.js';
 import { extractSprites, type ExtractedSprite } from './sprite-extractor.js';
 import { classifyType } from './classify.js';
-
-const PACKS_DIR = path.resolve('packages/web/static/assets/packs');
-const INDEX_DIR = path.resolve('packages/web/static/assets/index');
-const HASH_FILE = path.resolve('packages/web/static/assets/.dedup.json');
-const VISITED_DIR = path.resolve('data/reference-rules/.visited');
+import { PACKS_DIR, INDEX_DIR, HASH_FILE, VISITED_DIR } from './paths.js';
 
 const BASE = 'https://opengameart.org';
 const HEADERS = { 'User-Agent': 'PixelForge-Collector/4.0 (asset-hub; open-source)' };

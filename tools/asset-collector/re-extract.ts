@@ -6,9 +6,7 @@ import path from 'path';
 import sharp from 'sharp';
 import { extractSprites, type ExtractedSprite } from './sprite-extractor.js';
 import { classifyType } from './classify.js';
-
-const PACKS_DIR = path.resolve('packages/web/static/assets/packs');
-const INDEX_DIR = path.resolve('packages/web/static/assets/index');
+import { PACKS_DIR, INDEX_DIR } from './paths.js';
 
 interface PackMeta {
   id: string;
