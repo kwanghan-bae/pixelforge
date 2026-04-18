@@ -1,22 +1,27 @@
 // packages/web/vite.config.ts
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { servePacks } from './vite-plugin-serve-packs.js';
+
+// Repo root is two levels up from this file (packages/web/ → repo).
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, '..', '..');
+const DATA_PACKS = path.join(REPO_ROOT, 'data', 'packs');
 
 export default defineConfig({
-  plugins: [sveltekit()],
+  plugins: [sveltekit(), servePacks(DATA_PACKS)],
   server: {
     watch: {
-      // 1.8 GB / 364 k-file pack tree must not enter Vite's watcher or chokidar
-      // spends 15+ seconds just traversing it on dev startup.
       ignored: [
-        '**/static/assets/packs/**',
+        '**/static/assets/packs/**', // legacy path — kept for safety even though empty now
         '**/data/packs/**',
       ],
     },
   },
   build: {
     rollupOptions: {
-      // @pixelforge/rust-core is an optional WASM/NAPI peer dep — not installed in browser builds
       external: ['@pixelforge/rust-core', '@pixelforge/rust-core/wasm'],
     },
   },
